@@ -21,7 +21,7 @@ from pathlib import Path
 import yaml
 
 from bench import score as bench_score
-from harness.data import DEFAULT_PLAN, answer_key
+from harness.data import DEFAULT_PLAN, answer_key, select
 from harness.misses import _flag_key, false_alarm_counts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,13 +54,16 @@ def _side(key: dict, reports: dict[str, list[dict]]) -> dict:
             "false_alarms": false_alarm_counts(fa_keys, control if "TP-000" in reports else None)}
 
 
-def compare(run_dir: Path, plan: str | None = None, labels_path: Path = LABELS) -> dict:
+def compare(run_dir: Path, plan: str | None = None, labels_path: Path = LABELS, cases: str | None = None) -> dict:
     run_dir = Path(run_dir)
     summary = json.loads((run_dir / "run.json").read_text()) if (run_dir / "run.json").exists() else {}
     key = answer_key(plan or summary.get("plan") or DEFAULT_PLAN)
     before, after, verifications = {}, {}, {}
+    wanted = set(select([c["case_id"] for c in key["cases"]], cases)) if cases else None
     for p in sorted((run_dir / "before").glob("TP-*.json")):
         cid = p.stem
+        if wanted is not None and cid not in wanted:
+            continue
         if (run_dir / f"{cid}.json").exists():
             before[cid] = json.loads(p.read_text())["flags"]
             after[cid] = json.loads((run_dir / f"{cid}.json").read_text())["flags"]
@@ -131,11 +134,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--plan", default=None)
+    ap.add_argument("--cases", default=None, help="smoke | TP-000,TP-021 | ... (default: all in the run)")
     args = ap.parse_args()
-    res = compare(args.run_dir, args.plan)
-    (args.run_dir / "verify.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    res = compare(args.run_dir, args.plan, cases=args.cases)
+    suffix = f"-{args.cases}" if args.cases else ""
+    (args.run_dir / f"verify{suffix}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     md = to_markdown(res)
-    (args.run_dir / "verify.md").write_text(md, encoding="utf-8")
+    (args.run_dir / f"verify{suffix}.md").write_text(md, encoding="utf-8")
     print(md)
 
 

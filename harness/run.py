@@ -37,11 +37,13 @@ def systems() -> dict[str, type]:
     from agent.systems.v1 import PlanReviewer
     from agent.systems.v2 import PlanReviewerV2, ValueReviewer
     from agent.systems.v3 import PlanReviewerV3
+    from agent.systems.baseline import WholePlanReviewer
     return {"replay": Replay, "v1": PlanReviewer,
             "v1-map": partial(PlanReviewer, use_map=True),        # ablation: with the whole-plan map
             "v2": PlanReviewerV2,                                 # checklist path + value path
             "v2-values": ValueReviewer,                           # ablation: value path only
-            "v3": PlanReviewerV3}                                 # V2 + a verifier on every flag
+            "v3": PlanReviewerV3,                                 # V2 + a verifier on every flag
+            "baseline": WholePlanReviewer}                        # the whole plan in one prompt
 
 
 class Guarded(dspy.Module):
@@ -134,14 +136,20 @@ def run(system: str, plan: str = DEFAULT_PLAN, cases: str = "all", name: str | N
             rows.append(row)
             log.write(json.dumps(row) + "\n")
 
+    # Predictors with their own LM copy (longer answers: V2's value path, the baseline) keep their own
+    # history; those copies are made during this run, so all of their history belongs to it.
+    history = lm.history[history_start:] if uses_lm else []
+    if uses_lm:
+        copies = {id(p.lm): p.lm for p in program.predictors() if getattr(p, "lm", None) is not None and p.lm is not lm}
+        history = history + [h for c in copies.values() for h in c.history]
     summary = {"system": system, "model": (getattr(lm, "model", None) if uses_lm else None),
                "plan": plan, "cases": cases, "n_cases": len(devset),
                "dspy_version": dspy.__version__, "mean_metric": round(result.score / 100, 4),
                "caught": sum(r["caught"] for r in rows), "flags": sum(r["n_flags"] for r in rows),
                "false_alarms": sum(r["false_alarms"] for r in rows), "errors": errors,
                "seconds": round(time.time() - started, 1),
-               "lm_calls": len(lm.history) - history_start if uses_lm else 0,
-               "tokens": _tokens(lm.history[history_start:]) if uses_lm else {},
+               "lm_calls": len(history),
+               "tokens": _tokens(history) if uses_lm else {},
                "cost_usd": _spent_since(cost_start) if cost_start is not None else 0.0,
                "budget_left_before_usd": budget_left,
                "params": {k: getattr(program, k) for k in ("k", "min_confidence", "passage_chars", "use_map")
