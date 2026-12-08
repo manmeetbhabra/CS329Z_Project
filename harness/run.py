@@ -36,10 +36,12 @@ def systems() -> dict[str, type]:
     from functools import partial
     from agent.systems.v1 import PlanReviewer
     from agent.systems.v2 import PlanReviewerV2, ValueReviewer
+    from agent.systems.v3 import PlanReviewerV3
     return {"replay": Replay, "v1": PlanReviewer,
             "v1-map": partial(PlanReviewer, use_map=True),        # ablation: with the whole-plan map
             "v2": PlanReviewerV2,                                 # checklist path + value path
-            "v2-values": ValueReviewer}                           # ablation: value path only
+            "v2-values": ValueReviewer,                           # ablation: value path only
+            "v3": PlanReviewerV3}                                 # V2 + a verifier on every flag
 
 
 class Guarded(dspy.Module):
@@ -52,18 +54,20 @@ class Guarded(dspy.Module):
 
     def forward(self, case_dir: str) -> dspy.Prediction:
         start = time.time()
-        verdicts = value_log = None
+        verdicts = value_log = before = verifications = None
         try:
             pred = self.program(case_dir=case_dir)
             error = None
             report = pred.report
             verdicts = getattr(pred, "verdicts", None)
             value_log = getattr(pred, "value_log", None)
+            before = getattr(pred, "before", None)
+            verifications = getattr(pred, "verifications", None)
         except Exception as exc:  # noqa: BLE001 - recorded, not hidden
             error = f"{type(exc).__name__}: {exc}"
             report = {"case_id": Path(case_dir).name, "system": self.system, "flags": []}
         return dspy.Prediction(flags=report["flags"], report=report, verdicts=verdicts, value_log=value_log,
-                               error=error, seconds=time.time() - start)
+                               before=before, verifications=verifications, error=error, seconds=time.time() - start)
 
 
 def run(system: str, plan: str = DEFAULT_PLAN, cases: str = "all", name: str | None = None,
@@ -114,6 +118,13 @@ def run(system: str, plan: str = DEFAULT_PLAN, cases: str = "all", name: str | N
             if getattr(pred, "value_log", None) is not None:
                 (out / "values").mkdir(exist_ok=True)
                 (out / "values" / f"{ex.case_id}.json").write_text(json.dumps(pred.value_log, indent=1), encoding="utf-8")
+            if getattr(pred, "before", None) is not None:           # v3: V2's report, before verification
+                (out / "before").mkdir(exist_ok=True)
+                (out / "before" / f"{ex.case_id}.json").write_text(json.dumps(pred.before, indent=1), encoding="utf-8")
+            if getattr(pred, "verifications", None) is not None:
+                (out / "verifications").mkdir(exist_ok=True)
+                (out / "verifications" / f"{ex.case_id}.jsonl").write_text(
+                    "".join(json.dumps(v) + "\n" for v in pred.verifications), encoding="utf-8")
             r = score_row(ex, pred)
             row = {"case_id": ex.case_id, "type": r["type"], "difficulty": r["difficulty"], "metric": metric,
                    "caught": r["caught"], "n_flags": r["n_flags"], "false_alarms": r["false_alarms"],

@@ -1,0 +1,40 @@
+# Hand labels for V2's flags on the clean control TP-000 (runs/v2-luna-c, runs/v2-sol-c).
+# Source: Notes/Planning/Agent_Plan_V2.md §8.1 and §8.4, where each flag was checked against the plan text.
+# Used ONLY by harness/verify_compare.py, to see whether V3's verifier drops the right flags.
+# The agent never reads this file (tests/test_v3.py checks that nothing under agent/ refers to it).
+#
+# A flag is matched by (checklist_id, file, section), the same key harness/misses.py uses.
+#   judge_error  the flag is wrong: the verifier SHOULD drop it
+#   debatable    reasonable people could flag it: reported separately, not counted either way
+#   real         a real problem in the published plan (since repaired in the clean variant)
+
+- {checklist_id: op-claims, file: appendix_A.md, section: null, label: judge_error,
+   why: "Nevada Mining Claim numbers are the BLM serial numbers"}
+- {checklist_id: op-poc, file: appendix_E.md, section: "2.1", label: judge_error,
+   why: "Point of contact is given elsewhere in the plan (V1 §8.1)"}
+- {checklist_id: ops-designs, file: appendix_E.md, section: "2", label: judge_error,
+   why: "Design details are in the body (V1 §8.1)"}
+- {checklist_id: pf-closure-detox, file: body.md, section: "6.5.9", label: judge_error,
+   why: "Already judged an error in V1 §8.1"}
+- {checklist_id: ops-maps, file: body.md, section: "3.27", label: judge_error,
+   why: "Exploration sites deferred to phased work plans with a 150-acre cap"}
+- {checklist_id: imp-monitoring, file: appendix_H.md, section: "2.5", label: judge_error,
+   why: "Appendix H: all permit monitoring continues during closure"}
+- {checklist_id: rec-post-closure, file: appendix_D.md, section: "8.1", label: judge_error,
+   why: "Weed monitoring (3 years) and site monitoring (5 years) are different programs"}
+- {checklist_id: pf-storm-capacity, file: appendix_H.md, section: "2.2", label: judge_error,
+   why: "25-year storm is the state minimum ('at a minimum'), not the design"}
+- {checklist_id: ops-maps, file: appendix_C.md, section: "1.5", label: judge_error,
+   why: "Table spans a page break; the total is the sum of the rows on the previous page"}
+- {checklist_id: rec-topsoil, file: body.md, section: "6.5.9", label: debatable,
+   why: "CTFS cover thickness determined during closure planning; general 6-12 in. in §6.4.1"}
+- {checklist_id: baseline-environment, file: body.md, section: "2.3", label: debatable,
+   why: "No air-quality baseline in §2.3, but the item says 'as BLM requests'"}
+- {checklist_id: baseline-environment, file: body.md, section: "4.11", label: debatable,
+   why: "No paleontology baseline summary, but the item says 'as BLM requests'"}
+- {checklist_id: mon-other-programs, file: appendix_I.md, section: "2.2", label: debatable,
+   why: "Pit-wall devices 'include...', but §4.2-4.3 has more detail"}
+- {checklist_id: rec-post-closure, file: body.md, section: "6.3", label: debatable,
+   why: "Closure Years 41-42 overlap Post-Closure; possibly real, but TP-022 anchors on these lines"}
+- {checklist_id: baseline-environment, file: body.md, section: "2.3.1", label: real,
+   why: "Winter precipitation range vs Table 2-1 (KG-22, repaired after the v2-c runs)"}
