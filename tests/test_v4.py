@@ -188,7 +188,7 @@ def _row(status, findings):
 
 
 def test_shaky_missing_goes_to_the_judge_and_needs_its_agreement():
-    r = PlanReviewerV4(budget_prompt=False)
+    r = PlanReviewerV4()
     solid, at_cap, unread = _row("missing", [_missing()]), _row("missing", [_missing()]), _row("missing", [_missing("4.5")])
     assert not r.route(solid, _traj(("body.md", "3.17")))                       # read it, finished: as-is
     assert r.route(at_cap, _traj(("body.md", "3.17"), hit_cap=True))
@@ -201,7 +201,7 @@ def test_shaky_missing_goes_to_the_judge_and_needs_its_agreement():
 
 
 def test_not_found_uses_the_judges_own_missing_findings():
-    r = PlanReviewerV4(budget_prompt=False)
+    r = PlanReviewerV4()
     row = _row("not_found", [])
     assert r.route(row, _traj(hit_cap=True))
     [added] = r.settle(row, {"status": "missing", "findings": [_missing("4.5", "appendix_C.md")], "reason": "", "confidence": 0.8})
@@ -210,7 +210,7 @@ def test_not_found_uses_the_judges_own_missing_findings():
 
 
 def test_without_the_backup_nothing_is_routed():
-    r = PlanReviewerV4(budget_prompt=False, backup=False)
+    r = PlanReviewerV4(backup=False)
     assert not r.route(_row("missing", [_missing()]), _traj(hit_cap=True))
 
 
@@ -233,7 +233,7 @@ def test_the_budgeted_agent_sees_steps_left_and_is_told_when_it_ran_out():
 
 
 def test_v41_prompts_are_unchanged_by_v42():
-    """The ablation (v4v41, v4v-net) must replay V4.1's cached answers: same instructions, no not_found."""
+    """The main V4 and v4v41 must replay V4.1 + arithmetic's cached answers: same instructions, no not_found."""
     from agent.systems.v4 import ReviewItem, ReviewItemBudgeted
     assert "Keep two steps" in ReviewItem.instructions and "not_found" not in ReviewItem.instructions
     assert "Steps left" not in ReviewItem.instructions and "tool calls; every tool result" not in ReviewItem.instructions

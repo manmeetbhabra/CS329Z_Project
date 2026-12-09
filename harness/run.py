@@ -38,7 +38,7 @@ def systems() -> dict[str, type]:
     from agent.systems.v2 import PlanReviewerV2, ValueReviewer
     from agent.systems.v3 import PlanReviewerV3
     from agent.systems.baseline import WholePlanReviewer
-    from agent.systems.v4 import MAX_STEPS_41, PlanReviewerV4
+    from agent.systems.v4 import BUDGET_STEPS, PlanReviewerV4
     from agent.systems.plausibility import PlausibilityReviewer, WithPlausibility
     return {"replay": Replay, "v1": PlanReviewer,
             "v1-map": partial(PlanReviewer, use_map=True),        # ablation: with the whole-plan map
@@ -47,14 +47,13 @@ def systems() -> dict[str, type]:
             "v3": PlanReviewerV3,                                 # V2 + a verifier on every flag
             "baseline": WholePlanReviewer,                        # the whole plan in one prompt
             "v4": PlanReviewerV4,                                 # a ReAct agent per checklist item
-            "v4v": lambda: PlanReviewerV3(proposer=PlanReviewerV4(), name="v4v"),   # V4.2 + V3's verifier
-            # ablations: V4.1 + arithmetic (10 steps), and the same agent with only the safety net
-            "v4v41": lambda: PlanReviewerV3(proposer=PlanReviewerV4(budget_prompt=False, backup=False,
-                                                                    max_steps=MAX_STEPS_41), name="v4v41"),
-            "v4v-net": lambda: PlanReviewerV3(proposer=PlanReviewerV4(budget_prompt=False, max_steps=MAX_STEPS_41),
-                                              name="v4v-net"),
-            "v4vp-net": lambda: PlanReviewerV3(proposer=WithPlausibility(
-                PlanReviewerV4(budget_prompt=False, max_steps=MAX_STEPS_41), "v4p-net"), name="v4vp-net"),
+            "v4v": lambda: PlanReviewerV3(proposer=PlanReviewerV4(), name="v4v"),   # main V4 (safety net) + verifier
+            # ablations: V4.1 + arithmetic without the safety net; V4.2's budget-aware agent (8 steps)
+            "v4v41": lambda: PlanReviewerV3(proposer=PlanReviewerV4(backup=False), name="v4v41"),
+            "v4v42": lambda: PlanReviewerV3(proposer=PlanReviewerV4(budget_prompt=True, max_steps=BUDGET_STEPS),
+                                            name="v4v42"),
+            "v4vp42": lambda: PlanReviewerV3(proposer=WithPlausibility(
+                PlanReviewerV4(budget_prompt=True, max_steps=BUDGET_STEPS), "v4p42"), name="v4vp42"),
             "plaus": PlausibilityReviewer,                         # the plausibility check on its own
             "v3p": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV2(), "v2p"), name="v3p"),
             "v4vp": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV4(), "v4p"), name="v4vp")}

@@ -11,7 +11,7 @@ agent (dspy.ReAct) decides what to search, what to read and when it has seen eno
 
 Per case: 51 ReAct loops in parallel, one per checklist item, each with five plan tools (search_plan,
 grep, read_section, outline, calculate), the missing references and the code checks as inputs, and at
-most MAX_STEPS steps, then one answer in V1's format (verdict +
+most MAX_STEPS steps (10), then one answer in V1's format (verdict +
 findings). A finding is kept only if its quote is in the plan (or, for 'missing' with no quote, its
 file and section exist); the locator places it and to_report writes the report.
 
@@ -44,9 +44,9 @@ from agent.systems.v1 import Finding, JudgeItem, PlanReviewer, Verdict, verdict_
 from agent.facts import plan_code_notes
 from agent.tools import make_tools, render_missing_refs
 
-MAX_STEPS = 8                   # tool calls per item, at most (then ReAct writes its answer). V4.0 used 6,
-                                # V4.1 8, V4.1 + arithmetic 10; V4.2 8 again: the agent now sees its budget
-MAX_STEPS_41 = 10               # V4.1 + arithmetic (2026-12-08), kept for the v4v41 / v4v-net comparisons
+MAX_STEPS = 10                  # tool calls per item, at most (then ReAct writes its answer). V4.0 used 6,
+                                # V4.1 8, the main V4 (V4.1 + arithmetic + safety net) 10
+BUDGET_STEPS = 8                # V4.2's budget-aware agent (an ablation): it sees its steps, so 8 again
 V4Verdict = Literal["present", "problem", "not_applicable", "not_found"]   # V4.2: "not_found" = search ran short
 READ_CHARS = 4000               # read_section's answer is cut here (a cost cap)
 AGENT_TOOLS = ("search_plan", "grep", "read_section", "outline", "calculate")   # missing refs, code checks: inputs
@@ -95,7 +95,7 @@ def _agent_instructions(budget: bool = False) -> str:
              "\n      not_found      - your steps ran out before you could find where the content would be."),
             ("read the sections that should hold it.",
              "read the sections that should hold it."
-             f"\n    You have {MAX_STEPS} tool calls; every tool result ends with how many are left. Spend about half"
+             f"\n    You have {BUDGET_STEPS} tool calls; every tool result ends with how many are left. Spend about half"
              "\n    finding the content, keep the rest for cross-checking values and totals, and settle your"
              "\n    verdict before you run out."),
             ("add them with calculate, and compare. Keep two steps for"
@@ -234,14 +234,15 @@ def trajectory_log(item: Item, pred) -> dict:
 class PlanReviewerV4(dspy.Module):
     """V4. forward(case_dir) -> dspy.Prediction(flags, report, verdicts, trajectories, value_log).
 
-    V4.2 (defaults): budget_prompt=True (BudgetedReAct, the not_found verdict, MAX_STEPS) and
-    backup=True (the evidence rule and V1's judge as a blind second opinion on shaky 'missing').
-    PlanReviewerV4(budget_prompt=False, backup=False, max_steps=MAX_STEPS_41) is V4.1 + arithmetic."""
+    The main V4 (defaults, 2026-12-09): V4.1 + arithmetic, 10 steps, with the safety net (backup=True:
+    the evidence rule and V1's judge as a blind second opinion on shaky 'missing').
+    Ablations: backup=False is V4.1 + arithmetic alone (v4v41); budget_prompt=True with
+    max_steps=BUDGET_STEPS is V4.2's budget-aware agent (BudgetedReAct, the not_found verdict; v4v42)."""
 
     name = "v4"
 
     def __init__(self, max_steps: int = MAX_STEPS, threads: int = 8, min_confidence: float = 0.5,
-                 budget_prompt: bool = True, backup: bool = True):
+                 budget_prompt: bool = False, backup: bool = True):
         super().__init__()
         placeholders = make_tools(None)
         react = BudgetedReAct if budget_prompt else dspy.ReAct
