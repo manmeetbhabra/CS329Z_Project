@@ -53,6 +53,8 @@ def systems() -> dict[str, type]:
                                                                     max_steps=MAX_STEPS_41), name="v4v41"),
             "v4v-net": lambda: PlanReviewerV3(proposer=PlanReviewerV4(budget_prompt=False, max_steps=MAX_STEPS_41),
                                               name="v4v-net"),
+            "v4vp-net": lambda: PlanReviewerV3(proposer=WithPlausibility(
+                PlanReviewerV4(budget_prompt=False, max_steps=MAX_STEPS_41), "v4p-net"), name="v4vp-net"),
             "plaus": PlausibilityReviewer,                         # the plausibility check on its own
             "v3p": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV2(), "v2p"), name="v3p"),
             "v4vp": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV4(), "v4p"), name="v4vp")}
