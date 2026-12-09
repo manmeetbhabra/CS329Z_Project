@@ -207,4 +207,5 @@ class PlanReviewerV3(dspy.Module):
         validate(report)
         return dspy.Prediction(flags=kept, report=report, before=before.report, verifications=log,
                                verdicts=getattr(before, "verdicts", None), value_log=getattr(before, "value_log", None),
-                               trajectories=getattr(before, "trajectories", None))
+                               trajectories=getattr(before, "trajectories", None),
+                               plaus_log=getattr(before, "plaus_log", None))
