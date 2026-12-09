@@ -16,6 +16,8 @@
 #   missing_if    the test for MISSING content only: what is absent when the item fails as
 #                 'missing'. An item whose content is present can still fail as inconsistent or
 #                 implausible.
+#   tag_note      optional; shown only in the catalog that tags value findings with an item
+#                 (V2's value path, the plausibility check), to say which findings belong here
 #   catches       deficiency types this item can expose:
 #                 missing | inconsistent | implausible | missed_trigger
 #
@@ -75,6 +77,7 @@ items:
   kind: always
   applies_when: always
   missing_if: Operations are described only in general terms (e.g. "standard mining methods") without the mining method, main equipment or production rates.
+  tag_note: Use for wrong or conflicting facility sizes, quantities, acreages and production rates.
   catches: [missing, inconsistent, implausible]
 
 - id: ops-maps
@@ -84,6 +87,7 @@ items:
   kind: always
   applies_when: always for a mine with surface facilities
   missing_if: Facilities described in the text do not appear on (or are not referenced to) any map or figure.
+  tag_note: Use only for problems with the maps and figures themselves.
   catches: [missing, inconsistent]
 
 - id: ops-designs

@@ -285,6 +285,15 @@ def test_checklist_loads_all_51_items():
     assert "Missing if" in items[0].render() and items[0].query()
 
 
+def test_tag_notes_show_in_the_catalog_but_not_the_judges_prompt():
+    """TP-029: V2 filed a Table 3-1 acreage total under ops-maps; the notes say where it belongs."""
+    from agent.checklist import items_by_id, render_catalog
+    lines = {l.split(":")[0]: l for l in render_catalog().splitlines()}
+    assert "acreages" in lines["ops-description"] and "maps and figures themselves" in lines["ops-maps"]
+    assert lines["op-tin"].endswith(".")                                   # items without a note unchanged
+    assert "acreages" not in items_by_id()["ops-description"].render()
+
+
 def test_report_is_valid_and_cleans_up(tp000):
     from agent.anchor import anchor
     from agent.report import to_report

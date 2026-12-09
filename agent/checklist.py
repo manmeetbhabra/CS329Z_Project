@@ -29,6 +29,7 @@ class Item:
     missing_if: str
     catches: tuple[str, ...]
     trigger_facts: tuple[str, ...] = field(default=())
+    tag_note: str = ""        # catalog only: which findings belong under this item (render_catalog)
 
     def render(self) -> str:
         lines = [f"{self.id} ({self.cite}; {self.kind})", f"Requirement: {self.text}",
@@ -47,7 +48,8 @@ def load_checklist(path: Path = CHECKLIST) -> tuple[Item, ...]:
     return tuple(Item(id=d["id"], cite=d["cite"], section=d["section"], text=" ".join(d["text"].split()),
                       kind=d["kind"], applies_when=" ".join(str(d["applies_when"]).split()),
                       missing_if=" ".join(str(d["missing_if"]).split()), catches=tuple(d.get("catches") or ()),
-                      trigger_facts=tuple(d.get("trigger_facts") or ()))
+                      trigger_facts=tuple(d.get("trigger_facts") or ()),
+                      tag_note=" ".join(str(d.get("tag_note") or "").split()))
                  for d in data["items"])
 
 
@@ -57,6 +59,9 @@ def items_by_id(path: Path = CHECKLIST) -> dict[str, Item]:
 
 def render_catalog(path: Path = CHECKLIST, max_chars: int = 110) -> str:
     """All items, one short line each, for a model to tag a finding with a checklist id:
-    "op-identity: Name, mailing address and phone number of the operator(s).\\nop-tin: …" """
+    "op-identity: Name, mailing address and phone number of the operator(s).\\nop-tin: …"
+    An item's tag_note, if it has one, follows its text in parentheses: "ops-maps: Maps of … (Use
+    only for problems with the maps and figures themselves.)" """
     return "\n".join(f"{i.id}: {i.text if len(i.text) <= max_chars else i.text[:max_chars].rstrip() + '…'}"
+                     + (f" ({i.tag_note})" if i.tag_note else "")
                      for i in load_checklist(path))
