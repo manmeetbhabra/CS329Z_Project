@@ -77,7 +77,7 @@ items:
   kind: always
   applies_when: always
   missing_if: Operations are described only in general terms (e.g. "standard mining methods") without the mining method, main equipment or production rates.
-  tag_note: Use for wrong or conflicting facility sizes, quantities, acreages and production rates.
+  tag_note: Use for wrong or conflicting plan-wide quantities, acreages, tonnages and production rates.
   catches: [missing, inconsistent, implausible]
 
 - id: ops-maps
@@ -98,6 +98,7 @@ items:
   applies_when: the project has a pit/mining area, processing facility, waste rock facility or tailings facility
   trigger_facts: [has_open_pit, has_processing_facility, has_waste_rock_facility, has_tailings_facility]
   missing_if: A facility is named but has no design parameters (capacity, footprint, height, slopes) or cross-section reference.
+  tag_note: Use for a single facility's design values (capacity, footprint, height, slopes).
   catches: [missing, inconsistent, implausible]
 
 - id: ops-water-management
@@ -389,7 +390,7 @@ items:
   text: Operational and baseline environmental information as BLM requests — geology, paleontology, caves, hydrology, soils, vegetation, wildlife, air quality, cultural resources, socioeconomics.
   kind: conditional
   applies_when: BLM requires it (in practice expected for EIS-level projects)
-  missing_if: A resource is listed without the study, source or summary of conditions.
+  missing_if: The plan neither summarizes baseline conditions nor points to completed baseline studies. A statement that baseline studies were completed and submitted to BLM, with summaries of the main resources, meets this; a resource from the list above that is not discussed is not by itself missing.
   catches: [missing, inconsistent]
 
 - id: baseline-acid-testing
