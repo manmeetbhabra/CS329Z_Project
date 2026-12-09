@@ -48,9 +48,17 @@ class CheckPlausible(dspy.Signature):
     rate, size, depth, date or design criterion in it is within the normal range for its purpose in
     mining and reclamation practice. Report only values a mining engineer or BLM reviewer would
     reject as implausible for what they describe, one finding per value, quoting the exact words
-    that state it. Judge only design, operating and reclamation values; ignore citations to laws
-    and rules, coordinates, sample counts, table totals and statements of intent. Most passages
-    have none."""
+    that state it.
+    - Judge only design, operating and reclamation values. Ignore citations to laws and rules,
+      coordinates, sample counts and table totals, and ignore goals, targets and statements of
+      intent, such as "100 percent of X will be reused", "zero emissions" or "as close to the
+      reference area as possible".
+    - Read the whole passage first. If it gives evidence or a basis for the value (a test, a
+      site condition, a design standard), the value is not implausible unless that evidence is
+      itself wrong.
+    - Report only values that are clearly wrong for their purpose, not values that are merely
+      low or high, or near the edge of the usual range.
+    Most passages have none."""
 
     site: str = dspy.InputField(desc="the project and its setting")
     passage: str = dspy.InputField(desc="'file · §section · pages · heading', then the passage text")
