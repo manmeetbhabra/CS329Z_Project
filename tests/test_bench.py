@@ -218,6 +218,19 @@ def test_oracle_scores_perfectly(clean_key):
     assert s["recall"] == 1.0 and s["precision"] == 1.0 and s["false_alarms_total"] == 0
 
 
+def test_only_the_three_deleted_section_cases_are_marked(clean_key):
+    cases = [score.Case.from_dict(c) for c in clean_key["cases"]]
+    assert sorted(c.id for c in cases if c.removes_a_section) == ["TP-002", "TP-005", "TP-010"]
+    assert not any(c.removes_a_section and c.removes_a_file for c in cases)
+
+
+def test_deleted_section_is_caught_by_checklist_id_wherever_the_flag_points(clean_key):
+    case = next(c for c in clean_key["cases"] if c["case_id"] == "TP-005")
+    elsewhere = {"checklist_id": "op-tin", "type": "missing", "file": "body.md", "section": "1.2"}
+    assert score.score_case(case, [elsewhere])["caught"]
+    assert not score.score_case(case, [elsewhere | {"checklist_id": "op-name"}])["caught"]
+
+
 def test_empty_reports_score_zero_recall(clean_key):
     s = score.score(clean_key, {})["summary"]
     assert s["recall"] == 0.0 and s["precision"] is None and s["false_alarms_total"] == 0

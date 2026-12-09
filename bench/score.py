@@ -14,8 +14,8 @@ The rule (one rule, see hit()):
   checklist_ids) at the right place (any one of the case's locations).
   * Right place = same file and, if both name a section, the same section or a subsection of it;
     otherwise pages within +/-1. A flag with no section and no pages has no place, and never matches.
-  * One exception: when the flaw deleted a whole document, there is nothing left to point at, so
-    the right checklist item alone is enough.
+  * One exception: when the flaw deleted a whole document or a whole section, there is nothing
+    left to point at, so the right checklist item alone is enough.
   * The flag's type is not used.
   Each case has one planted flaw. The first flag that catches it counts; later ones are
   duplicates (neither right nor wrong). Every other flag is a false alarm.
@@ -122,13 +122,16 @@ class Case:
     checklist_ids: tuple[str, ...]           # any one is a correct item
     locations: tuple[Location, ...]          # any one is a correct spot
     removes_a_file: bool = False             # the flaw deleted a whole document
+    removes_a_section: bool = False          # the flaw deleted a whole section (heading and all)
 
     @classmethod
     def from_dict(cls, d: dict) -> Case:
         """Build a Case from one entry of key["cases"].
 
         Each answer-key location has a single "page" (or None); it becomes a pages tuple. A
-        location with role "file" means the planted flaw deleted that whole document.
+        location with role "file" means the planted flaw deleted that whole document. A location
+        whose original text starts with a heading and whose replacement is empty means the flaw
+        deleted that whole section.
 
         >>> c = Case.from_dict({"case_id": "TP-001", "type": "missing", "difficulty": "easy",
         ...     "checklist_ids": ["ops-spill-contingency"],
@@ -139,8 +142,14 @@ class Case:
         ...     "checklist_ids": ["ops-designs"],
         ...     "locations": [{"file": "body.md", "section": "3.5", "page": 51, "role": "content"},
         ...                   {"file": "body.md", "section": "3.5", "page": 51, "role": "related"}]})
-        >>> c.locations[0], c.removes_a_file
-        (Location(file='body.md', section='3.5', pages=(51,)), False)
+        >>> c.locations[0], c.removes_a_file, c.removes_a_section
+        (Location(file='body.md', section='3.5', pages=(51,)), False, False)
+        >>> c = Case.from_dict({"case_id": "TP-005", "type": "missing", "difficulty": "easy",
+        ...     "checklist_ids": ["op-tin"],
+        ...     "locations": [{"file": "body.md", "section": "1.5", "page": 20, "role": "content",
+        ...                    "original": "### 1.5 Taxpayer Identification Number ...", "replacement": ""}]})
+        >>> c.removes_a_file, c.removes_a_section
+        (False, True)
         """
         locations = tuple(
             Location(file=l.get("file") or None,
@@ -150,7 +159,21 @@ class Case:
         return cls(id=d["case_id"], type=d["type"], difficulty=d["difficulty"],
                    checklist_ids=tuple(d.get("checklist_ids") or ()),
                    locations=locations,
-                   removes_a_file=any(l.get("role") == "file" for l in d.get("locations") or []))
+                   removes_a_file=any(l.get("role") == "file" for l in d.get("locations") or []),
+                   removes_a_section=any(_deletes_a_section(l) for l in d.get("locations") or []))
+
+
+def _deletes_a_section(loc: dict) -> bool:
+    """Did this answer-key edit delete a whole section: a heading and its text, replaced by nothing?
+
+    >>> _deletes_a_section({"original": "#### 6.4.8 Wildlife Habitat Restoration ...", "replacement": ""})
+    True
+    >>> _deletes_a_section({"original": "covered with six to 12 inches of growth media", "replacement": ""})
+    False
+    >>> _deletes_a_section({"original": "#### 3.5 Waste Rock", "replacement": "#### 3.5 Waste rock"})
+    False
+    """
+    return loc.get("replacement") == "" and (loc.get("original") or "").lstrip().startswith("#")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -214,7 +237,7 @@ def hit(flag: Flag, case: Case) -> bool:
     """Did this flag find the flaw planted in this case? Right checklist item at the right place.
 
       1. Is flag.checklist_id one of case.checklist_ids?   no  -> False
-      2. Did the flaw delete a whole document?             yes -> True (nothing to point at)
+      2. Did the flaw delete a whole document or section?  yes -> True (nothing to point at)
       3. Is the flag's spot one of the case's spots?       -> that answer
 
     Example, modelled on TP-031: the pond fences are made 2 ft tall (an implausible flaw,
@@ -250,6 +273,18 @@ def hit(flag: Flag, case: Case) -> bool:
     >>> hit(flag("pf-fire", "4.12"), removed)                           # wrong item
     False
 
+    A deleted section (TP-002 leaves out §6.5.16): the same, since the section no longer exists.
+    >>> gone = Case("TP-002", "missing", "medium", ("rec-structures-removal",),
+    ...             (Location("body.md", "6.5.16", (119,)),), removes_a_section=True)
+    >>> hit(flag("rec-structures-removal", "6.5.8"), gone)              # cites the cross-reference
+    True
+    >>> hit(flag("rec-topsoil", "6.5.8"), gone)                         # wrong item
+    False
+    >>> reworded = Case("TP-020", "vague", "subtle", ("rec-topsoil",),
+    ...                 (Location("body.md", "6.4.1", (107,)),))       # text cut, section still there
+    >>> hit(flag("rec-topsoil", "6.5.2"), reworded)                     # so the place still matters
+    False
+
     The clean control has no checklist items, so nothing ever hits it.
     >>> control = Case("TP-000", "none", "none", (), ())
     >>> hit(flag("pf-exclusion", "3.17"), control)
@@ -258,8 +293,8 @@ def hit(flag: Flag, case: Case) -> bool:
     # 1. Wrong item (always the case for the control, which has none).
     if flag.checklist_id not in case.checklist_ids:
         return False
-    # 2. The flaw deleted a whole document: there is nothing left to point at.
-    if case.removes_a_file:
+    # 2. The flaw deleted a whole document or section: there is nothing left to point at.
+    if case.removes_a_file or case.removes_a_section:
         return True
     # 3. The flag's spot must match one of the case's spots.
     return overlaps(flag, case)
