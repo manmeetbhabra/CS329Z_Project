@@ -72,11 +72,32 @@ def plan_map(index: PlanIndex) -> str:
 
 
 def render_missing_refs(refs: list) -> str:
-    """'"Section 6.5.16" in body.md §6.5.6 p.114: target not found' per line, or a one-line all-clear."""
+    """'"Section 6.5.16" in body.md §6.5.6 p.114: target not found' per line, or a one-line all-clear.
+    A target with more than GROUP_REFS dangling references gets one summary line instead (TP-004's
+    ~110 "Figure N" references to the deleted figures.md):
+    '101 references such as "Figure 1" (in body.md §2.1 p.21, §2.2 p.21, …): figures.md is not in this plan'"""
     if not refs:
         return "Every referenced section and appendix exists."
-    return "\n".join(f'"{r.text}" in {r.location.file} §{r.location.section or "-"} '
-                     f"p.{','.join(map(str, r.location.pages))}: target not found" for r in refs)
+    by_target: dict[str, list] = {}
+    for r in refs:
+        by_target.setdefault(r.target, []).append(r)
+    lines, done = [], set()
+    for r in refs:                                       # document order, one summary per big target
+        group = by_target[r.target]
+        if len(group) <= GROUP_REFS:
+            lines.append(f'"{r.text}" in {r.location.file} §{r.location.section or "-"} '
+                         f"p.{','.join(map(str, r.location.pages))}: target not found")
+        elif r.target not in done:
+            done.add(r.target)
+            places = list(dict.fromkeys(f'§{g.location.section or "-"} p.{",".join(map(str, g.location.pages))}'
+                                        for g in group))[:5]          # distinct places, first five
+            places = ", ".join(places)
+            lines.append(f'{len(group)} references such as "{r.text}" (in {r.location.file} {places}, …): '
+                         f"{r.target} is not in this plan")
+    return "\n".join(lines)
+
+
+GROUP_REFS = 3      # up to this many dangling references to one target are listed one per line
 
 
 def make_tools(case: str | Path | PlanIndex | None, read_chars: int = 6000) -> dict[str, dspy.Tool]:

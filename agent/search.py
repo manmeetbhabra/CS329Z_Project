@@ -36,6 +36,10 @@ SNIPPET_CHARS = 300
 # MAX_TOP_SECTION is a CFR/NAC/statute paragraph ("Section 3809.401", "Section 404"), not a plan section.
 SECTION_REF = re.compile(r"\b(?:Sections?|§)\s*(\d+(?:\.\d+)*)", re.I)
 APPENDIX_REF = re.compile(r"\bAppendix\s+([A-Z])\b")
+# "Figure 7", "Figures 7 and 8" (first one). Only in body.md: the appendices number their own
+# figures, which are not in figures.md.
+FIGURE_REF = re.compile(r"\bFigures?\s+(\d+)\b")
+FIGURES_FILE = "figures.md"
 MAX_TOP_SECTION = 20
 
 
@@ -76,8 +80,8 @@ class Ref:
     Ref("appendix", "appendix_A.md", "Appendix A", Location("body.md", "1.6", (20,)), exists=True)
     Ref("section", "6.5.16", "Section 6.5.16", Location("body.md", "6.5.6", (114,)), exists=False)  # TP-002
     """
-    kind: str             # "section" | "appendix"
-    target: str           # "6.5.16" | "appendix_E.md"
+    kind: str             # "section" | "appendix" | "figure"
+    target: str           # "6.5.16" | "appendix_E.md" | "figures.md"
     text: str             # the matched words, e.g. "Section 6.5.16"
     location: Location    # where the reference itself is
     exists: bool
@@ -129,18 +133,26 @@ class PlanSearch:
     # --- cross-references -----------------------------------------------------------------
 
     def refs(self) -> list[Ref]:
-        """Every 'Section X' and 'Appendix Y' mention in the plan, with whether its target exists.
+        """Every 'Section X' and 'Appendix Y' mention in the plan, and every 'Figure N' in body.md,
+        with whether its target exists.
 
         A section reference counts as existing if that section number is a heading in the same
         file or in body.md (appendices often cite the plan body). An appendix reference exists if
         the case has that appendix's file. "Section 3.0" is read as "3"; "Section 3809.401" (a CFR
-        paragraph) is skipped. Computed once, then cached.
-        refs() on TP-000 -> 124 Refs, starting  Ref("section", "6", "Section 6", Location("body.md", None, (8,)), True)"""
+        paragraph) is skipped. A figure reference exists if the case has figures.md and its table
+        lists that figure number (TP-004 deletes figures.md, so ~110 body references dangle).
+        Computed once, then cached.
+        refs() on TP-000 -> 218 Refs (101 of them "Figure N" in body.md), starting  Ref("section", "6", "Section 6", Location("body.md", None, (8,)), True)"""
         if self._refs is None:
             appendices = {_appendix_letter(f): f for f in self.index.files if _appendix_letter(f)}
+            figures = _figure_numbers(self.index.text(FIGURES_FILE)) if FIGURES_FILE in self.index.files else set()
             out = []
             for file in self.index.files:
                 text = self.index.text(file)
+                if file == "body.md":
+                    for m in FIGURE_REF.finditer(text):
+                        out.append(Ref("figure", FIGURES_FILE, m.group(0),
+                                       self.index.locate(file, m.start(), m.end()), m.group(1) in figures))
                 for m in SECTION_REF.finditer(text):
                     number = re.sub(r"(\.0)+$", "", m.group(1).rstrip("."))   # "3.0" is how plans write "3"
                     if int(number.split(".")[0]) > MAX_TOP_SECTION:
@@ -161,7 +173,8 @@ class PlanSearch:
         """References to sections or appendices that are not in this case.
         TP-000 -> [Ref("section", "1.5.4", …, Location("appendix_C.md", "1.5", (11,)), False)]  (a real gap in the plan)
         TP-001 -> adds two Refs to "appendix_E.md" (cited in body §4.12 and §5.3; the appendix was deleted)
-        TP-002 -> adds three Refs to "6.5.16" (cited in body §6.5.6, §6.5.8, §6.5.13; the section was deleted)"""
+        TP-002 -> adds three Refs to "6.5.16" (cited in body §6.5.6, §6.5.8, §6.5.13; the section was deleted)
+        TP-004 -> adds 101 Refs to "figures.md" (every "Figure N" in the body; the figure set was deleted)"""
         return [r for r in self.refs() if not r.exists]
 
     # --- several queries at once ----------------------------------------------------------
@@ -273,6 +286,12 @@ def phrase_pattern(phrase: str) -> re.Pattern | None:
     if p[-1].isdigit():
         body = body + r"(?![\d]|[.,]\d)"
     return re.compile(body)
+
+
+def _figure_numbers(text: str) -> set[str]:
+    """The figure numbers in figures.md's table: the first cell of each row that is a number.
+    "| 1 | County Map and Vicinity Map | … |" -> {"1", …, "19"}"""
+    return set(re.findall(r"^\|\s*(\d+)\s*\|", text, re.M))
 
 
 def _appendix_letter(file: str) -> str | None:

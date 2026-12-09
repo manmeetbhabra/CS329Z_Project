@@ -201,6 +201,25 @@ def test_missing_refs_find_a_deleted_appendix_and_section():
     assert any(r.target == "6.5.16" for r in tp002.missing_refs())
 
 
+def test_missing_refs_find_a_deleted_figure_set_in_one_line():
+    """TP-004 deletes figures.md: every "Figure N" in the body dangles, summarized in one line;
+    the appendices' own figures (Appendix C's "Figure 1") are not references to figures.md."""
+    from agent.search import PlanSearch
+    from agent.tools import render_missing_refs
+    tp004 = PlanSearch(PlanIndex.load(CASES / "TP-004"))
+    dangling = [r for r in tp004.missing_refs() if r.target == "figures.md"]
+    assert len(dangling) > 50 and all(r.location.file == "body.md" for r in dangling)
+    text = render_missing_refs(tp004.missing_refs())
+    assert text.count("figures.md is not in this plan") == 1 and len(text.splitlines()) == 2
+
+
+def test_few_dangling_refs_are_still_listed_one_per_line():
+    from agent.search import PlanSearch
+    from agent.tools import render_missing_refs
+    text = render_missing_refs(PlanSearch(PlanIndex.load(CASES / "TP-002")).missing_refs())
+    assert text.count('"Section 6.5.16"') == 3 and "is not in this plan" not in text
+
+
 def test_clean_plan_has_almost_no_missing_refs(search000):
     """Only the published plan's own broken reference (appendix C cites a §1.5.4 it doesn't have)."""
     assert [r.target for r in search000.missing_refs()] == ["1.5.4"]
