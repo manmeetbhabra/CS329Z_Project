@@ -88,6 +88,22 @@ def test_table_total_rules():
     assert table_total_checks(table.replace("16.0", "15.0")) == []
 
 
+def test_list_tables_merge_page_split_pieces_and_skip_short_tables():
+    from agent.facts import list_tables
+    piece = "| Name | No. |\n|---|---|\n" + "".join(f"| C | {i} |\n" for i in range(15))
+    assert list_tables(piece + "\n<!-- page 2 -->\n\n" + piece) == [(("Name", "No."), 30)]
+    assert list_tables(piece) == []                                           # 15 rows: a summary, not a list
+
+
+def test_code_notes_give_the_claim_count_only_where_appendix_A_is_cited():
+    """TP-030: §1.6 says 429 claims and cites Appendix A, which lists 492."""
+    from agent.facts import code_notes, list_counts
+    ix = PlanIndex.load(CASES / "TP-030")
+    assert list_counts(ix)["A"].startswith("Appendix A lists 492 entries")
+    noted = {c.section for c in numeric_chunks(ix) if any("Appendix A lists" in n for n in code_notes(ix.chunk_text(c), ix))}
+    assert noted == {"1.6"}
+
+
 # ----------------------------------------------------------------- the value path, scripted
 def _scripted(module, chunk_answer, conflict_answer=None):
     """Replace the two batch calls: chunk_answer(passage) and conflict_answer(statements) -> Prediction."""

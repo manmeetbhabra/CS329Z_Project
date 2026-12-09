@@ -26,7 +26,7 @@ from pydantic import BaseModel
 
 from agent.anchor import anchor
 from agent.checklist import render_catalog
-from agent.facts import Fact, Group, PlacedFact, disagreements, group_facts, numeric_chunks, table_total_checks
+from agent.facts import Fact, Group, PlacedFact, code_notes, disagreements, group_facts, numeric_chunks
 from agent.plan import PAGE_MARKER, Chunk, PlanIndex
 from agent.report import FlagDraft, to_report
 from agent.systems.v1 import PlanReviewer
@@ -57,8 +57,10 @@ class CheckChunk(dspy.Signature):
     2. Report a finding only if:
        (a) two values in this passage disagree about the same thing under the same conditions
            (e.g. the text and a table, or two items of one list);
-       (b) parts stated in this passage do not add up to a total it states (the 'arithmetic' input
-           lists table totals that code already found not to add up - check and report them); or
+       (b) parts stated in this passage do not add up to a total it states, or a count it states
+           does not match a list it cites (the 'arithmetic' input gives table totals that code
+           already found not to add up, and how many entries a cited list appendix has - check
+           them against the passage and report any mismatch); or
        (c) a design or performance value is one no mining engineer or BLM reviewer would accept
            for what it describes.
        Different phases, facilities, scenarios or units are not conflicts. Rounding is not a
@@ -66,7 +68,7 @@ class CheckChunk(dspy.Signature):
     Tag each finding with the ONE checklist item it bears on. Copy values exactly into quotes."""
 
     passage: str = dspy.InputField(desc="'file · §section · pages · heading', then the passage text")
-    arithmetic: str = dspy.InputField(desc="table totals that code found not to add up in this passage, or 'none'")
+    arithmetic: str = dspy.InputField(desc="code's arithmetic: table totals in this passage that don't add up, and entry counts of list appendices it cites; or 'none'")
     catalog: str = dspy.InputField(desc="checklist items, one per line: 'id: requirement'")
     facts: list[Fact] = dspy.OutputField()
     findings: list[ValueFinding] = dspy.OutputField(desc="usually empty")
@@ -107,8 +109,9 @@ def render_group(g: Group) -> str:
 
 
 def _arithmetic(c: Chunk, index: PlanIndex) -> str:
-    """Code's table-total notes for this chunk, or 'none' (agent.facts.table_total_checks)."""
-    notes = table_total_checks(PAGE_MARKER.sub(" ", index.chunk_text(c)))
+    """Code's arithmetic notes for this chunk, or 'none' (agent.facts.code_notes): table totals
+    that don't add up, and how many entries a list appendix the chunk cites has."""
+    notes = code_notes(index.chunk_text(c), index)
     return "\n".join(notes) if notes else "none"
 
 

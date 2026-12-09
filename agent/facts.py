@@ -326,6 +326,66 @@ def table_total_checks(text: str, tol: float = 0.005) -> list[str]:
     return notes
 
 
+LIST_MIN_ROWS = 20          # a table this long is a list (claims, wells, sites), not a summary
+
+
+def list_tables(text: str) -> list[tuple[tuple[str, ...], int]]:
+    """The long tables in one document, as (header, number of data rows). Page breaks split a
+    table into pieces that repeat the header; pieces with the same header are counted as one.
+    Header, |---| and empty rows are not counted. Only tables of LIST_MIN_ROWS rows or more.
+    appendix_A.md -> [(("Claim Name", "Claim Number", …, "Nevada Mining Claim Number"), 492)]"""
+    counts: dict[tuple[str, ...], int] = {}
+    header: tuple[str, ...] | None = None
+    for line in text.splitlines() + [""]:
+        s = line.strip()
+        if not (s.startswith("|") and s.endswith("|")):
+            header = None
+            continue
+        cells = tuple(c.strip() for c in s.strip("|").split("|"))
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        if header is None:
+            header = cells
+            counts.setdefault(header, 0)
+        elif cells != header and any(cells):
+            counts[header] += 1
+    return [(h, n) for h, n in counts.items() if n >= LIST_MIN_ROWS]
+
+
+def list_counts(index: PlanIndex) -> dict[str, str]:
+    """For each appendix that is mainly a list, a note giving how many entries it lists, by letter.
+    TP-000 -> {"A": "Appendix A lists 492 entries in its table (columns: Claim Name, Claim Number, …)", …}
+    Computed once per index."""
+    cached = _LIST_COUNTS.get(id(index))
+    if cached is not None and cached[0] is index:
+        return cached[1]
+    out = {}
+    for file in index.files:
+        m = re.match(r"appendix_([A-Z])(?:_|\.)", file)
+        tables = list_tables(PAGE_MARKER.sub(" ", index.text(file))) if m else []
+        if tables:
+            header, n = max(tables, key=lambda t: t[1])
+            cols = ", ".join(c for c in header[:2] if c)
+            out[m.group(1)] = f"Appendix {m.group(1)} lists {n:,} entries in its table (columns: {cols}, …)"
+    _LIST_COUNTS[id(index)] = (index, out)
+    return out
+
+
+_LIST_COUNTS: dict[int, tuple[PlanIndex, dict[str, str]]] = {}
+_APPENDIX_CITED = re.compile(r"\bAppendix\s+([A-Z])\b")
+
+
+def code_notes(text: str, index: PlanIndex) -> list[str]:
+    """Plain-arithmetic notes on a piece of plan text, for a model that reads it: table totals
+    that don't add up (table_total_checks), and the entry count of any list appendix the text
+    cites (list_counts). V2's value path and V4's tools both use it.
+    §1.6 of TP-030 ("LNC owns 429 … claims … Appendix A") -> ["Appendix A lists 492 entries in its table (…)"]"""
+    text = PAGE_MARKER.sub(" ", text)
+    counts = list_counts(index)
+    cited = sorted({m.group(1) for m in _APPENDIX_CITED.finditer(text)})
+    return table_total_checks(text) + [counts[l] for l in cited if l in counts]
+
+
 # ---------------------------------------------------------------------------- which chunks
 
 _UNIT_WORDS = (r"(?:%|°|percent|acres?|feet|foot|ft|inch(?:es)?|miles?|years?|yrs?|months?|days?|hours?"
