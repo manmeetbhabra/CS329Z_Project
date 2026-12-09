@@ -218,6 +218,66 @@ def group_facts(facts: list[PlacedFact]) -> list[list[PlacedFact]]:
     return list(groups.values())
 
 
+TOTAL_GROUP_SIZES = (3, 12)   # a total and at least two parts; bigger groups are too loose to read
+
+
+def whole_unit(f: Fact) -> Fact:
+    """The fact with a unit word that slipped into its value moved back to the unit, when the
+    joined unit is a known spelling: ("210.2 M", "CY") -> ("210.2", "M CY"). Anything else unchanged."""
+    m = re.match(r"^(.*\d)\s+([A-Za-z]+)$", f.value.strip())
+    if m and f.unit.strip():
+        joined = f"{m.group(2)} {f.unit.strip()}"
+        if any(" ".join(joined.lower().split()) == spelling for spelling, _, _ in _SPELLINGS):
+            return f.model_copy(update={"value": m.group(1), "unit": joined})
+    return f
+
+
+def subject_groups(facts: list[PlacedFact], sizes: tuple[int, int] = TOTAL_GROUP_SIZES) -> list[list[PlacedFact]]:
+    """Quantities about one subject in one unit, whatever their attribute: where a total and its
+    parts can be (TP-027: "waste rock generated 210.2 M CY", "waste rock placed in the pit 144.3
+    M CY", "waste rock from the pit to the WRSFs 45.9 M CY"). Single-link on same_subject within a
+    canonical unit; facts with no unit, exact repeats at one place and groups outside sizes are left out."""
+    by_unit: dict[str, list[int]] = {}
+    seen = set()
+    for i, pf in enumerate(facts):
+        f = whole_unit(pf.fact)
+        unit = normalize_unit(f.unit)[0]
+        key = (pf.place, canonical_value(f), unit)
+        if not unit or canonical_value(f) is None or key in seen:
+            continue
+        seen.add(key)
+        by_unit.setdefault(unit, []).append(i)
+    parent = list(range(len(facts)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for idx in by_unit.values():
+        for x in range(len(idx)):
+            for y in range(x + 1, len(idx)):
+                if same_subject(facts[idx[x]].fact.subject, facts[idx[y]].fact.subject):
+                    parent[find(idx[x])] = find(idx[y])
+    groups: dict[int, list[PlacedFact]] = {}
+    for idx in by_unit.values():
+        for i in idx:
+            groups.setdefault(find(i), []).append(facts[i])
+    return [g for g in groups.values() if sizes[0] <= len(g) <= sizes[1]]
+
+
+def sum_mismatch(total: Fact, parts: list[Fact], tol: float = 0.005) -> float | None:
+    """The parts' sum if it misses the total by more than tol (0.5%), else None. Code does the
+    arithmetic; a range value ("six to 12") can't be summed, so it gives None.
+    sum_mismatch(210.2 M CY, [144.3 M CY, 45.9 M CY]) -> 190.2;  with 210.2 -> 190.2 changed back: None"""
+    values = [canonical_value(whole_unit(f)) for f in [total, *parts]]
+    if len(parts) < 2 or any(v is None or v[0] != v[1] for v in values):
+        return None
+    t, s = values[0][0], sum(v[0] for v in values[1:])
+    return s if abs(s - t) > tol * max(abs(t), 1e-9) else None
+
+
 @dataclass
 class Group:
     """A group of copies whose values disagree."""

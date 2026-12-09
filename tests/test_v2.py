@@ -110,6 +110,8 @@ def _scripted(module, chunk_answer, conflict_answer=None):
     module.check_chunk.batch = lambda exs, **kw: [chunk_answer(e.passage) for e in exs]
     module.check_conflict.batch = lambda exs, **kw: [(conflict_answer or (lambda s: dspy.Prediction(
         conflict=False, wrong=[], checklist_id="", reason="", confidence=0.0)))(e.statements) for e in exs]
+    module.check_total.batch = lambda exs, **kw: [dspy.Prediction(total=0, parts=[], checklist_id="", confidence=0.0)
+                                                  for e in exs]
     return module
 
 
@@ -183,3 +185,54 @@ def test_fact_probe_reports_extraction_and_grouping():
     row = probe_case(gold, log, caught=False)
     assert row["extracted"] and row["grouped"] and row["label"] == "value-judge miss"
     assert probe_case(gold, {"facts": [], "local": [], "groups": []}, caught=False)["label"] == "extraction miss"
+
+
+# ----------------------------------------------------------------- totals against their parts
+def _mcy(value, subject, section, quote=None):
+    return PlacedFact(Fact(subject=subject, attribute="volume", value=value, unit="M CY", quote=quote or f"{value} M CY"),
+                      "body.md", section, (47,))
+
+
+WASTE = [_mcy("210.2", "Waste rock material", "3.4"), _mcy("144.3", "Waste rock placed in the open pit", "3.4.2"),
+         _mcy("45.9", "Waste rock material from open pit operation", "3.5")]
+
+
+def test_subject_groups_put_a_total_with_its_parts_and_code_does_the_sum():
+    from agent.facts import subject_groups, sum_mismatch
+    [g] = subject_groups(WASTE + [_mcy("32.7", "West WRSF", "3.5")])          # West WRSF is another subject
+    assert [pf.fact.value for pf in g] == ["210.2", "144.3", "45.9"]
+    assert abs(sum_mismatch(WASTE[0].fact, [WASTE[1].fact, WASTE[2].fact]) - 190.2) < 1e-6
+    assert sum_mismatch(_mcy("190.2", "x", "3.4").fact, [WASTE[1].fact, WASTE[2].fact]) is None   # adds up
+    assert sum_mismatch(_mcy("six to 12", "x", "3.4").fact, [WASTE[1].fact, WASTE[2].fact]) is None  # a range
+
+
+def _totals(answer, facts=WASTE):
+    from agent.systems.v2 import ValueReviewer
+    m = ValueReviewer()
+    m.check_total.batch = lambda exs, **kw: [answer for _ in exs]
+    return m._check_totals(facts, "ops-description: …")
+
+
+def test_a_total_that_misses_its_parts_becomes_a_finding_at_the_total():
+    found, [row] = _totals(dspy.Prediction(total=1, parts=[2, 3], checklist_id="ops-description", confidence=0.8))
+    [f] = found
+    assert (f["section"], f["checklist_id"], f["status"], f["path"]) == ("3.4", "ops-description", "inconsistent", "value-total")
+    assert "190.2" in f["reason"] and "210.2" in f["reason"] and abs(row["sum"] - 190.2) < 1e-6
+
+
+def test_no_total_or_a_matching_total_gives_no_finding():
+    assert _totals(dspy.Prediction(total=0, parts=[], checklist_id="", confidence=0.0))[0] == []
+    fixed = [_mcy("190.2", "Waste rock material", "3.4")] + WASTE[1:]
+    assert _totals(dspy.Prediction(total=1, parts=[2, 3], checklist_id="ops-description", confidence=0.8), fixed)[0] == []
+    assert _totals(dspy.Prediction(total=1, parts=[1, 2], checklist_id="ops-description", confidence=0.8))[0] == []  # one real part
+
+
+def test_a_unit_word_left_in_the_value_is_moved_back_to_the_unit():
+    """luna sometimes writes value "210.2 M", unit "CY"; that must still group and add with "M CY"."""
+    from agent.facts import subject_groups, whole_unit
+    f = whole_unit(Fact(subject="Waste rock", attribute="volume", value="210.2 M", unit="CY", quote="210.2 M CY"))
+    assert (f.value, f.unit) == ("210.2", "M CY")
+    assert whole_unit(Fact(subject="s", attribute="a", value="41", unit="years", quote="q")).value == "41"
+    split = [PlacedFact(whole_unit(pf.fact).model_copy(update={"value": pf.fact.value + " M", "unit": "CY"}),
+                        pf.file, pf.section, pf.pages) for pf in WASTE[:2]] + WASTE[2:]
+    assert len(subject_groups(split)) == 1
