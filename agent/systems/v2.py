@@ -27,7 +27,7 @@ from pydantic import BaseModel
 from agent.anchor import anchor
 from agent.checklist import render_catalog
 from agent.facts import (Fact, Group, PlacedFact, code_notes, disagreements, group_facts, numeric_chunks,
-                         subject_groups, sum_mismatch)
+                         fmt_number, subject_groups, sum_mismatch)
 from agent.plan import PAGE_MARKER, Chunk, PlanIndex
 from agent.report import FlagDraft, to_report
 from agent.systems.v1 import PlanReviewer
@@ -151,7 +151,7 @@ def render_statements(facts: list[PlacedFact], context: dict[int, str] | None = 
 def _arithmetic(c: Chunk, index: PlanIndex) -> str:
     """Code's arithmetic notes for this chunk, or 'none' (agent.facts.code_notes): table totals
     that don't add up, and how many entries a list appendix the chunk cites has."""
-    notes = code_notes(index.chunk_text(c), index)
+    notes = code_notes(index.chunk_text(c), index, c.file)
     return "\n".join(notes) if notes else "none"
 
 
@@ -298,7 +298,7 @@ class ValueReviewer(dspy.Module):
             row["sum"] = round(s, 6)
             found.append({"status": "inconsistent", "checklist_id": row["checklist_id"], "quote": total.fact.quote,
                           "other_quote": " / ".join(p.fact.quote for p in ps[:3]),
-                          "reason": (f"The parts add up to {' + '.join(p.fact.value for p in ps)} = {s:,.6g} "
+                          "reason": (f"The parts add up to {' + '.join(p.fact.value for p in ps)} = {fmt_number(s)} "
                                      f"{total.fact.unit}, not the stated total of {total.fact.value}."),
                           "confidence": row["confidence"], "file": total.file, "section": total.section,
                           "chunk_id": total.chunk_id, "path": "value-total"})

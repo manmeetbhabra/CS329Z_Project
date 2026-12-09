@@ -267,6 +267,12 @@ def subject_groups(facts: list[PlacedFact], sizes: tuple[int, int] = TOTAL_GROUP
     return [g for g in groups.values() if sizes[0] <= len(g) <= sizes[1]]
 
 
+def fmt_number(x: float) -> str:
+    """A computed number as a person writes it: 190.20000000000002 -> "190.2"; 1234567.0 -> "1,234,567"."""
+    x = round(x, 6)
+    return f"{x:,.0f}" if x == int(x) else f"{x:,.6f}".rstrip("0").rstrip(".")
+
+
 def sum_mismatch(total: Fact, parts: list[Fact], tol: float = 0.005) -> float | None:
     """The parts' sum if it misses the total by more than tol (0.5%), else None. Code does the
     arithmetic; a range value ("six to 12") can't be summed, so it gives None.
@@ -435,15 +441,30 @@ _LIST_COUNTS: dict[int, tuple[PlanIndex, dict[str, str]]] = {}
 _APPENDIX_CITED = re.compile(r"\bAppendix\s+([A-Z])\b")
 
 
-def code_notes(text: str, index: PlanIndex) -> list[str]:
+def code_notes(text: str, index: PlanIndex, file: str | None = None) -> list[str]:
     """Plain-arithmetic notes on a piece of plan text, for a model that reads it: table totals
     that don't add up (table_total_checks), and the entry count of any list appendix the text
-    cites (list_counts). V2's value path and V4's tools both use it.
+    cites (list_counts). V2's value path and V4's tools both use it. Text from an appendix (file)
+    naming itself is not a citation.
     §1.6 of TP-030 ("LNC owns 429 … claims … Appendix A") -> ["Appendix A lists 492 entries in its table (…)"]"""
     text = PAGE_MARKER.sub(" ", text)
     counts = list_counts(index)
-    cited = sorted({m.group(1) for m in _APPENDIX_CITED.finditer(text)})
+    own = re.match(r"appendix_([A-Z])(?:_|\.)", file or "")
+    cited = sorted({m.group(1) for m in _APPENDIX_CITED.finditer(text)} - ({own.group(1)} if own else set()))
     return table_total_checks(text) + [counts[l] for l in cited if l in counts]
+
+
+def plan_code_notes(index: PlanIndex) -> str:
+    """code_notes for every chunk of the plan, one line each with its place, for an agent that
+    reviews one item at a time and would not otherwise go looking for arithmetic (V4).
+    TP-029 -> 'body.md §3.3.4 p.45,46: Table row "Total": column "Proposed Total Disturbance" rows sum to 5,995.0 …'
+    TP-000 -> four lines: §1.6 cites Appendix A (492 entries); §5.7, §6.4.9, §6.10 cite Appendix I (59)"""
+    lines = []
+    for c in index.chunks:
+        for n in code_notes(index.chunk_text(c), index, c.file):
+            lines.append(f"{c.file} §{c.section or '-'} p.{','.join(map(str, c.pages)) or '-'}: {n}")
+    lines = list(dict.fromkeys(lines))
+    return "\n".join(lines) if lines else "None."
 
 
 # ---------------------------------------------------------------------------- which chunks

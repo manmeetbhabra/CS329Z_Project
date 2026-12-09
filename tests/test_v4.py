@@ -125,3 +125,41 @@ def test_v4_runs_through_the_harness_and_writes_trajectories(tmp_path, monkeypat
     assert summary["errors"] == 0 and summary["caught"] == 1
     rows = [json.loads(l) for l in (tmp_path / "v" / "trajectories" / "TP-021.jsonl").read_text().splitlines()]
     assert rows[0]["item"] == "ops-designs" and rows[0]["steps"][0]["tool"] == "grep"
+
+
+# ----------------------------------------------------------------- arithmetic for the agent
+def test_calculate_does_exact_sums_and_nothing_else():
+    from agent.tools import calculate
+    assert calculate("144.3 + 45.9") == "190.2"
+    assert calculate("5,545.0 - 1,166.1") == "4,378.9"
+    assert calculate('__import__("os").system("ls")').startswith("Error")
+    assert calculate("2**100").startswith("Error") and calculate("1/0").startswith("Error")
+
+
+def test_tool_results_carry_code_notes_only_where_there_is_arithmetic():
+    """TP-029's Table 3-1 total no longer adds up; TP-030's §1.6 cites Appendix A's 492-entry list."""
+    from agent.tools import NOTES_HEAD
+    tp029 = make_tools(CASES / "TP-029")
+    assert "5,995.0" in tp029["read_section"](file="body.md", section="3.3.4").split(NOTES_HEAD)[1]
+    tp030 = make_tools(CASES / "TP-030")
+    assert "Appendix A lists 492 entries" in tp030["grep"](phrase="unpatented lode mining claims")
+    clean = make_tools(CASES / "TP-000")
+    assert NOTES_HEAD not in clean["read_section"](file="body.md", section="3.3.4")
+    assert NOTES_HEAD not in clean["search_plan"](query="spill contingency plan")
+
+
+def test_every_item_agent_gets_the_plan_wide_code_checks():
+    from agent.facts import plan_code_notes
+    clean = plan_code_notes(PlanIndex.load(CASES / "TP-000")).splitlines()
+    assert len(clean) == 4 and all("lists" in l and l.startswith("body.md") for l in clean)   # no self-citations
+    tp029 = plan_code_notes(PlanIndex.load(CASES / "TP-029"))
+    assert 'body.md §3.3.4' in tp029 and "5,995.0" in tp029
+
+
+def test_v4_shows_an_items_scope_but_v1_does_not():
+    from agent.checklist import items_by_id
+    from agent.systems.v4 import requirement_text
+    items = items_by_id()
+    assert requirement_text(items["ops-description"]).endswith("Scope: " + items["ops-description"].tag_note)
+    assert requirement_text(items["op-tin"]) == items["op-tin"].render()
+    assert "Scope:" not in items["ops-description"].render()

@@ -234,7 +234,7 @@ def test_hybrid_merges_queries_without_repeats(search000):
 def test_tools_are_dspy_tools():
     from agent.tools import make_tools
     tools = make_tools(CASES / "TP-002")
-    assert set(tools) == {"search_plan", "grep", "read_section", "outline", "missing_references"}
+    assert set(tools) == {"search_plan", "grep", "read_section", "outline", "missing_references", "calculate"}
     assert "6.5.16" in tools["missing_references"]()
     assert "3.5 Waste Rock" in tools["read_section"](file="body.md", section="3.5")
 

@@ -9,8 +9,9 @@ agent (dspy.ReAct) decides what to search, what to read and when it has seen eno
     pred.verdicts       # one row per item (V1's format), plus the quote check's decisions
     pred.trajectories   # per item: each tool call, its arguments and the start of its result
 
-Per case: 51 ReAct loops in parallel, one per checklist item, each with four plan tools (search_plan,
-grep, read_section, outline) and at most MAX_STEPS steps, then one answer in V1's format (verdict +
+Per case: 51 ReAct loops in parallel, one per checklist item, each with five plan tools (search_plan,
+grep, read_section, outline, calculate), the missing references and the code checks as inputs, and at
+most MAX_STEPS steps, then one answer in V1's format (verdict +
 findings). A finding is kept only if its quote is in the plan (or, for 'missing' with no quote, its
 file and section exist); the locator places it and to_report writes the report.
 
@@ -37,11 +38,13 @@ from agent.report import FlagDraft, to_report
 from agent.search import PlanSearch
 from agent.systems.baseline import clean_quote
 from agent.systems.v1 import Finding, JudgeItem, Verdict, verdict_row
+from agent.facts import plan_code_notes
 from agent.tools import make_tools, render_missing_refs
 
-MAX_STEPS = 8                   # tool calls per item, at most (then ReAct writes its answer); V4.0 used 6
+MAX_STEPS = 10                  # tool calls per item, at most (then ReAct writes its answer); V4.0 used 6,
+                                # V4.1 8; 10 since the arithmetic checks (2026-12-08) need steps to spare
 READ_CHARS = 4000               # read_section's answer is cut here (a cost cap)
-AGENT_TOOLS = ("search_plan", "grep", "read_section", "outline")    # missing_references is an input
+AGENT_TOOLS = ("search_plan", "grep", "read_section", "outline", "calculate")   # missing refs, code checks: inputs
 OBSERVATION_LOG_CHARS = 300     # how much of each tool result the trajectory log keeps
 
 
@@ -68,8 +71,15 @@ def _agent_instructions() -> str:
          "\n    Then cross-check: a plan states the same value in several places (text, tables, appendices), and"
          "\n    one copy can disagree. For the key values you rely on (a capacity, area, volume, height, slope,"
          "\n    rate, depth or date), grep the facility's or quantity's name (e.g. 'West WRSF', 'pit depth') to"
-         "\n    find the other places that state it, and check that the values agree. Finish once you can give"
-         "\n    a verdict, and quote only what a tool showed you."),
+         "\n    find the other places that state it, and check that the values agree."
+         "\n\n    Check the arithmetic too; models misjudge sums, so never add numbers in your head:"
+         "\n    - code_checks lists problems that code already found. If one is in a section that holds"
+         "\n      this requirement's content, read that section and report the problem if it holds."
+         "\n    - For each total stated in the passages you read for this requirement (an amount generated,"
+         "\n      disturbed, stored or owned, or a count of claims, wells or sites), grep the thing it totals"
+         "\n      to find the amounts it is made of, add them with calculate, and compare. Keep two steps for"
+         "\n      this before you finish."
+         "\n    Finish once you can give a verdict, and quote only what a tool showed you."),
     ]
     for old, new in edits:
         assert old in text, f"V1's JudgeItem changed; update V4's edit: {old[:60]!r}"
@@ -77,9 +87,17 @@ def _agent_instructions() -> str:
     return text
 
 
+def requirement_text(item: Item) -> str:
+    """The item as V4's agent sees it: Item.render(), plus its catalog tag note as a 'Scope:' line
+    when it has one, so the agent knows which findings are its own (e.g. ops-description owns
+    wrong facility sizes, quantities and acreages, so it acts on a Table 3-1 total that doesn't add up)."""
+    return item.render() + (f"\nScope: {item.tag_note}" if item.tag_note else "")
+
+
 class ReviewItem(dspy.Signature):
-    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, missing if")
+    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, missing if, and for some items its scope")
     missing_references: str = dspy.InputField(desc="references in this plan to sections or appendices that do not exist")
+    code_checks: str = dspy.InputField(desc="code's exact arithmetic on the whole plan: table totals that don't add up, and how many entries a cited list appendix has (compare it with any count stated where it is cited)")
     verdict: Verdict = dspy.OutputField()
     findings: list[Finding] = dspy.OutputField(desc="the deficiencies; empty unless verdict is 'problem'")
     reason: str = dspy.OutputField(desc="one or two sentences on the verdict")
@@ -139,7 +157,9 @@ class PlanReviewerV4(dspy.Module):
         index = PlanIndex.load(case_dir)
         refs = render_missing_refs(PlanSearch(index).missing_refs())
         agent = self.for_case(index)
-        inputs = [dspy.Example(requirement=i.render(), missing_references=refs).with_inputs("requirement", "missing_references")
+        checks = plan_code_notes(index)
+        inputs = [dspy.Example(requirement=requirement_text(i), missing_references=refs, code_checks=checks
+                               ).with_inputs("requirement", "missing_references", "code_checks")
                   for i in self.items]
         answers = agent.batch(inputs, num_threads=self.threads, disable_progress_bar=True, max_errors=len(inputs))
         placed, rows, trajectories = [], [], []

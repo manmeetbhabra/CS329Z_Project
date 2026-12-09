@@ -11,12 +11,18 @@ Each tool returns plain text a model (or a person) can read: every passage start
 
 from __future__ import annotations
 
+import ast
+import operator
+import re
 from pathlib import Path
 
 import dspy
 
+from agent.facts import code_notes, fmt_number
 from agent.plan import PlanIndex
 from agent.search import Passage, PlanSearch
+
+NOTES_HEAD = "[Code check, exact arithmetic]"
 
 
 def render_passages(passages: list[Passage]) -> str:
@@ -100,8 +106,42 @@ def render_missing_refs(refs: list) -> str:
 GROUP_REFS = 3      # up to this many dangling references to one target are listed one per line
 
 
+def notes_block(notes: list[str]) -> str:
+    """Code's arithmetic notes as a block to append to a tool result, or "" when there are none
+    (so a result without notes is exactly what it was before notes existed)."""
+    return f"\n\n{NOTES_HEAD}\n" + "\n".join(notes) if notes else ""
+
+
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
+        ast.USub: operator.neg, ast.UAdd: operator.pos}
+
+
+def calculate(expression: str) -> str:
+    """Exact arithmetic on numbers from the plan, e.g. "144.3 + 45.9" -> "190.2". Use it whenever
+    the plan states a total and its parts, or a count, rate or duration you need to check.
+    Numbers, + - * / and parentheses only; thousands separators are fine ("5,545.0 - 1,166.1")."""
+    def ev(node):
+        if isinstance(node, ast.Expression):
+            return ev(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
+            return _OPS[type(node.op)](ev(node.left), ev(node.right))
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
+            return _OPS[type(node.op)](ev(node.operand))
+        raise ValueError("only numbers, + - * / and parentheses")
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", expression or "")
+    try:
+        value = ev(ast.parse(text, mode="eval"))
+    except ZeroDivisionError:
+        return "Error: division by zero"
+    except (SyntaxError, ValueError, TypeError, RecursionError) as e:
+        return f"Error: {e}"
+    return fmt_number(value) if abs(value) < 1e15 else str(value)
+
+
 def make_tools(case: str | Path | PlanIndex | None, read_chars: int = 6000) -> dict[str, dspy.Tool]:
-    """The five plan tools for one case, by name. read_section's answer is cut at read_chars.
+    """The six plan tools for one case, by name (calculate needs no case). read_section's answer is cut at read_chars.
 
     make_tools(None) gives placeholders: the same names, arguments and docstrings (so a dspy.ReAct
     built from them writes the same prompt), but every call raises. V4 builds its ReAct once from
@@ -116,22 +156,31 @@ def make_tools(case: str | Path | PlanIndex | None, read_chars: int = 6000) -> d
         if search is None:
             raise RuntimeError("no case loaded: these are placeholder tools")
 
+    def _passage_notes(passages: list[Passage]) -> str:
+        """Code's arithmetic on each passage's whole chunk (a snippet is too short to hold a table)."""
+        notes = [f"[{i}] {n}" for i, p in enumerate(passages, 1)
+                 for n in code_notes(index.chunk_text(index.chunks[p.chunk_id]), index, p.file)]
+        return notes_block(list(dict.fromkeys(notes)))
+
     def search_plan(query: str, k: int = 5) -> str:
         """Search the plan for passages about a topic (BM25 keyword search). Returns up to k
         passages, best first, each with its file, section and pages."""
         _need()
-        return render_passages(search.search(query, k=min(k, 10)))
+        found = search.search(query, k=min(k, 10))
+        return render_passages(found) + _passage_notes(found)
 
     def grep(phrase: str) -> str:
         """Find every place an exact phrase or number appears in the plan (case, spacing and
         thousands separators ignored). Use it to find all copies of a value or an exact name."""
         _need()
-        return render_passages(search.grep(phrase, k=20))
+        found = search.grep(phrase, k=20)
+        return render_passages(found) + _passage_notes(found)
 
     def read_section(file: str, section: str) -> str:
         """Read one numbered section of one file, e.g. file='body.md', section='3.5'."""
         _need()
-        return search.read_section(file, section, max_chars=read_chars)
+        text = search.read_section(file, section, max_chars=read_chars)
+        return text + notes_block(code_notes(text, index, file))
 
     def outline(file: str) -> str:
         """The headings of one file with their section numbers and first page: the plan's map."""
@@ -147,5 +196,5 @@ def make_tools(case: str | Path | PlanIndex | None, read_chars: int = 6000) -> d
         _need()
         return render_missing_refs(search.missing_refs())
 
-    fns = [search_plan, grep, read_section, outline, missing_references]
+    fns = [search_plan, grep, read_section, outline, missing_references, calculate]
     return {f.__name__: dspy.Tool(f) for f in fns}
