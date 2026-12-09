@@ -38,12 +38,15 @@ def systems() -> dict[str, type]:
     from agent.systems.v2 import PlanReviewerV2, ValueReviewer
     from agent.systems.v3 import PlanReviewerV3
     from agent.systems.baseline import WholePlanReviewer
+    from agent.systems.v4 import PlanReviewerV4
     return {"replay": Replay, "v1": PlanReviewer,
             "v1-map": partial(PlanReviewer, use_map=True),        # ablation: with the whole-plan map
             "v2": PlanReviewerV2,                                 # checklist path + value path
             "v2-values": ValueReviewer,                           # ablation: value path only
             "v3": PlanReviewerV3,                                 # V2 + a verifier on every flag
-            "baseline": WholePlanReviewer}                        # the whole plan in one prompt
+            "baseline": WholePlanReviewer,                        # the whole plan in one prompt
+            "v4": PlanReviewerV4,                                 # a ReAct agent per checklist item
+            "v4v": lambda: PlanReviewerV3(proposer=PlanReviewerV4(), name="v4v")}   # V4 + V3's verifier
 
 
 class Guarded(dspy.Module):
@@ -56,7 +59,7 @@ class Guarded(dspy.Module):
 
     def forward(self, case_dir: str) -> dspy.Prediction:
         start = time.time()
-        verdicts = value_log = before = verifications = None
+        verdicts = value_log = before = verifications = trajectories = None
         try:
             pred = self.program(case_dir=case_dir)
             error = None
@@ -65,11 +68,12 @@ class Guarded(dspy.Module):
             value_log = getattr(pred, "value_log", None)
             before = getattr(pred, "before", None)
             verifications = getattr(pred, "verifications", None)
+            trajectories = getattr(pred, "trajectories", None)
         except Exception as exc:  # noqa: BLE001 - recorded, not hidden
             error = f"{type(exc).__name__}: {exc}"
             report = {"case_id": Path(case_dir).name, "system": self.system, "flags": []}
         return dspy.Prediction(flags=report["flags"], report=report, verdicts=verdicts, value_log=value_log,
-                               before=before, verifications=verifications, error=error, seconds=time.time() - start)
+                               before=before, verifications=verifications, trajectories=trajectories, error=error, seconds=time.time() - start)
 
 
 def run(system: str, plan: str = DEFAULT_PLAN, cases: str = "all", name: str | None = None,
@@ -127,6 +131,10 @@ def run(system: str, plan: str = DEFAULT_PLAN, cases: str = "all", name: str | N
                 (out / "verifications").mkdir(exist_ok=True)
                 (out / "verifications" / f"{ex.case_id}.jsonl").write_text(
                     "".join(json.dumps(v) + "\n" for v in pred.verifications), encoding="utf-8")
+            if getattr(pred, "trajectories", None) is not None:     # v4: each item's tool calls
+                (out / "trajectories").mkdir(exist_ok=True)
+                (out / "trajectories" / f"{ex.case_id}.jsonl").write_text(
+                    "".join(json.dumps(v) + "\n" for v in pred.trajectories), encoding="utf-8")
             r = score_row(ex, pred)
             row = {"case_id": ex.case_id, "type": r["type"], "difficulty": r["difficulty"], "metric": metric,
                    "caught": r["caught"], "n_flags": r["n_flags"], "false_alarms": r["false_alarms"],

@@ -1,4 +1,4 @@
-"""V2 vs V3 inside one V3 run: what did the verifier remove, and what did it cost us?
+"""Before vs after the verifier inside one V3-style run (V2 vs V3, or V4.1 vs V4.1 + verifier): what did the verifier remove, and what did it cost us?
 
     uv run python -m harness.verify_compare runs/v3-smoke        # -> runs/v3-smoke/verify.md (+ verify.json)
 
@@ -92,19 +92,23 @@ def compare(run_dir: Path, plan: str | None = None, labels_path: Path = LABELS, 
         d = by_label.setdefault(r["label"], {"flags": 0, "dropped": 0})
         d["flags"] += 1
         d["dropped"] += r["dropped"]
-    return {"run": str(run_dir), "model": summary.get("model"), "cost_usd": summary.get("cost_usd"),
+    return {"run": str(run_dir), "system": summary.get("system"), "model": summary.get("model"), "cost_usd": summary.get("cost_usd"),
             "n_cases": len(before), "before": b, "after": a, "lost": lost, "decisions": dict(decisions),
             "control": control_rows, "control_by_label": by_label}
+
+
+LABELS_BY_SYSTEM = {"v4v": ("V4.1", "V4.1 + verifier")}     # column labels; V3 runs default to V2 / V3
 
 
 def to_markdown(res: dict) -> str:
     b, a = res["before"], res["after"]
     fb, fa = b["false_alarms"], a["false_alarms"]
     row = lambda name, x, y: f"| {name} | {x} | {y} |"
-    lines = [f"# Verifier: before (V2) vs after (V3): {res['run']}", "",
+    pre, post = LABELS_BY_SYSTEM.get(res.get("system"), ("V2", "V3"))
+    lines = [f"# Verifier: before ({pre}) vs after ({post}): {res['run']}", "",
              f"Model: {res['model']} · cases: {res['n_cases']} · cost of the run: "
              f"{'$%.2f' % res['cost_usd'] if res.get('cost_usd') is not None else 'n/a'}", "",
-             "| | Before (V2) | After (V3) |", "|---|---|---|",
+             f"| | Before ({pre}) | After ({post}) |", "|---|---|---|",
              row("Recall", b["recall"], a["recall"]),
              row("Genuine / lucky catches", f"{b['genuine']} / {b['lucky']}", f"{a['genuine']} / {a['lucky']}"),
              row("Flags", b["flags"], a["flags"]),

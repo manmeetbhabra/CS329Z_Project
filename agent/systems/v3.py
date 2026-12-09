@@ -176,9 +176,11 @@ class PlanReviewerV3(dspy.Module):
 
     name = "v3"
 
-    def __init__(self, proposer: dspy.Module | None = None, threads: int = 8):
+    def __init__(self, proposer: dspy.Module | None = None, threads: int = 8, name: str | None = None):
         super().__init__()
         self.proposer = proposer or PlanReviewerV2()
+        if name:
+            self.name = name                  # e.g. "v4v": V4.1's flags, verified
         self.verify = dspy.ChainOfThought(VerifyFlag)
         self.threads = threads
 
@@ -204,4 +206,5 @@ class PlanReviewerV3(dspy.Module):
         report = {"case_id": before.report["case_id"], "system": self.name, "flags": kept}
         validate(report)
         return dspy.Prediction(flags=kept, report=report, before=before.report, verifications=log,
-                               verdicts=getattr(before, "verdicts", None), value_log=getattr(before, "value_log", None))
+                               verdicts=getattr(before, "verdicts", None), value_log=getattr(before, "value_log", None),
+                               trajectories=getattr(before, "trajectories", None))

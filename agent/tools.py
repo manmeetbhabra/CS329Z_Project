@@ -79,27 +79,42 @@ def render_missing_refs(refs: list) -> str:
                      f"p.{','.join(map(str, r.location.pages))}: target not found" for r in refs)
 
 
-def make_tools(case: str | Path | PlanIndex) -> dict[str, dspy.Tool]:
-    """The five plan tools for one case, by name."""
-    index = case if isinstance(case, PlanIndex) else PlanIndex.load(case)
-    search = PlanSearch(index)
+def make_tools(case: str | Path | PlanIndex | None, read_chars: int = 6000) -> dict[str, dspy.Tool]:
+    """The five plan tools for one case, by name. read_section's answer is cut at read_chars.
+
+    make_tools(None) gives placeholders: the same names, arguments and docstrings (so a dspy.ReAct
+    built from them writes the same prompt), but every call raises. V4 builds its ReAct once from
+    these, then swaps in each case's real tools."""
+    if case is None:
+        index = search = None
+    else:
+        index = case if isinstance(case, PlanIndex) else PlanIndex.load(case)
+        search = PlanSearch(index)
+
+    def _need() -> None:
+        if search is None:
+            raise RuntimeError("no case loaded: these are placeholder tools")
 
     def search_plan(query: str, k: int = 5) -> str:
         """Search the plan for passages about a topic (BM25 keyword search). Returns up to k
         passages, best first, each with its file, section and pages."""
+        _need()
         return render_passages(search.search(query, k=min(k, 10)))
 
     def grep(phrase: str) -> str:
         """Find every place an exact phrase or number appears in the plan (case, spacing and
         thousands separators ignored). Use it to find all copies of a value or an exact name."""
+        _need()
         return render_passages(search.grep(phrase, k=20))
 
     def read_section(file: str, section: str) -> str:
         """Read one numbered section of one file, e.g. file='body.md', section='3.5'."""
-        return search.read_section(file, section)
+        _need()
+        return search.read_section(file, section, max_chars=read_chars)
 
     def outline(file: str) -> str:
         """The headings of one file with their section numbers and first page: the plan's map."""
+        _need()
         lines = []
         for h in index.outline(file):
             page = index.page_at(file, h.offset)
@@ -108,6 +123,7 @@ def make_tools(case: str | Path | PlanIndex) -> dict[str, dspy.Tool]:
 
     def missing_references() -> str:
         """References in this plan to sections or appendices that do not exist in it."""
+        _need()
         return render_missing_refs(search.missing_refs())
 
     fns = [search_plan, grep, read_section, outline, missing_references]
