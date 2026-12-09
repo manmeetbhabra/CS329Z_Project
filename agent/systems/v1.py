@@ -65,8 +65,11 @@ class JudgeItem(dspy.Signature):
                      missing reference shows the section/appendix holding it was cited but is absent;
       inconsistent - two passages give conflicting values or facts for the same thing;
       implausible  - a stated value is one no mining engineer or reviewer would accept.
-    Judge only whether the required content is present, consistent and plausible. Do not flag
-    wording for being hedged, soft or not specific enough.
+    Judge three things, each on its own: is the required content present (the requirement's
+    'Missing if' line is the test for this only); do the values the plan gives for it agree with
+    each other wherever they appear; and is each value plausible. An item whose content is all
+    present can still be inconsistent or implausible. Do not flag wording for being hedged, soft
+    or not specific enough.
 
     How BLM plans are written: a plan summarizes, and routinely relies on companion documents - its
     own appendices, the state Water Pollution Control Permit, design reports, a reclamation cost
@@ -92,7 +95,7 @@ class JudgeItem(dspy.Signature):
     of the conflicting or implausible values, or for 'missing' the passage that names or cites the
     absent content. Give the file and section number of that passage."""
 
-    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, deficient if")
+    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, missing if")
     plan_map: str = dspy.InputField(desc="the plan's files and numbered sections with pages")
     passages: str = dspy.InputField(desc="numbered passages, each headed 'file · §section · pages · heading'")
     missing_references: str = dspy.InputField(desc="references in this plan to sections or appendices that do not exist")

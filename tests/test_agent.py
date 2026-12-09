@@ -263,7 +263,7 @@ def test_checklist_loads_all_51_items():
     from agent.checklist import load_checklist
     items = load_checklist()
     assert len(items) == 51 and len({i.id for i in items}) == 51
-    assert "Deficient if" in items[0].render() and items[0].query()
+    assert "Missing if" in items[0].render() and items[0].query()
 
 
 def test_report_is_valid_and_cleans_up(tp000):

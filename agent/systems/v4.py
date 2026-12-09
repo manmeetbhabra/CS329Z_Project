@@ -78,7 +78,7 @@ def _agent_instructions() -> str:
 
 
 class ReviewItem(dspy.Signature):
-    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, deficient if")
+    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, missing if")
     missing_references: str = dspy.InputField(desc="references in this plan to sections or appendices that do not exist")
     verdict: Verdict = dspy.OutputField()
     findings: list[Finding] = dspy.OutputField(desc="the deficiencies; empty unless verdict is 'problem'")

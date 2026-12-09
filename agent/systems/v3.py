@@ -143,7 +143,7 @@ class VerifyFlag(dspy.Signature):
     document's absence: only the document itself does.
     To drop, quote the resolving sentence EXACTLY as it appears in the plan.
     If the text shown does not settle it, keep the flag. Keeping is the default."""
-    requirement: str = dspy.InputField(desc="the checklist item: id, requirement, applies when, deficient if")
+    requirement: str = dspy.InputField(desc="the checklist item: id, requirement, applies when, missing if")
     flag: str = dspy.InputField(desc="type, place, quote and explanation of the flag")
     flagged_passage: str = dspy.InputField(desc="the passage the flag points at, with its neighbours")
     elsewhere: str = dspy.InputField(desc="other passages of the plan on the same topic, each with its place")

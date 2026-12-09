@@ -35,7 +35,7 @@ class WriteQueries(dspy.Signature):
     where it addresses that requirement: the section titles, technical terms and synonyms a mining
     plan actually uses, not the regulation's wording. Each phrase is 2 to 5 words. Wrap a phrase in
     double quotes only if those exact words must appear (e.g. a standard term like "factor of safety")."""
-    requirement: str = dspy.InputField(desc="one checklist item: id, citation, requirement, applies when, deficient if")
+    requirement: str = dspy.InputField(desc="one checklist item: id, citation, requirement, applies when, missing if")
     queries: list[str] = dspy.OutputField(desc="4 to 8 short search phrases")
 
 

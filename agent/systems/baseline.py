@@ -72,13 +72,16 @@ def clean_section(s: str) -> str:
 
 class ReviewWholePlan(dspy.Signature):
     """You review a draft mine Plan of Operations before it goes to the BLM (43 CFR 3809).
-    Check the plan against every checklist item. Flag content that is missing (see each item's
-    "deficient if"), inconsistent (two places disagree) or implausible (a value no mining engineer
-    or BLM reviewer would accept). Judge only whether the required content is present, consistent
-    and plausible; do not flag wording for being hedged, soft or not specific enough. Report each problem once, tagged with ONE checklist item,
+    Check the plan against every checklist item, judging three things for each, each on its own:
+    is the required content present (the item's "missing if" line is the test for this only); do
+    the values the plan gives agree wherever they appear (flag 'inconsistent' if two places
+    disagree); and is each value plausible (flag 'implausible' if no mining engineer or BLM reviewer
+    would accept it). An item whose content is all present can still be inconsistent or
+    implausible. Do not flag wording for being hedged, soft or not specific enough.
+    Report each problem once, tagged with ONE checklist item,
     with an exact quote from the plan (or, for missing content, the file and section where it belongs).
     A plan with no problems is possible; do not invent problems."""
-    checklist: str = dspy.InputField(desc="the 51 checklist items, each with id, requirement, applies when, deficient if")
+    checklist: str = dspy.InputField(desc="the 51 checklist items, each with id, requirement, applies when, missing if")
     plan: str = dspy.InputField(desc="the whole plan: every file, with page markers")
     flags: list[BaselineFlag] = dspy.OutputField(desc="every problem found, each once; may be empty")
 

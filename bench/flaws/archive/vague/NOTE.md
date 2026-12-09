@@ -21,7 +21,7 @@ The ten flaw specs are kept here unchanged. `answer_key_entries.json` holds thei
 2. Rebuild: `uv run python -m bench.build_cases thacker_pass` and `… thacker_pass_clean`.
 3. Put "vague" back into the review prompts and output types:
    - `agent/systems/v1.py` (`Problem`, `JudgeItem`), `v4.py`, `baseline.py`, `v3.py`;
-   - the checklist's `deficient_if` wording.
+   - the checklist's `missing_if` wording.
 4. Put TP-011 and TP-017 back in `harness/data.py` `SMOKE`.
 
 `bench/build_cases.py` still accepts `type: vague`, so the specs stay valid.
