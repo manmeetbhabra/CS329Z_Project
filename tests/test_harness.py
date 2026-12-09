@@ -32,7 +32,7 @@ def test_bench_metric_matches_the_scorer_on_perfect_reports():
 
 def test_bench_metric_charges_false_alarms_and_misses():
     ex = load_devset("thacker_pass_clean", "TP-021")[0]
-    alarm = {"checklist_id": "rec-topsoil", "type": "vague", "file": "body.md", "section": "6.4.4", "explanation": ""}
+    alarm = {"checklist_id": "rec-topsoil", "type": "missing", "file": "body.md", "section": "6.4.4", "explanation": ""}
     assert bench_metric(ex, dspy.Prediction(flags=[])) == 0.0
     assert bench_metric(load_devset("thacker_pass_clean", "TP-000")[0], dspy.Prediction(flags=[alarm])) == 0.9
 
@@ -73,7 +73,7 @@ def test_runner_survives_a_crashing_program(tmp_path, monkeypatch):
 def test_search_check_runs_and_finds_most_flaws():
     from harness.probe import per_case, probe
     cases = per_case(probe(ks=(5,)))
-    assert len(cases) == 37                       # 40 flawed cases minus 3 whole-file deletions
+    assert len(cases) == 27                       # 30 flawed cases minus 3 whole-file deletions
     found = sum(c["rank"] is not None and c["rank"] <= 5 for c in cases)
     assert found / len(cases) >= 0.6              # V0 baseline was 0.73; guards against regressions
 

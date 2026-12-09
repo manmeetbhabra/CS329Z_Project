@@ -87,7 +87,7 @@ def test_a_failed_call_gives_no_flag_and_the_other_passages_still_report():
 
 
 def test_with_plausibility_merges_and_drops_repeats():
-    base_flag = {"checklist_id": "rec-drill-holes", "type": "vague", "file": "body.md", "section": "6.8",
+    base_flag = {"checklist_id": "rec-drill-holes", "type": "missing", "file": "body.md", "section": "6.8",
                  "pages": [], "explanation": "x", "path": "checklist"}
     other = {**base_flag, "checklist_id": "rec-topsoil", "section": "6.4.1"}
 

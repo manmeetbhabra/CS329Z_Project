@@ -94,7 +94,7 @@ def scripted_judge(special: dict) -> DummyLM:
 SPECIAL = {
     "ops-designs": _verdict("inconsistent", quote="| West WRSF | 37.2 | 5,252 |", file="body.md", section="3.4"),
     "rec-drill-holes": _verdict("missing", quote="", file="body.md", section="6.8"),
-    "rec-topsoil": _verdict("vague", quote="growth media", confidence=0.2),          # too unsure: dropped
+    "rec-topsoil": _verdict("missing", quote="growth media", confidence=0.2),          # too unsure: dropped
     "pf-exclusion": _verdict("not_applicable"),
 }
 
@@ -134,8 +134,8 @@ def test_each_miss_gets_the_right_label():
     gold = load_devset("thacker_pass_clean", "TP-021")[0].gold          # ops-designs, body.md §3.5 p.51
     at_flaw = [("body.md", "6.4", (108,)), ("body.md", "3.5", (51,))]
     elsewhere = [("appendix_C.md", "3.2", (13,))]
-    assert label_miss(gold, [_row("ops-designs", "vague", places=elsewhere)], 0.5)["label"] == "search miss"
+    assert label_miss(gold, [_row("ops-designs", "missing", places=elsewhere)], 0.5)["label"] == "search miss"
     assert label_miss(gold, [_row("ops-designs", "present", places=at_flaw)], 0.5)["label"] == "judge miss"
-    assert label_miss(gold, [_row("ops-designs", "vague", 0.3, at_flaw)], 0.5)["label"] == "threshold miss"
+    assert label_miss(gold, [_row("ops-designs", "missing", 0.3, at_flaw)], 0.5)["label"] == "threshold miss"
     hit = label_miss(gold, [_row("ops-designs", "inconsistent", 0.9, at_flaw)], 0.5)
     assert hit["label"] == "placing miss" and hit["seen_rank"] == 2

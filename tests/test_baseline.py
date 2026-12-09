@@ -54,7 +54,7 @@ def test_a_quoted_flag_is_placed_and_caught():
 
 def test_missing_content_is_placed_by_section_and_unknown_items_become_other():
     flags = [BaselineFlag(checklist_id="rec-riparian", type="missing", file="body.md", section="§6.4", explanation="none"),
-             BaselineFlag(checklist_id="made-up-item", type="vague", quote=TABLE_ROW, explanation="x")]
+             BaselineFlag(checklist_id="made-up-item", type="missing", quote=TABLE_ROW, explanation="x")]
     pred = _scripted(flags)(case_dir=str(CASES / "TP-021"))
     assert (pred.flags[0]["section"], pred.flags[0]["anchor"]) == ("6.4", "section")
     assert pred.flags[1]["checklist_id"] == "other" and pred.value_log["unknown_items"] == 1

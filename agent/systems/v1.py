@@ -35,8 +35,9 @@ from agent.search import Passage, PlanSearch
 from agent.tools import plan_map, render_for_judge, render_missing_refs
 
 Verdict = Literal["present", "problem", "not_applicable"]
-Problem = Literal["vague", "missing", "inconsistent", "implausible"]
-PROBLEMS = ("vague", "missing", "inconsistent", "implausible")     # finding types that raise a flag
+# Vagueness is out of scope (decided 2026-12-08): there is no "vague" finding type.
+Problem = Literal["missing", "inconsistent", "implausible"]
+PROBLEMS = ("missing", "inconsistent", "implausible")              # finding types that raise a flag
 MAX_FINDINGS = 3                                                    # per item, most important first
 
 
@@ -60,13 +61,12 @@ class JudgeItem(dspy.Signature):
       not_applicable - the requirement's 'Applies when' condition is false for this project.
     For 'problem', list each distinct deficiency as a finding (most important first, at most 3),
     each tied to ONE spot in the plan:
-      vague        - hedged wording stands in for the specifics the requirement asks for ('as
-                     appropriate', 'as necessary', 'to be determined', 'may ... where practicable',
-                     'will be determined at a later date'), failing its 'Too vague if' test;
       missing      - the plan does not provide it: the topic is named but never described, or a
                      missing reference shows the section/appendix holding it was cited but is absent;
       inconsistent - two passages give conflicting values or facts for the same thing;
       implausible  - a stated value is one no mining engineer or reviewer would accept.
+    Judge only whether the required content is present, consistent and plausible. Do not flag
+    wording for being hedged, soft or not specific enough.
 
     How BLM plans are written: a plan summarizes, and routinely relies on companion documents - its
     own appendices, the state Water Pollution Control Permit, design reports, a reclamation cost
@@ -74,7 +74,7 @@ class JudgeItem(dspy.Signature):
     acceptable. The passages are only parts of a long plan: use the plan map and each passage's
     'Sub-sections' line - if a section that would hold the details exists (e.g. an introduction says
     specifics follow in sub-sections, or a list names a facility that has its own section), do not
-    call it vague or missing just because those details are not among the passages.
+    call it missing just because those details are not among the passages.
 
     These are NOT problems (examples): a stated value next to one soft word ("quarterly samples will
     typically be collected"); an engineering contingency ("if needed, active evaporation will be
@@ -88,11 +88,11 @@ class JudgeItem(dspy.Signature):
     or date - that conflicts with another passage or that no engineer would accept (quote it).
     Report a problem only when you can quote the wording that shows it.
 
-    Quote the plan exactly: copy a short phrase or sentence word for word from one passage - the
-    hedged wording, each of the conflicting or implausible values, or for 'missing' the passage that
-    names or cites the absent content. Give the file and section number of that passage."""
+    Quote the plan exactly: copy a short phrase or sentence word for word from one passage - each
+    of the conflicting or implausible values, or for 'missing' the passage that names or cites the
+    absent content. Give the file and section number of that passage."""
 
-    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, too vague if")
+    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, deficient if")
     plan_map: str = dspy.InputField(desc="the plan's files and numbered sections with pages")
     passages: str = dspy.InputField(desc="numbered passages, each headed 'file · §section · pages · heading'")
     missing_references: str = dspy.InputField(desc="references in this plan to sections or appendices that do not exist")

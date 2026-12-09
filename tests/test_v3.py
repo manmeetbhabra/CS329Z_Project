@@ -36,7 +36,7 @@ def s000(ix000):
 
 
 def _flag(**kw):
-    base = {"checklist_id": "ops-designs", "type": "vague", "file": "body.md", "section": "3.5", "pages": [51],
+    base = {"checklist_id": "ops-designs", "type": "missing", "file": "body.md", "section": "3.5", "pages": [51],
             "quote": None, "explanation": "", "anchor": "quote"}
     return {**base, **kw}
 
@@ -68,7 +68,7 @@ def test_flag_on_a_missing_file_has_no_flagged_passage(ix000, s000):
 
 
 def test_elsewhere_never_repeats_the_flagged_passage(ix000, s000):
-    for kind in ("missing", "vague", "inconsistent", "implausible"):
+    for kind in ("missing", "inconsistent", "implausible"):
         f = _flag(type=kind, quote=WRSF_TEXT, explanation="storage capacity of the West WRSF")
         e = build_evidence(f, ix000, s000)
         assert not set(e["chunk_ids"]["flagged"]) & set(e["chunk_ids"]["elsewhere"])
@@ -124,7 +124,7 @@ class _Proposer(dspy.Module):
 
 
 CATCH = _flag(type="inconsistent", quote="| West WRSF | 37.2 | 5,252 |", explanation="text vs table")
-STANDING = _flag(checklist_id="rec-topsoil", type="vague", file="body.md", section="6.5.9", pages=[],
+STANDING = _flag(checklist_id="rec-topsoil", type="missing", file="body.md", section="6.5.9", pages=[],
                  explanation="cover thickness not given")
 
 

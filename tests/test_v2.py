@@ -147,7 +147,7 @@ def test_merge_keeps_one_flag_per_item_and_place():
     f = {"checklist_id": "ops-designs", "type": "inconsistent", "file": "body.md", "section": "3.5", "pages": [51],
          "quote": "x", "explanation": "", "anchor": "quote"}
     a = {"case_id": "TP-021", "flags": [f]}
-    b = {"case_id": "TP-021", "flags": [{**f, "type": "vague", "path": "value-local"},
+    b = {"case_id": "TP-021", "flags": [{**f, "type": "missing", "path": "value-local"},
                                         {**f, "checklist_id": "rec-topsoil", "path": "value-local"}]}
     merged = merge_reports("TP-021", "v2", ("checklist", a), ("value", b))
     assert [(x["checklist_id"], x["path"]) for x in merged["flags"]] == [("ops-designs", "checklist"),

@@ -297,9 +297,9 @@ def test_parent_section_of_a_deleted_section_counts(clean_key):
 
 
 def test_any_of_a_cases_checklist_items_counts(clean_key):
-    tp012 = _case(clean_key, "TP-012")  # mon-water or mon-details, at appendix_I §3.1.1 / §3.1.2
-    assert _caught(tp012, checklist_id="mon-water", file="appendix_I.md", section="3.1.2")
-    assert _caught(tp012, checklist_id="mon-details", file="appendix_I.md", section="3.1.1")
+    tp039 = _case(clean_key, "TP-039")  # pf-storm-capacity or pf-impoundment-design, at body §3.17 / App. C §4.5
+    assert _caught(tp039, checklist_id="pf-storm-capacity", file="appendix_C.md", section="4.5")
+    assert _caught(tp039, checklist_id="pf-impoundment-design", file="body.md", section="3.17")
 
 
 def test_every_flag_on_the_control_is_a_false_alarm(clean_key):
@@ -365,3 +365,16 @@ def test_clean_variant_builds_the_same_cases_and_scores_perfectly(clean_key, key
     assert [c["case_id"] for c in clean_key["cases"]] == [c["case_id"] for c in key["cases"]]
     s = score.score(clean_key, score.oracle_reports(clean_key))["summary"]
     assert s["recall"] == 1.0 and s["precision"] == 1.0
+
+
+def test_vague_cases_are_archived_and_no_system_can_report_vagueness(clean_key):
+    """Vagueness is out of scope (2026-12-08, bench/flaws/archive/vague/NOTE.md)."""
+    from typing import get_args
+    from agent.systems.baseline import BaselineFlag
+    from agent.systems.v1 import PROBLEMS, Problem
+    from agent.systems.v2 import ValueFinding
+    assert not [c for c in clean_key["cases"] if c["type"] == "vague"]
+    assert len(list((score.ROOT / "bench" / "flaws" / "archive" / "vague").glob("TP-0*.yaml"))) == 10
+    assert "vague" not in get_args(Problem) and "vague" not in PROBLEMS
+    assert "vague" not in get_args(BaselineFlag.model_fields["type"].annotation)
+    assert "vague" not in get_args(ValueFinding.model_fields["status"].annotation)

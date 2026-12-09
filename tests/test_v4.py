@@ -86,9 +86,9 @@ def test_a_scripted_loop_is_placed_and_caught():
 def test_quote_check():
     ix = PlanIndex.load(CASES / "TP-021")
     assert quoted({"status": "inconsistent", "quote": TABLE_ROW}, ix) == (True, "quote")
-    assert quoted({"status": "vague", "quote": "words that appear nowhere in this plan at all"}, ix) == (False, "quote not in the plan")
+    assert quoted({"status": "inconsistent", "quote": "words that appear nowhere in this plan at all"}, ix) == (False, "quote not in the plan")
     assert quoted({"status": "missing", "quote": "", "file": "body.md", "section": "6.4"}, ix) == (True, "missing: by section")
-    assert quoted({"status": "vague", "quote": "", "file": "body.md", "section": "6.4"}, ix) == (False, "no quote")
+    assert quoted({"status": "inconsistent", "quote": "", "file": "body.md", "section": "6.4"}, ix) == (False, "no quote")
 
 
 def test_an_invented_quote_is_dropped_and_logged():

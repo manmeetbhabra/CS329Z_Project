@@ -55,10 +55,10 @@ def _agent_instructions() -> str:
         ("The passages are only parts of a long plan: use the plan map and each passage's\n"
          "    'Sub-sections' line - if a section that would hold the details exists (e.g. an introduction says\n"
          "    specifics follow in sub-sections, or a list names a facility that has its own section), do not\n"
-         "    call it vague or missing just because those details are not among the passages.",
+         "    call it missing just because those details are not among the passages.",
          "The plan is long: if a section that would hold the details exists (e.g. an introduction says\n"
          "    specifics follow in sub-sections, or a list names a facility that has its own section), read it\n"
-         "    before calling anything vague or missing."),
+         "    before calling anything missing."),
         ("conflicts with another passage", "conflicts with another place in the plan"),
         ("copy a short phrase or sentence word for word from one passage",
          "copy a short phrase or sentence word for word from one tool result"),
@@ -78,7 +78,7 @@ def _agent_instructions() -> str:
 
 
 class ReviewItem(dspy.Signature):
-    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, too vague if")
+    requirement: str = dspy.InputField(desc="the requirement: id, citation, text, applies when, deficient if")
     missing_references: str = dspy.InputField(desc="references in this plan to sections or appendices that do not exist")
     verdict: Verdict = dspy.OutputField()
     findings: list[Finding] = dspy.OutputField(desc="the deficiencies; empty unless verdict is 'problem'")

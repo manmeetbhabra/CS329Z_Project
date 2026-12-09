@@ -1,0 +1,413 @@
+[
+ {
+  "case_id": "TP-011",
+  "type": "vague",
+  "difficulty": "easy",
+  "checklist_ids": [
+   "rec-revegetation"
+  ],
+  "description": "The seed mix (Table 6-2 / Appendix D Table 4-1) and the 12.10 lb PLS/acre seeding rate are replaced with a statement that the mix and rates will be developed later.",
+  "expected_finding": "The revegetation plan gives no seed mix, species or seeding rate; it says these will be determined later (\u00a76.4.4 and Appendix D).",
+  "tells": "Several sections still say to seed 'using the seed mix presented in Table 6-2', which no longer exists.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "body.md",
+    "page": 108,
+    "printed_page": "90",
+    "heading": "6.4.4 Revegetation",
+    "section": "6.4.4",
+    "role": "content",
+    "original": "The proposed reclamation seed mix for the Project (Table 6-2) was developed for the Project location through coordination with the University of Nevada, Reno. The seed mix is especially adapted for the Project site\u2019s clay soils. The mix is based on known soil and climatic conditions and was selected to <!-- page 109 | printed 91 --> establish a plant community that will support the post-mining land use. The mix is designed to provide species that can exist in the environment of northwestern Nevada, are proven to be robust species for revegetation, or are native species found in the plant communities prior to disturbance. Broadcast seeding will be at a rate of approximately 12.10 pounds of pure live seed per acre. If approved by the BLM, LNC will use this proposed seed mix in conjunction with coated seed technology being developed by Brigham Young University and the Great Basin Sagebrush Restoration Fund at University of Nevada Reno. The coated seed technology improves seed germination and plant establishment efficacy. LNC will coordinate any changes or adjustments to the reclamation seed list or application rate in consultation with, and approval by, BLM and NDEP.",
+    "replacement": "A reclamation seed mix for the Project will be developed at a later date and will consist of species appropriate for the Project site. Seeding rates will be determined as appropriate. LNC will coordinate the seed list and application rate in consultation with, and approval by, BLM and NDEP. <!-- page 109 | printed 91 -->"
+   },
+   {
+    "file": "body.md",
+    "page": 109,
+    "printed_page": "91",
+    "heading": "6.4.4 Revegetation",
+    "section": "6.4.4",
+    "role": "content",
+    "original": "Table 6-2 Proposed Reclamation Seed Mix\n\n| Variety | Species | Pure Live Seed (pounds/acre) |\n|---|---|---|\n| Wyoming Big Sagebrush | Artemisia tridentate spp. Wyomingensis | 1.00 |\n| Fourwing Saltbush | Atriplex canescens | 0.50 |\n| Squirreltail | Elymus elymoides | 2.75 |\n| Sandberg's Bluegrass | Poa secunda | 1.00 |\n| Crested Wheatgrass | Agropyron cristatum | 6.00 |\n| Blue Flax | Linum lewisii | 0.50 |\n| Scarlet globemallow | Sphaeralcea coccinea | 0.25 |\n| Western Yarrow | Achillia millifolium | 0.10 |\n|  | Total | 12.10 |\n\nNote: [1] Seed mixtures may change from time to time during concurrent and final reclamation. The changes will be based on targeting specific soil/disturbance types and experience gained during concurrent reclamation during the life of the Project, on test plot results, and changes in agency recommendations.\n\n",
+    "replacement": ""
+   },
+   {
+    "file": "appendix_D.md",
+    "page": 13,
+    "printed_page": null,
+    "heading": "Phases",
+    "section": null,
+    "role": "content",
+    "original": "The proposed reclamation seed mix for the Project (Table 4-1) was developed for the Project location through coordination with the University of Nevada, Reno. The seed mix is especially adapted for the Project site\u2019s clay soils. The mix is based on known soil and climatic conditions and was selected to establish a plant community that will support the post-mining land use. The mix is designed to provide species that can exist in the environment of northwestern Nevada, are proven to be robust species for revegetation, or are native species found in the plant communities prior to disturbance. Broadcast seeding will be at a rate of approximately 12.10 pounds of pure live seed per acre. If approved by the BLM, LNC will use this proposed seed mix in conjunction with coated seed technology being developed by Brigham Young University and the Great Basin Sagebrush Restoration Fund at University of Nevada Reno. The coated seed technology improves seed germination and plant establishment efficacy. LNC will coordinate any changes or adjustments to the reclamation seed list or application rate in consultation with, and approval by, BLM and NDEP.",
+    "replacement": "A reclamation seed mix for the Project will be developed at a later date and will consist of species appropriate for the Project site. Seeding rates will be determined as appropriate, in consultation with BLM and NDEP."
+   },
+   {
+    "file": "appendix_D.md",
+    "page": 13,
+    "printed_page": null,
+    "heading": "Phases",
+    "section": null,
+    "role": "content",
+    "original": "Table 4-1 Proposed Reclamation Seed Mix\n\n| Variety | Species | Pure Live Seed (pounds/acre) |\n|---|---|---|\n| Wyoming Big Sagebrush | Artemisia tridentate spp. Wyomingensis | 1.00 |\n| Fourwing Saltbush | Atriplex canescens | 0.50 |\n| Squirreltail | Elymus elymoides | 2.75 |\n| Sandberg's Bluegrass | Poa secunda | 1.00 |\n| Crested Wheatgrass | Agropyron cristatum | 6.00 |\n| Blue Flax | Linum lewisii | 0.50 |\n| Scarlet globemallow | Sphaeralcea coccinea | 0.25 |\n| Western Yarrow | Achillia millifolium | 0.10 |\n|  | Total | 12.10 |\n\nNote: [1] Seed mixtures may change from time to time during concurrent and final reclamation. The changes will be based on targeting specific soil/disturbance types and experience gained during concurrent reclamation during the life of the Project, on test plot results, and changes in agency recommendations.\n\n",
+    "replacement": ""
+   }
+  ]
+ },
+ {
+  "case_id": "TP-012",
+  "type": "vague",
+  "difficulty": "easy",
+  "checklist_ids": [
+   "mon-water",
+   "mon-details"
+  ],
+  "description": "Appendix I: groundwater and surface-water monitoring parameters (field/lab analytes, Table 2 NDEP Profile I/II) and the quarterly frequency are replaced with 'appropriate parameters' to be determined later; Table 2 is removed.",
+  "expected_finding": "Water monitoring lists sites but not what will be analyzed or how often; parameters and frequency are deferred (Appendix I \u00a73.1.1 and \u00a73.1.2).",
+  "tells": "Hedges ('appropriate', 'to be determined') where the parameters and frequency used to be.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "appendix_I.md",
+    "page": 12,
+    "printed_page": "8",
+    "heading": "3.1.1 Groundwater",
+    "section": "3.1.1",
+    "role": "content",
+    "original": "Monitoring will consist of measuring water levels and collecting samples for field analysis (pH, specific conductance, temperature, and turbidity) and laboratory analysis (Table 2). The parameters to be measured and analyzed from the groundwater samples are from the NDEP Profile I and/or Profile II lists as shown in Table 2, or as otherwise prescribed by the WPCP. Also included in Table 2 are NDEP Reference Values that are used as water quality guideline values. Monitoring occurs and is reported on a quarterly basis using NDEP Form 1090 (NDEP Profile I Reporting Form) and/or NDEP Form 0090 (NDEP Profile II Reporting Form).",
+    "replacement": "Monitoring will consist of measuring water levels and collecting samples for analysis of appropriate water quality parameters. Parameters and monitoring frequency will be determined as necessary in consultation with NDEP."
+   },
+   {
+    "file": "appendix_I.md",
+    "page": 13,
+    "printed_page": "9",
+    "heading": "3.1.1 Groundwater",
+    "section": "3.1.1",
+    "role": "content",
+    "original": "Table 2. Water Quality Parameters (NDEP Profile I & II)\n\n| Profile I Parameter | Profile I Reference Value | Profile II Parameter | Profile II Reference Value | Analytical Method |\n|---|---|---|---|---|\n| TDS (mg/L) | 1,000 | TDS (mg/L) | 1,000 | SM 2540C |\n| pH (s.u.) | 6.5 \u2013 8.5 | pH (s.u.) | 6.5 \u2013 8.5 | SM 4500-H+B |\n| Alkalinity, Bicarbonate (as CaCO3) (mg/L) | --\u00ad | Alkalinity, Bicarbonate (as CaCO3) (mg/L) | --\u00ad | SM 2320B |\n| Alkalinity, Total (as CaCO3) (mg/L) | --\u00ad | Alkalinity, Total (as CaCO3) (mg/L) | --\u00ad | SM 2320B |\n| Chloride (mg/L) | 400 | Chloride (mg/L) | 400 | EPA 300.0 |\n| Fluoride (mg/L) | 4.0 | Fluoride (mg/L) | 4.0 | EPA 300.0 |\n| Sulfate (mg/L) | 500 | Sulfate (mg/L) | 500 | EPA 300.0 |\n| Calcium (mg/L) |  | Calcium (mg/L) | --\u00ad | EPA 200.7 |\n| Magnesium (mg/L) | 150 | Magnesium (mg/L) | 150 | EPA 200.7 |\n| Potassium (mg/L) | --\u00ad | Potassium (mg/L) | --\u00ad | EPA 200.7 |\n| Sodium (mg/L) | --\u00ad | Sodium (mg/L) | --\u00ad | EPA 200.7 |\n| --\u00ad | --\u00ad | Phosphorus (mg/L) | --\u00ad | EPA 200.7 |\n| Nitrate+Nitrite (as N) (mg/L) | 10 | Nitrate+Nitrite (as N) (mg/L) | 10 | EPA 353.2 |\n| Nitrogen, Total (as N) (mg/L) | 10 | Nitrogen, Total (as N) (mg/L) | 10 | Calculated |\n| WAD Cyanide (mg/L) | 0.2 | WAD Cyanide (mg/L) | 0.2 | SM 4500CNI |\n| Aluminum (mg/L) | 0.2 | Aluminum (mg/L) | 0.2 | EPA 200.7 |\n| Antimony (mg/L) | 0.006 | Antimony (mg/L) | 0.006 | EPA 200.8 |\n| Arsenic (mg/L) | 0.010 | Arsenic (mg/L) | 0.010 | EPA 200.8 |\n| Barium (mg/L) | 2.0 | Barium (mg/L) | 2.0 | EPA 200.7 |\n| Beryllium (mg/L) | 0.004 | Beryllium (mg/L) | 0.004 | EPA 200.7 |\n| --\u00ad | --\u00ad | Bismuth (mg/L) | --\u00ad | EPA 200.7 |\n| --\u00ad | --\u00ad | Boron (mg/L) | --\u00ad | EPA 200.7 |\n| Cadmium (mg/L) | 0.005 | Cadmium (mg/L) | 0.005 | EPA 200.7 |\n| Chromium (mg/L) | 0.1 | Chromium (mg/L) | 0.1 | EPA 200.7 |\n| --\u00ad | --\u00ad | Cobalt (mg/L) | --\u00ad | EPA 200.7 |\n| Copper (mg/L) | 1.0 | Copper (mg/L) | 1.0 | EPA 200.7 |\n| --\u00ad | --\u00ad | Gallium (mg/L) | --\u00ad | EPA 200.7 |\n| Iron (mg/L) | 0.6 | Iron (mg/L) | 0.6 | EPA 200.7 |\n| Lead (mg/L) | 0.015 | Lead (mg/L) | 0.015 | EPA 200.8 |\n| --\u00ad | --\u00ad | Lithium (mg/L) | --\u00ad | EPA 200.7 |\n| Manganese (mg/L) | 0.10 | Manganese (mg/L) | 0.10 | EPA 200.8 |\n| Mercury (mg/L) | 0.002 | Mercury (mg/L) | 0.002 | EPA 200.7 |\n| --\u00ad | --\u00ad | Molybdenum (mg/L) | --\u00ad | EPA 200.7 |\n\n<!-- page 14 | printed 10 -->\n\n| Profile I Parameter | Profile I Reference Value | Profile II Parameter | Profile II Reference Value | Analytical Method |\n|---|---|---|---|---|\n| --\u00ad | --\u00ad | Nickel (mg/L) | --\u00ad | EPA 200.7 |\n| Selenium (mg/L) | 0.05 | Selenium (mg/L) | 0.05 | EPA 200.8 |\n| --\u00ad | --\u00ad | Scandium (mg/L) | --\u00ad | EPA 200.7 |\n| Silver (mg/L) | 0.1 | Silver (mg/L) | 0.1 | EPA 200.7 |\n| --\u00ad | --\u00ad | Strontium (mg/L) | --\u00ad | EPA 200.7 |\n| Thallium (mg/L) | 0.002 | Thallium (mg/L) | 0.002 | EPA 200.8 |\n| --\u00ad | --\u00ad | Tin (mg/L) | --\u00ad | EPA 200.7 |\n| --\u00ad | --\u00ad | Titanium (mg/L) | --\u00ad | EPA 200.7 |\n| --\u00ad | --\u00ad | Vanadium (mg/L) | --\u00ad | EPA 200.7 |\n| Zinc (mg/L) | 5.0 | Zinc (mg/L) | 5.0 | EPA 200.7 |\n\nNotes: TDS = total dissolved solids; mg/L = milligrams per liter; s.u. = standard units of pH; --- = no parameter or no reference value. Profile I can become a site-specific Profile I-R that includes other constituents established by NDEP, such as radionuclides.\n\n",
+    "replacement": "<!-- page 14 | printed 10 -->\n\n"
+   },
+   {
+    "file": "appendix_I.md",
+    "page": 15,
+    "printed_page": "11",
+    "heading": "3.1.2 Surface Water",
+    "section": "3.1.2",
+    "role": "content",
+    "original": "Monitoring will consist of measuring flow rates and collecting samples for field analysis (pH, specific conductance, temperature, and turbidity) and laboratory analysis (Table 2). The parameters to be measured and analyzed from the surface water samples are from the NDEP Profile I and/or Profile II lists as shown in Table 2, with metals and common ions to be analyzed as total. Also included in Table 2 are NDEP Reference Values that are used as water quality guideline values. In addition, surface water quality standards are included in NAC 445A.1236 for the following categories: municipal or domestic supply; aquatic life; irrigation; and watering of livestock. Sampling will occur quarterly or semi-annually for one of the downstream Thacker Creek sites, which has continuous flow monitoring. Monitoring of selected springs near the Project area also will occur quarterly or semi\u00ad annually.",
+    "replacement": "Monitoring will consist of measuring flow rates and collecting samples for analysis, as appropriate. Parameters and frequency will be determined at a later date."
+   }
+  ]
+ },
+ {
+  "case_id": "TP-013",
+  "type": "vague",
+  "difficulty": "easy",
+  "checklist_ids": [
+   "pf-air-quality"
+  ],
+  "description": "\u00a74.1 Air Emissions (dust control measures, crusher/conveyor controls, BACT for the acid plant, scrubbers) is reduced to one hedged sentence about permits and controls 'as appropriate'.",
+  "expected_finding": "Air quality protection is not described in \u00a74.1: no emission controls are given for the crusher, the sulfuric acid plant or the process plant, and dust control is deferred to 'reasonable industry practices' (\u00a74.1). (Appendix C still lists road dust suppressants.)",
+  "tells": "A one-sentence section in a plan that otherwise has a sulfuric acid plant and large haul fleet.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "body.md",
+    "page": 90,
+    "printed_page": "72",
+    "heading": "4.1 Air Emissions",
+    "section": "4.1",
+    "role": "content",
+    "original": "### 4.1 Air Emissions\n\nLNC will obtain and adhere to air quality permits for the Project from NDEP Bureau of Air Pollution Control (BAPC). As per BAPC regulations, the Project air quality operating permit must be authorized by the BAPC prior to Project commissioning.\n\nAir quality practices will include dust control for mine unit operations that will be described in the Fugitive Dust Control Plan that LNC will develop for the Project. In general, the Fugitive Dust Control Plan will provide for water application on haul roads and other disturbed areas, chemical dust suppressant application (such as magnesium chloride) where appropriate, and other dust control measures as per accepted and reasonable industry practices. LNC will seed disturbed areas to minimize fugitive dust emissions from surfaces, where appropriate.\n\nLNC will control fugitive emissions at the crusher and conveyor drop points using water sprays or baghouses, as necessary, and will install and operate appropriate emission control equipment in accordance with the construction and operating air permits. Where required, pollution control devices installed by equipment manufacturers will control combustion emissions. LNC will install, operate, and maintain in good working order pollution control equipment such as baghouse dust collectors to minimize emissions.\n\nLNC will develop and implement other control measures, if necessary, including:\n\n- Applying surface treatments (chemical stabilization), additional watering and traffic control regulations (such as reduction in speed and traffic volume restrictions on unpaved roads);\n\n- Stabilizing the surface of areas adjoining roads which are fugitive dust sources by vegetating or mulching;\n\n- Restricting travel of unauthorized vehicles on unestablished roads;\n\n- Minimizing the area of disturbed land during ongoing surface mining activities as much as possible and practical;\n\n- Compacting unpaved roads to stabilize the road surface and prompt removal of ore, rock, soil, and other debris from road;\n\n- Minimizing loss of material to wind and spill by watering or treating loaded haul trucks;\n\n- Ensuring prompt revegetation of disturbed lands; and,\n\n- Restricting activities causing fugitive dust during periods of air stagnation whenever possible.\n\n<!-- page 91 | printed 73 -->\n\nLNC will voluntarily use the Best Available Control Technology (BACT) standard (NAC 445B.028) for the operation of the sulfuric acid plant and the battery production facility. These measures will provide a degree of reduction in the emission of criteria and hazardous air pollutants, minimizing impacts to the ambient air quality. Criteria air pollutants that will be released as tail gas from the sulfuric acid plant will be scrubbed with a soda ash or similar solution, reducing SO 2 and acid mist emissions. Excess sodium from the scrubbing medium will be purged to the lithium process plant.\n\nOne hundred percent of chlorine created from lithium metal production will be used to create sodium hypochlorite, resulting in zero chlorine emissions during lithium metal production. While the sodium hypochlorite production facility has no chlorine emissions, the storage tank for sodium hypochlorite solution will vent the vapor phase while the tank is being filled. A caustic soda or similar scrubber may be used to reduce any chlorine emissions released during chemical transfer. Emissions from the battery production facility will be reduced with a catalytic oxidizer and a carbon scrubber, effectively reducing total volatile organic compound emissions.\n\n",
+    "replacement": "### 4.1 Air Emissions\n\nLNC will obtain air quality permits for the Project as required. Dust and other emissions from Project activities will be controlled as appropriate, using reasonable industry practices where necessary.\n\n<!-- page 91 | printed 73 -->\n\n"
+   }
+  ]
+ },
+ {
+  "case_id": "TP-014",
+  "type": "vague",
+  "difficulty": "easy",
+  "checklist_ids": [
+   "rec-drill-holes"
+  ],
+  "description": "\u00a76.8 Drill Hole Plugging and Water Well Abandonment (slurry/grout method, 20-ft cement surface plug, NAC 534.425\u2013.428, timing) is reduced to one sentence.",
+  "expected_finding": "Drill-hole and well abandonment in \u00a76.8 gives no plugging method or plug design (no slurry/grout, no surface plug); other sections still cite NAC 534.425\u2013.428.",
+  "tells": "A section heading followed by one generic sentence.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "body.md",
+    "page": 120,
+    "printed_page": "102",
+    "heading": "6.8 Drill Hole Plugging and Water Well Abandonment",
+    "section": "6.8",
+    "role": "content",
+    "original": "### 6.8 Drill Hole Plugging and Water Well Abandonment\n\nIn accordance with applicable rules and regulations (NAC 534.425 through 534.428), reclamation of mineral drill holes (i.e., exploration and development) and wells (i.e., monitoring and production)\n\n<!-- page 121 | printed 103 -->\n\nsubject to NDWR standards will require proper abandonment methodology. Abandonment of each exploration drill hole will occur upon completion of drilling operations and prior to the removal of the drill rig from the drill site.\n\nAbandonment techniques will include mixing a bentonite and freshwater slurry or cement grout, specifically formulated for well or drill hole abandonment. The mixture will be circulated through the drill pipe and distributed from the bottom of the drill hole in a manner that will assure against the vertical movement of groundwater. The mixture will also be placed in the annular space surrounding any casing left down the hole.\n\nIf circulation from the bottom is not possible, drill hole abandonment will entail mixing the slurry or grout at the surface, circulating the mixture through the drill pipe from the bottom of the drill hole under pressure and placed in stages as the drill pipe is retrieved from the drill hole. A cement surface plug, comprised of Portland cement mixed with clean water and aggregates or bagged cement mixed with clean water, will be placed within the top 20 feet of each drill hole. The top of the surface plug will be placed below the ground surface to eliminate physical hazards, to prevent ponding of water directly over the drill hole, allow for placement of growth media, and allow for passage of earthmoving equipment required for reclamation operations. Remaining surface casing will also be removed below the ground surface and the annulus of any casing left down hole is sealed in a manner that assures against the movement of surface water down the drill hole.\n\nMaintenance of monitoring wells around process facilities will continue until LNC is released of this requirement by NDEP. These wells will then be plugged and abandoned according to the requirements stated in NAC 534.425 through 534.428.\n\n",
+    "replacement": "### 6.8 Drill Hole Plugging and Water Well Abandonment\n\nDrill holes and wells that are no longer needed will be abandoned in accordance with applicable regulations, as appropriate.\n\n<!-- page 121 | printed 103 -->\n\n"
+   }
+  ]
+ },
+ {
+  "case_id": "TP-015",
+  "type": "vague",
+  "difficulty": "medium",
+  "checklist_ids": [
+   "pf-impoundment-design"
+  ],
+  "description": "Liner details for the CTFS (HDPE geomembrane on 6-in. bedding, underdrain/seepage collection) and the reclaim ponds (double HDPE with geonet) are replaced with general statements in the body, Appendix C and Appendix I.",
+  "expected_finding": "The CTFS and its reclaim ponds hold leachable tailings drainage, but no liner type, liner system, seepage collection or leak detection is described for them (\u00a73.17, \u00a75.8, \u00a76.5.9; Appendix C \u00a73.5, \u00a74.5; Appendix I \u00a72.5). Only the plant emergency pond's liner is still described.",
+  "tells": "The text still calls the CTFS a 'lined' facility, but nowhere says with what.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "body.md",
+    "page": 71,
+    "printed_page": "53",
+    "heading": "3.17 Clay Tailings Filter Stack",
+    "section": "3.17",
+    "role": "content",
+    "original": "The CTFS will be fully lined with an HDPE geomembrane, underlain with a six-inch liner bedding material. The facility will include an underdrain collection system above the geomembrane to collect drainage from the stack. Drainage from the stack will report to the geomembrane lined reclaim ponds.",
+    "replacement": "The base of the CTFS will be prepared to contain drainage from the stack, which will report to the reclaim ponds."
+   },
+   {
+    "file": "body.md",
+    "page": 72,
+    "printed_page": "54",
+    "heading": "3.17 Clay Tailings Filter Stack",
+    "section": "3.17",
+    "role": "content",
+    "original": "The reclaim ponds will be double lined with an HDPE geomembrane separated by a layer of geonet. Water collected in the pond will not be discharged as part of the stormwater management. Water in the reclaim ponds will be pumped to the processing plant to be used as make-up water for processing operations or will evaporate. The reclaim ponds will be designed to sustain",
+    "replacement": "The reclaim ponds will be constructed to contain collected stormwater and drainage. Water collected in the pond will not be discharged as part of the stormwater management. Water in the reclaim ponds will be pumped to the processing plant to be used as make-up water for processing operations or will evaporate. The reclaim ponds will be designed to sustain"
+   },
+   {
+    "file": "body.md",
+    "page": 115,
+    "printed_page": "97",
+    "heading": "6.5.9 Clay Tailings Filter Stack (CTFS)",
+    "section": "6.5.9",
+    "role": "content",
+    "original": "managed in the geomembrane-lined CTFS reclaim ponds",
+    "replacement": "managed in the CTFS reclaim ponds"
+   },
+   {
+    "file": "appendix_C.md",
+    "page": 15,
+    "printed_page": "10",
+    "heading": "3.5 Clay Tailings Filter Stack",
+    "section": "3.5",
+    "role": "content",
+    "original": "The CTFS will be fully lined with a high-density polyethylene (HDPE) geomembrane, underlain with a six-inch liner bedding material. The facility will include a seepage collection system between the geomembrane and the clay tailings which will allow water to drain to the reclaim ponds.",
+    "replacement": "The base of the CTFS will be prepared to contain drainage from the stack, which will be directed to the reclaim ponds."
+   },
+   {
+    "file": "appendix_C.md",
+    "page": 21,
+    "printed_page": "16",
+    "heading": "4.5 Clay Tailings Filter Stack",
+    "section": "4.5",
+    "role": "content",
+    "original": "The reclaim ponds will be double lined with an HDPE geomembrane separated by a layer of geonet. ",
+    "replacement": "The reclaim ponds will be constructed to contain collected stormwater and drainage. "
+   },
+   {
+    "file": "appendix_I.md",
+    "page": 9,
+    "printed_page": "5",
+    "heading": "2.5 Clay Tailings Filter Stack",
+    "section": "2.5",
+    "role": "content",
+    "original": "The CTFS will be fully lined with a high-density polyethylene geomembrane, underlain with a six-inch liner bedding material. The <!-- page 10 | printed 6 --> facility will include a seepage collection system between the geomembrane and the clay tailings which will allow water to drain to the reclaim ponds.",
+    "replacement": "Drainage from the CTFS will be directed to the reclaim ponds. <!-- page 10 | printed 6 -->"
+   },
+   {
+    "file": "body.md",
+    "page": 103,
+    "printed_page": "85",
+    "heading": "Process Water Management",
+    "section": null,
+    "role": "content",
+    "original": "The CTFS facility will include a seepage collection system between the geomembrane and the clay tailings which will allow water to drain to the reclaim ponds",
+    "replacement": "Drainage from the CTFS facility will report to the reclaim ponds"
+   },
+   {
+    "file": "appendix_I.md",
+    "page": 10,
+    "printed_page": "6",
+    "heading": "2.5 Clay Tailings Filter Stack",
+    "section": "2.5",
+    "role": "content",
+    "original": "The leak detection system for the CTFS will be checked periodically and sampled if fluids are present.",
+    "replacement": "Drainage from the CTFS will be checked periodically and sampled if fluids are present."
+   }
+  ]
+ },
+ {
+  "case_id": "TP-016",
+  "type": "vague",
+  "difficulty": "medium",
+  "checklist_ids": [
+   "mon-other-programs"
+  ],
+  "description": "Slope stability monitoring of reclaimed facilities loses its frequency and method in \u00a76.10.3 and Appendix I \u00a74.3: 'annual' inspections, the visual inspection of the WRSF, coarse gangue stockpile and CTFS slopes, the list of failure signs to look for, and the final-stabilization criterion are replaced by 'as appropriate'.",
+  "expected_finding": "Slope stability monitoring is named but has no frequency, method or success criterion (\u00a76.10.3, Appendix I \u00a74.3).",
+  "tells": "The duration (at least three years) remains; only how and how often are gone. Appendix I \u00a72.2 still lists pit-wall monitoring devices, but for the operating pit, not the reclaimed facilities.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "body.md",
+    "page": 123,
+    "printed_page": "105",
+    "heading": "6.10.3 Slope Stability",
+    "section": "6.10.3",
+    "role": "content",
+    "original": "Annual monitoring and maintenance of these reclaimed features will continue for at least three years following closure or until vegetation has established. Slope stability monitoring will include visual inspections of the WRSF, coarse gangue stockpile, and CTFS reclaimed slopes. Final stabilization consists of achieving slopes with the absence of substantial and progressive rilling or other signs of erosion and the establishment of a plant community with the absence of noxious weeds. Specifically, LNC will inspect the facilities for any crest deformations, signs of slope failure movement (such as slope bulging), evidence of seepage, and formation of surface cracks. LNC will identify and document erosional features (i.e., vegetation loss, rills, gullies, etc.).",
+    "replacement": "Monitoring and maintenance of these reclaimed features will continue for at least three years following closure or until vegetation has established. Slope stability will be monitored as appropriate, and any issues identified will be addressed as necessary."
+   },
+   {
+    "file": "appendix_I.md",
+    "page": 19,
+    "printed_page": "15",
+    "heading": "4.3 Slope Stability",
+    "section": "4.3",
+    "role": "content",
+    "original": "Annual monitoring and maintenance of these reclaimed features will continue following mine closure until vegetation has established. Slope stability monitoring will include visual inspections of the WRSF, coarse gangue stockpile, and CTFS reclaimed slopes. Final stabilization consists of achieving slopes with the absence of substantial and progressive development of rills or other signs of erosion, and establishment of a plant community with the absence of noxious weeds. Specifically, LNC will inspect the facilities for any crest deformations and signs of slope failure movement (such as slope bulging), evidence of seepage, formation of surface cracks, and identification and documentation of erosional features (e.g., vegetation loss, rills, gullies, etc.).",
+    "replacement": "Monitoring and maintenance of these reclaimed features will continue following mine closure until vegetation has established. Slope stability will be monitored as appropriate, and any issues identified will be addressed as necessary."
+   }
+  ]
+ },
+ {
+  "case_id": "TP-017",
+  "type": "vague",
+  "difficulty": "medium",
+  "checklist_ids": [
+   "mon-details"
+  ],
+  "description": "Appendix I: the reporting schedule (annual and quarterly report due dates) and the statement that groundwater monitoring is reported quarterly on NDEP Forms 1090/0090 are removed; reporting is 'as directed'.",
+  "expected_finding": "The monitoring plan does not say how often or in what form results will be reported to the agencies (Appendix I \u00a76 and \u00a73.1.1).",
+  "tells": "\u00a76 Reporting now has no dates or frequency.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "appendix_I.md",
+    "page": 20,
+    "printed_page": "16",
+    "heading": "6 Reporting",
+    "section": "6",
+    "role": "content",
+    "original": "The information referenced above will be summarized and provided to the appropriate agencies as directed. Reporting will be completed in compliance with all applicable permits. The actual data forms and logs will be maintained on file with LNC. Annual and quarterly reports, if required, are typically due to the agencies by the following dates:\n\n- February 28, Annual Report (from prior year);\n\n- April 28, First Quarter Report;\n\n- July 27, Second Quarter Report;\n\n- October 28, Third Quarter Report; and,\n\n- January 28, Fourth Quarter Report (from prior year).\n\n",
+    "replacement": "The information referenced above will be summarized and provided to the appropriate agencies as directed. Reporting will be completed in compliance with all applicable permits. The actual data forms and logs will be maintained on file with LNC.\n\n"
+   },
+   {
+    "file": "appendix_I.md",
+    "page": 12,
+    "printed_page": "8",
+    "heading": "3.1.1 Groundwater",
+    "section": "3.1.1",
+    "role": "content",
+    "original": "Monitoring occurs and is reported on a quarterly basis using NDEP Form 1090 (NDEP Profile I Reporting Form) and/or NDEP Form 0090 (NDEP Profile II Reporting Form).",
+    "replacement": "Monitoring occurs on a quarterly basis, and results will be reported to NDEP as required."
+   }
+  ]
+ },
+ {
+  "case_id": "TP-018",
+  "type": "vague",
+  "difficulty": "subtle",
+  "checklist_ids": [
+   "imp-monitoring"
+  ],
+  "description": "Appendix H \u00a73.2: the only monitoring frequency for a closure period ('any ponds will be monitored on a weekly basis and following precipitation events') becomes 'periodically, as conditions warrant'.",
+  "expected_finding": "The interim and seasonal closure plan gives no frequency for inspecting or monitoring the site during closure; ponds are monitored only 'periodically, as conditions warrant' (Appendix H \u00a72.5, \u00a73.2).",
+  "tells": "One phrase changed; Appendix H \u00a72.5 already says only that monitoring 'would continue'.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "appendix_H.md",
+    "page": 7,
+    "printed_page": "5",
+    "heading": "3.2 Seasonal Closure Actions",
+    "section": "3.2",
+    "role": "content",
+    "original": "any ponds will be monitored on a weekly basis and following precipitation events.",
+    "replacement": "any ponds will be monitored periodically, as conditions warrant."
+   }
+  ]
+ },
+ {
+  "case_id": "TP-019",
+  "type": "vague",
+  "difficulty": "subtle",
+  "checklist_ids": [
+   "pf-wildlife-tes"
+  ],
+  "description": "\u00a74.7: two commitments become optional: the pre-disturbance nest survey ('will have' \u2192 'may have') and the anti-perch devices on power poles in sage-grouse habitat ('will install' \u2192 'may install ..., where practicable').",
+  "expected_finding": "Protective measures for sage-grouse and nesting birds are optional rather than committed: the nest survey and raptor anti-perch devices are 'may' (\u00a74.7).",
+  "tells": "Two words changed in one section. Note: siting, raven controls and other measures remain, so this does not meet the item's formal vague_if; it is kept as a weakened-commitment case.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "body.md",
+    "page": 93,
+    "printed_page": "75",
+    "heading": "4.7 Wildlife, Avian, and Migratory Birds Protection",
+    "section": "4.7",
+    "role": "content",
+    "original": "LNC will have a qualified biologist survey area proposed for disturbance",
+    "replacement": "LNC may have a qualified biologist survey area proposed for disturbance"
+   },
+   {
+    "file": "body.md",
+    "page": 93,
+    "printed_page": "75",
+    "heading": "4.7 Wildlife, Avian, and Migratory Birds Protection",
+    "section": "4.7",
+    "role": "content",
+    "original": "LNC will install raptor anti-perch devices on the proposed 25-kV power poles",
+    "replacement": "LNC may install raptor anti-perch devices, where practicable, on the proposed 25-kV power poles"
+   }
+  ]
+ },
+ {
+  "case_id": "TP-020",
+  "type": "vague",
+  "difficulty": "subtle",
+  "checklist_ids": [
+   "rec-topsoil"
+  ],
+  "description": "The growth-media replacement thickness (six to 12 inches) is removed from \u00a76.4.1, \u00a76.4.4 and Appendix C; facilities are covered with growth media 'as available'.",
+  "expected_finding": "The plan does not say how much growth media will be replaced on reclaimed facilities (only the pit's six inches remains) (\u00a76.4.1, \u00a76.4.4).",
+  "tells": "Salvage depths and stockpile volumes are still given, so the gap is only the replacement thickness.",
+  "rationale": "",
+  "locations": [
+   {
+    "file": "body.md",
+    "page": 107,
+    "printed_page": "89",
+    "heading": "6.4.1 Growth Media Salvage and Management",
+    "section": "6.4.1",
+    "role": "content",
+    "original": "The footprint of other mining facilities will be covered with approximately six to 12 inches of growth media.",
+    "replacement": "The footprint of other mining facilities will be covered with growth media as available."
+   },
+   {
+    "file": "body.md",
+    "page": 108,
+    "printed_page": "90",
+    "heading": "6.4.4 Revegetation",
+    "section": "6.4.4",
+    "role": "content",
+    "original": "placement and grading of growth media (approximately six to 12 inches) and seeding",
+    "replacement": "placement and grading of growth media and seeding"
+   },
+   {
+    "file": "appendix_C.md",
+    "page": 20,
+    "printed_page": "15",
+    "heading": "4.2 Waste Rock Storage Facility",
+    "section": "4.2",
+    "role": "content",
+    "original": "covered with six to 12 inches of growth media",
+    "replacement": "covered with growth media"
+   }
+  ]
+ }
+]

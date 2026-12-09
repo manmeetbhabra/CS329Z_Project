@@ -16,10 +16,10 @@ import dspy
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PLAN = "thacker_pass_clean"
 
-# TP-000 (control) + 2 per flaw type, mixed difficulty.
+# TP-000 (control) + 2 per flaw type, mixed difficulty. (Vague cases TP-011..TP-020 were archived
+# on 2026-12-08: bench/flaws/archive/vague/NOTE.md.)
 SMOKE = ["TP-000",
          "TP-002", "TP-006",      # missing: easy, subtle
-         "TP-011", "TP-017",      # vague: easy, medium
          "TP-021", "TP-029",      # inconsistent: easy, subtle
          "TP-035", "TP-039"]      # implausible: medium, subtle
 

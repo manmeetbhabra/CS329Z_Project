@@ -32,7 +32,7 @@ and debugging an agent there is a second variant in which every known gap is rep
 
 ```bash
 uv run python -m prep.build_clean corpus/thacker_pass    # gold/ + repairs.yaml -> gold_clean/
-uv run python -m bench.build_cases thacker_pass_clean    # same 40 flaw specs, planted on gold_clean/
+uv run python -m bench.build_cases thacker_pass_clean    # same 30 flaw specs, planted on gold_clean/
 uv run python -m bench.score thacker_pass_clean --oracle
 uv run python -m bench.score thacker_pass_clean runs/<run>
 ```
@@ -103,8 +103,8 @@ detail is often repeated in another section or an appendix.
 - **missing:** delete the content and every copy of it elsewhere in the body or appendices, so the
   item is truly absent. Passing mentions may stay only if they carry none of the specifics.
 - **vague:** keep the topic but replace the specifics (numbers, methods, schedules) with hedges such as
-  "as appropriate" or "to be determined", everywhere they appear. Use the checklist item's `vague_if`
-  as the test.
+  "as appropriate" or "to be determined", everywhere they appear. *(Archived 2026-12-08: the benchmark
+  no longer has vague cases. See [flaws/archive/vague/NOTE.md](flaws/archive/vague/NOTE.md).)*
 - **inconsistent:** change **one** occurrence of a value that appears in several places, to a value
   that is plausible on its own. Add a `related` anchor at an untouched occurrence.
 - **implausible:** change **every** occurrence to a value an expert would reject, so there is no

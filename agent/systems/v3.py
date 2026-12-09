@@ -97,7 +97,7 @@ def elsewhere_chunks(flag: dict, index: PlanIndex, search: PlanSearch, exclude: 
             return out
     if kind in ("inconsistent", "implausible"):
         queries = [q for q in (flag.get("quote") or "", re.sub(_CONFLICTS, "", explanation)) if q.strip()]
-    else:                                   # missing, vague (and anything else): the item's own searches
+    else:                                   # missing (and anything else): the item's own searches
         queries = load_item_queries().get(flag.get("checklist_id"), []) or [explanation]
     if queries:
         passages = search.hybrid(queries, k=ELSEWHERE_K + len(exclude))
@@ -136,7 +136,6 @@ class VerifyFlag(dspy.Signature):
     """A reviewer raised this flag on a mine Plan of Operations (BLM, 43 CFR 3809). Check it.
     Drop the flag ONLY if the plan text shown resolves it:
       missing      - the required content is in the plan after all;
-      vague        - the specifics the requirement asks for are given somewhere;
       inconsistent - the two values describe different things, phases or conditions;
       implausible  - the value is reasonable for what it describes, or is a stated minimum
                      rather than the design value.
@@ -144,7 +143,7 @@ class VerifyFlag(dspy.Signature):
     document's absence: only the document itself does.
     To drop, quote the resolving sentence EXACTLY as it appears in the plan.
     If the text shown does not settle it, keep the flag. Keeping is the default."""
-    requirement: str = dspy.InputField(desc="the checklist item: id, requirement, applies when, too vague if")
+    requirement: str = dspy.InputField(desc="the checklist item: id, requirement, applies when, deficient if")
     flag: str = dspy.InputField(desc="type, place, quote and explanation of the flag")
     flagged_passage: str = dspy.InputField(desc="the passage the flag points at, with its neighbours")
     elsewhere: str = dspy.InputField(desc="other passages of the plan on the same topic, each with its place")

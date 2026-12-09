@@ -8,11 +8,13 @@ it will be monitored and how the land will be restored afterward. Federal rules 
 contain. Plans with missing or vague content get sent back, and each round trip can add months to permitting.
 
 **What the agent does.** It reads a plan, checks it against a 51-item checklist derived from those rules, and flags
-content that is missing, vague, inconsistent or implausible. Each flag cites the place in the plan where the problem is,
+content that is missing, inconsistent or implausible. Each flag cites the place in the plan where the problem is,
 so a reviewer can fix it before the agency sees it.
 
-**How it's evaluated.** The agent is measured on a test bench built from the Thacker Pass lithium mine plan. There are 41 copies of the plan:
-**TP-000** is clean, and **TP-001 to TP-040** each have one planted flaw. A flag counts as a catch if it names
+**How it's evaluated.** The agent is measured on a test bench built from the Thacker Pass lithium mine plan. There are 31 copies of the plan:
+**TP-000** is clean, and each of the other 30 (TP-001 to TP-040, minus TP-011 to TP-020) has one planted flaw:
+missing, inconsistent or implausible content. The ten vague cases (TP-011 to TP-020) are archived for a future
+version; see [bench/flaws/archive/vague/NOTE.md](bench/flaws/archive/vague/NOTE.md). A flag counts as a catch if it names
 the right checklist item at the right place in the plan.
 
 ## Quickstart
@@ -35,7 +37,7 @@ Run the agent:
 
 ```bash
 uv run python -m harness.run v2 --cases smoke --name my-smoke --score   # a few cases
-uv run python -m harness.run v2 --name my-run --score                   # all 41 cases (~4 min, ~$0.03)
+uv run python -m harness.run v2 --name my-run --score                   # all 31 cases
 ```
 
 Results go to `runs/<name>/`: one JSON report per case, plus `scores.md` with the summary.

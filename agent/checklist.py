@@ -26,13 +26,13 @@ class Item:
     text: str                 # the requirement in plain language
     kind: str                 # always | conditional | triggered
     applies_when: str
-    vague_if: str
+    deficient_if: str
     catches: tuple[str, ...]
     trigger_facts: tuple[str, ...] = field(default=())
 
     def render(self) -> str:
         lines = [f"{self.id} ({self.cite}; {self.kind})", f"Requirement: {self.text}",
-                 f"Applies when: {self.applies_when}", f"Too vague if: {self.vague_if}"]
+                 f"Applies when: {self.applies_when}", f"Deficient if: {self.deficient_if}"]
         return "\n".join(lines)
 
     def query(self) -> str:
@@ -46,7 +46,7 @@ def load_checklist(path: Path = CHECKLIST) -> tuple[Item, ...]:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return tuple(Item(id=d["id"], cite=d["cite"], section=d["section"], text=" ".join(d["text"].split()),
                       kind=d["kind"], applies_when=" ".join(str(d["applies_when"]).split()),
-                      vague_if=" ".join(str(d["vague_if"]).split()), catches=tuple(d.get("catches") or ()),
+                      deficient_if=" ".join(str(d["deficient_if"]).split()), catches=tuple(d.get("catches") or ()),
                       trigger_facts=tuple(d.get("trigger_facts") or ()))
                  for d in data["items"])
 

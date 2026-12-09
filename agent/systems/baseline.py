@@ -36,7 +36,7 @@ def render_checklist() -> str:
 
 class BaselineFlag(BaseModel):
     checklist_id: str = Field(description="one checklist id, e.g. rec-topsoil")
-    type: Literal["missing", "vague", "inconsistent", "implausible"]
+    type: Literal["missing", "inconsistent", "implausible"]        # vagueness is out of scope (2026-12-08)
     quote: str = Field("", description="ONE exact passage copied from the plan, without quotation marks; empty for missing content")
     file: str = Field("", description="ONE file name, e.g. body.md")
     section: str = Field("", description="the section number only, e.g. 3.5 (no title)")
@@ -72,12 +72,13 @@ def clean_section(s: str) -> str:
 
 class ReviewWholePlan(dspy.Signature):
     """You review a draft mine Plan of Operations before it goes to the BLM (43 CFR 3809).
-    Check the plan against every checklist item. Flag content that is missing, too vague (see each
-    item's "too vague if"), inconsistent (two places disagree) or implausible (a value no mining
-    engineer or BLM reviewer would accept). Report each problem once, tagged with ONE checklist item,
+    Check the plan against every checklist item. Flag content that is missing (see each item's
+    "deficient if"), inconsistent (two places disagree) or implausible (a value no mining engineer
+    or BLM reviewer would accept). Judge only whether the required content is present, consistent
+    and plausible; do not flag wording for being hedged, soft or not specific enough. Report each problem once, tagged with ONE checklist item,
     with an exact quote from the plan (or, for missing content, the file and section where it belongs).
     A plan with no problems is possible; do not invent problems."""
-    checklist: str = dspy.InputField(desc="the 51 checklist items, each with id, requirement, applies when, too vague if")
+    checklist: str = dspy.InputField(desc="the 51 checklist items, each with id, requirement, applies when, deficient if")
     plan: str = dspy.InputField(desc="the whole plan: every file, with page markers")
     flags: list[BaselineFlag] = dspy.OutputField(desc="every problem found, each once; may be empty")
 

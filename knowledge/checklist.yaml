@@ -13,9 +13,12 @@
 #                 triggered   - required because of a fact about this project (see trigger_facts)
 #   applies_when  plain-language condition
 #   trigger_facts fact-sheet keys; the item applies if ANY is true (triggered items only)
-#   vague_if      what makes otherwise-present content too vague to pass
+#   deficient_if  what required content is absent when the plan fails this item
 #   catches       deficiency types this item can expose:
-#                 missing | vague | inconsistent | implausible | missed_trigger
+#                 missing | inconsistent | implausible | missed_trigger
+#
+# Vagueness is out of scope (2026-12-08; bench/flaws/archive/vague/NOTE.md): an item fails when
+# required content is absent, inconsistent or implausible, not because its wording is hedged.
 #
 # Note: 3809.401(b)(5)(ii) cross-references "3809.420(c)(12)(vii)", which does not exist. The
 # intended paragraph is 3809.420(b)(12)(vii); the checklist cites that. A plan that quotes the
@@ -31,8 +34,8 @@ items:
   text: Name, mailing address and phone number of the operator(s).
   kind: always
   applies_when: always
-  vague_if: Any of name, mailing address or phone number is absent or given only as "to be provided".
-  catches: [missing, vague, inconsistent]
+  deficient_if: Any of name, mailing address or phone number is absent.
+  catches: [missing, inconsistent]
 
 - id: op-tin
   cite: 43 CFR 3809.401(b)(1)
@@ -40,7 +43,7 @@ items:
   text: Taxpayer identification number of the operator(s).
   kind: always
   applies_when: always
-  vague_if: Number is absent or redacted with no statement that it is, or will be, provided to BLM separately (e.g. a bare "TBD"). A commitment to provide it in a separate document is acceptable, since TINs are often withheld from public copies.
+  deficient_if: Number is absent or redacted with no statement that it is, or will be, provided to BLM separately (e.g. a bare "TBD"). A commitment to provide it in a separate document is acceptable, since TINs are often withheld from public copies.
   catches: [missing]
 
 - id: op-claims
@@ -49,8 +52,8 @@ items:
   text: BLM serial numbers of the unpatented mining claims where disturbance would occur.
   kind: always
   applies_when: always (unpatented claims are involved)
-  vague_if: Claims are mentioned but no serial numbers or claim list is given or referenced.
-  catches: [missing, vague]
+  deficient_if: Claims are mentioned but no serial numbers or claim list is given or referenced.
+  catches: [missing]
 
 - id: op-poc
   cite: 43 CFR 3809.401(b)(1)
@@ -59,8 +62,8 @@ items:
   kind: triggered
   applies_when: the operator is a corporation
   trigger_facts: [operator_is_corporation]
-  vague_if: Only a department, title or generic office is given, with no named individual.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Only a department, title or generic office is given, with no named individual.
+  catches: [missing, missed_trigger]
 
 # ------------------------------------------------------------ 401(b)(2) Description of operations
 - id: ops-description
@@ -69,8 +72,8 @@ items:
   text: Description of the equipment, devices and practices proposed for operations, at a level of detail sufficient for BLM to determine the plan prevents unnecessary or undue degradation.
   kind: always
   applies_when: always
-  vague_if: Operations are described only in general terms (e.g. "standard mining methods") without the mining method, main equipment or production rates.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: Operations are described only in general terms (e.g. "standard mining methods") without the mining method, main equipment or production rates.
+  catches: [missing, inconsistent, implausible]
 
 - id: ops-maps
   cite: 43 CFR 3809.401(b)(2)(i)
@@ -78,7 +81,7 @@ items:
   text: Maps of the project area at an appropriate scale showing exploration, drill sites, mining, processing facilities, waste rock and tailing disposal areas, support facilities, structures, buildings and access routes.
   kind: always
   applies_when: always for a mine with surface facilities
-  vague_if: Facilities described in the text do not appear on (or are not referenced to) any map or figure.
+  deficient_if: Facilities described in the text do not appear on (or are not referenced to) any map or figure.
   catches: [missing, inconsistent]
 
 - id: ops-designs
@@ -88,8 +91,8 @@ items:
   kind: triggered
   applies_when: the project has a pit/mining area, processing facility, waste rock facility or tailings facility
   trigger_facts: [has_open_pit, has_processing_facility, has_waste_rock_facility, has_tailings_facility]
-  vague_if: A facility is named but has no design parameters (capacity, footprint, height, slopes) or cross-section reference.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: A facility is named but has no design parameters (capacity, footprint, height, slopes) or cross-section reference.
+  catches: [missing, inconsistent, implausible]
 
 - id: ops-water-management
   cite: 43 CFR 3809.401(b)(2)(iii)
@@ -98,8 +101,8 @@ items:
   kind: conditional
   applies_when: where applicable — any project that uses water or alters drainage (effectively all mines)
   trigger_facts: [uses_water, alters_drainage]
-  vague_if: Water source, quantity used, or stormwater control approach is not stated.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: Water source, quantity used, or stormwater control approach is not stated.
+  catches: [missing, inconsistent, implausible]
 
 - id: ops-rock-characterization
   cite: 43 CFR 3809.401(b)(2)(iv)
@@ -108,8 +111,8 @@ items:
   kind: triggered
   applies_when: the project excavates rock or generates waste rock, tailings or other process residues
   trigger_facts: [has_waste_rock_facility, has_tailings_facility, has_open_pit]
-  vague_if: Characterization is asserted without test methods or results, or handling of problem material is not described.
-  catches: [missing, vague, inconsistent, missed_trigger]
+  deficient_if: Characterization is asserted without test methods or results, or handling of problem material is not described.
+  catches: [missing, inconsistent, missed_trigger]
 
 - id: ops-quality-assurance
   cite: 43 CFR 3809.401(b)(2)(v)
@@ -118,8 +121,8 @@ items:
   kind: conditional
   applies_when: where applicable — the project constructs engineered facilities (liners, embankments, ponds)
   trigger_facts: [has_engineered_containment]
-  vague_if: QA is promised without saying what is inspected/tested, by whom, or how it is documented.
-  catches: [missing, vague]
+  deficient_if: The QA plan does not say what is inspected/tested, by whom, or how it is documented.
+  catches: [missing]
 
 - id: ops-spill-contingency
   cite: 43 CFR 3809.401(b)(2)(vi)
@@ -128,8 +131,8 @@ items:
   kind: conditional
   applies_when: where applicable — the project stores or transports fuel, reagents or hazardous materials
   trigger_facts: [stores_hazardous_materials]
-  vague_if: No response procedures, notification steps or responsible parties are given.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: No response procedures, notification steps or responsible parties are given.
+  catches: [missing, missed_trigger]
 
 - id: ops-schedule
   cite: 43 CFR 3809.401(b)(2)(vii)
@@ -137,8 +140,8 @@ items:
   text: A general schedule of operations from start through closure.
   kind: always
   applies_when: always
-  vague_if: No start date, mine life or closure timing is given.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: No start date, mine life or closure timing is given.
+  catches: [missing, inconsistent, implausible]
 
 - id: ops-access-utilities
   cite: 43 CFR 3809.401(b)(2)(viii); 43 CFR 3809.420(b)(1)
@@ -146,8 +149,8 @@ items:
   text: Plans for all access roads, water supply pipelines, and power or utility services, including the location of access routes.
   kind: always
   applies_when: always
-  vague_if: Access, water supply or power source is mentioned without location or route.
-  catches: [missing, vague, inconsistent]
+  deficient_if: Access, water supply or power source is mentioned without location or route.
+  catches: [missing, inconsistent]
 
 # ------------------------------------------------------------ 401(b)(3) Reclamation plan
 - id: rec-plan
@@ -156,8 +159,8 @@ items:
   text: A reclamation plan to meet the 3809.420 standards, describing the equipment, devices or practices to be used, covering every disturbed area and facility.
   kind: always
   applies_when: always
-  vague_if: A facility described in the operations section has no reclamation treatment.
-  catches: [missing, vague, inconsistent]
+  deficient_if: A facility described in the operations section has no reclamation treatment.
+  catches: [missing, inconsistent]
 
 - id: rec-concurrent
   cite: 43 CFR 3809.420(a)(5)
@@ -165,8 +168,8 @@ items:
   text: Concurrent reclamation of areas that will not be disturbed further, at the earliest economically and technically feasible time.
   kind: always
   applies_when: always
-  vague_if: Concurrent reclamation is mentioned with no indication of which areas or when.
-  catches: [missing, vague]
+  deficient_if: Concurrent reclamation is mentioned with no indication of which areas or when.
+  catches: [missing]
 
 - id: rec-drill-holes
   cite: 43 CFR 3809.401(b)(3)(i)
@@ -175,8 +178,8 @@ items:
   kind: triggered
   applies_when: the project has or will create drill holes or wells
   trigger_facts: [has_drill_holes_or_wells]
-  vague_if: Plugging is mentioned without the method or governing standard (e.g. NAC 534).
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Plugging is mentioned without the method or governing standard (e.g. NAC 534).
+  catches: [missing, missed_trigger]
 
 - id: rec-regrading
   cite: 43 CFR 3809.401(b)(3)(ii); 43 CFR 3809.420(b)(3)(ii)(D)
@@ -184,8 +187,8 @@ items:
   text: Regrading and reshaping of disturbed areas, including final slopes.
   kind: always
   applies_when: always
-  vague_if: No final slope angles or target landform for the regraded facilities.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: No final slope angles or target landform for the regraded facilities.
+  catches: [missing, inconsistent, implausible]
 
 - id: rec-pit-backfill
   cite: 43 CFR 3809.401(b)(3)(iii)
@@ -194,8 +197,8 @@ items:
   kind: triggered
   applies_when: the project has an open pit
   trigger_facts: [has_open_pit]
-  vague_if: Backfill is stated or rejected without discussing economic, environmental and safety factors.
-  catches: [missing, vague, inconsistent, missed_trigger]
+  deficient_if: Backfill is stated or rejected without discussing economic, environmental and safety factors.
+  catches: [missing, inconsistent, missed_trigger]
 
 - id: rec-riparian
   cite: 43 CFR 3809.401(b)(3)(iv)
@@ -204,8 +207,8 @@ items:
   kind: triggered
   applies_when: operations may affect riparian areas, springs, wetlands or streams
   trigger_facts: [affects_riparian_or_springs]
-  vague_if: Affected riparian areas/springs are identified but no mitigation is described.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Affected riparian areas/springs are identified but no mitigation is described.
+  catches: [missing, missed_trigger]
 
 - id: rec-wildlife-habitat
   cite: 43 CFR 3809.401(b)(3)(v); 43 CFR 3809.420(b)(3)(ii)(E)
@@ -213,8 +216,8 @@ items:
   text: Wildlife habitat rehabilitation.
   kind: always
   applies_when: always (wildlife habitat is disturbed)
-  vague_if: Only revegetation is described, with no link to the habitat being rehabilitated.
-  catches: [missing, vague]
+  deficient_if: Only revegetation is described, with no link to the habitat being rehabilitated.
+  catches: [missing]
 
 - id: rec-topsoil
   cite: 43 CFR 3809.401(b)(3)(vi); 43 CFR 3809.420(b)(3)(ii)(A)
@@ -222,8 +225,8 @@ items:
   text: Topsoil (growth media) handling — salvage, stockpiling, protection and replacement.
   kind: always
   applies_when: always
-  vague_if: No salvage depth/volume, stockpile location or replacement thickness is given.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: No salvage depth/volume, stockpile location or replacement thickness is given.
+  catches: [missing, inconsistent, implausible]
 
 - id: rec-revegetation
   cite: 43 CFR 3809.401(b)(3)(vii); 43 CFR 3809.420(b)(3)(ii)(D)
@@ -231,8 +234,8 @@ items:
   text: Revegetation, including seed mix, application method and timing, and success criteria.
   kind: always
   applies_when: always
-  vague_if: No seed mix or rates, or no measure of revegetation success.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: No seed mix or rates, or no measure of revegetation success.
+  catches: [missing, inconsistent, implausible]
 
 - id: rec-acid-toxic-control
   cite: 43 CFR 3809.401(b)(3)(viii); 43 CFR 3809.420(b)(3)(ii)(C); 43 CFR 3809.420(b)(11)
@@ -241,8 +244,8 @@ items:
   kind: triggered
   applies_when: rock characterization or process residues show potentially acid-forming, toxic or metal-leaching material
   trigger_facts: [has_pag_or_leachable_material, has_tailings_facility]
-  vague_if: Problem material is identified but no placement, cover or containment measure is given.
-  catches: [missing, vague, inconsistent, missed_trigger]
+  deficient_if: Problem material is identified but no placement, cover or containment measure is given.
+  catches: [missing, inconsistent, missed_trigger]
 
 - id: rec-structures-removal
   cite: 43 CFR 3809.401(b)(3)(ix)
@@ -250,8 +253,8 @@ items:
   text: Removal or stabilization of buildings, structures and support facilities.
   kind: always
   applies_when: always (the project builds structures)
-  vague_if: Facilities are listed without saying whether they are removed or left, and how.
-  catches: [missing, vague, inconsistent]
+  deficient_if: Facilities are listed without saying whether they are removed or left, and how.
+  catches: [missing, inconsistent]
 
 - id: rec-post-closure
   cite: 43 CFR 3809.401(b)(3)(x)
@@ -259,8 +262,8 @@ items:
   text: Post-closure management (monitoring and maintenance after reclamation, duration).
   kind: always
   applies_when: always
-  vague_if: No duration or activities for post-closure monitoring/maintenance.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: No duration or activities for post-closure monitoring/maintenance.
+  catches: [missing, inconsistent, implausible]
 
 - id: rec-erosion-runoff
   cite: 43 CFR 3809.420(b)(3)(ii)(B)
@@ -268,8 +271,8 @@ items:
   text: Measures to control erosion, landslides and water runoff during and after reclamation.
   kind: always
   applies_when: always
-  vague_if: Erosion control is promised without the measures (diversions, BMPs, design storm).
-  catches: [missing, vague, implausible]
+  deficient_if: Erosion control is promised without the measures (diversions, BMPs, design storm).
+  catches: [missing, implausible]
 
 # ------------------------------------------------------------ 401(b)(4) Monitoring plan
 - id: mon-plan
@@ -278,8 +281,8 @@ items:
   text: A monitoring plan designed to demonstrate compliance, give early detection of problems, and inform corrective action.
   kind: always
   applies_when: always
-  vague_if: Monitoring is promised without saying what will be monitored.
-  catches: [missing, vague]
+  deficient_if: Monitoring is promised without saying what will be monitored.
+  catches: [missing]
 
 - id: mon-details
   cite: 43 CFR 3809.401(b)(4)
@@ -287,8 +290,8 @@ items:
   text: Monitoring details — type and location of monitoring devices, sampling parameters and frequency, analytical methods, and reporting procedures.
   kind: conditional
   applies_when: where applicable (any monitoring program in the plan)
-  vague_if: Any of locations, parameters, frequency, methods or reporting is missing for a program.
-  catches: [missing, vague, inconsistent, implausible]
+  deficient_if: Any of locations, parameters, frequency, methods or reporting is missing for a program.
+  catches: [missing, inconsistent, implausible]
 
 - id: mon-adverse-response
   cite: 43 CFR 3809.401(b)(4)
@@ -296,8 +299,8 @@ items:
   text: Procedures to respond to adverse monitoring results.
   kind: conditional
   applies_when: where applicable (any monitoring program in the plan)
-  vague_if: Only "corrective action will be taken" with no trigger levels, notifications or steps.
-  catches: [missing, vague]
+  deficient_if: No trigger levels, notifications or response steps for adverse results.
+  catches: [missing]
 
 - id: mon-water
   cite: 43 CFR 3809.401(b)(4); 43 CFR 3809.420(b)(5)
@@ -306,8 +309,8 @@ items:
   kind: triggered
   applies_when: operations could affect surface water or groundwater (pit, dewatering, water supply wells, tailings, process ponds)
   trigger_facts: [has_open_pit, has_tailings_facility, has_process_ponds, uses_groundwater]
-  vague_if: Water monitoring is mentioned without wells/sites, parameters or frequency.
-  catches: [missing, vague, inconsistent, missed_trigger]
+  deficient_if: Water monitoring is mentioned without wells/sites, parameters or frequency.
+  catches: [missing, inconsistent, missed_trigger]
 
 - id: mon-other-programs
   cite: 43 CFR 3809.401(b)(4)
@@ -315,8 +318,8 @@ items:
   text: Other monitoring programs as needed — e.g. air quality, revegetation, stability, noise, wildlife mortality.
   kind: conditional
   applies_when: where applicable (e.g. revegetation and stability monitoring for reclaimed facilities; wildlife mortality where solutions or ponds are present)
-  vague_if: A program is named without frequency or method.
-  catches: [missing, vague]
+  deficient_if: A program is named without frequency or method.
+  catches: [missing]
 
 # ------------------------------------------------------------ 401(b)(5) Interim management plan
 - id: imp-stabilize
@@ -325,8 +328,8 @@ items:
   text: Measures to stabilize excavations and workings during temporary closure.
   kind: always
   applies_when: always
-  vague_if: No measure for pit walls/excavations during non-operation.
-  catches: [missing, vague]
+  deficient_if: No measure for pit walls/excavations during non-operation.
+  catches: [missing]
 
 - id: imp-toxic-control
   cite: 43 CFR 3809.401(b)(5)(ii); 43 CFR 3809.420(b)(12)(vii)
@@ -334,8 +337,8 @@ items:
   text: Measures to isolate or control toxic or deleterious materials during temporary closure, including maintenance, monitoring and security of process and solution facilities.
   kind: always
   applies_when: always; stronger where process solutions, ponds or tailings facilities exist
-  vague_if: Process facilities/solutions are present but their care during closure is not addressed.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Process facilities/solutions are present but their care during closure is not addressed.
+  catches: [missing, missed_trigger]
 
 - id: imp-equipment
   cite: 43 CFR 3809.401(b)(5)(iii)
@@ -343,8 +346,8 @@ items:
   text: Provisions for storage or removal of equipment, supplies and structures during temporary closure.
   kind: always
   applies_when: always
-  vague_if: No statement of what happens to equipment, fuel and reagents.
-  catches: [missing, vague]
+  deficient_if: No statement of what happens to equipment, fuel and reagents.
+  catches: [missing]
 
 - id: imp-safe-clean
   cite: 43 CFR 3809.401(b)(5)(iv)
@@ -352,8 +355,8 @@ items:
   text: Measures to keep the project area safe and clean during temporary closure.
   kind: always
   applies_when: always
-  vague_if: No security, signage, fencing or housekeeping measure.
-  catches: [missing, vague]
+  deficient_if: No security, signage, fencing or housekeeping measure.
+  catches: [missing]
 
 - id: imp-monitoring
   cite: 43 CFR 3809.401(b)(5)(v)
@@ -361,8 +364,8 @@ items:
   text: Plans for monitoring site conditions during periods of non-operation.
   kind: always
   applies_when: always
-  vague_if: No inspection or monitoring frequency during closure.
-  catches: [missing, vague, inconsistent]
+  deficient_if: No inspection or monitoring frequency during closure.
+  catches: [missing, inconsistent]
 
 - id: imp-schedule-notify
   cite: 43 CFR 3809.401(b)(5)(vi)
@@ -370,8 +373,8 @@ items:
   text: Schedule of anticipated periods of temporary closure, and provisions for notifying BLM of unplanned or extended temporary closures.
   kind: always
   applies_when: always
-  vague_if: No anticipated closure periods, or no BLM notification provision.
-  catches: [missing, vague]
+  deficient_if: No anticipated closure periods, or no BLM notification provision.
+  catches: [missing]
 
 # ------------------------------------------------------------ 401(c) Baseline information (if BLM requests)
 - id: baseline-environment
@@ -380,8 +383,8 @@ items:
   text: Operational and baseline environmental information as BLM requests — geology, paleontology, caves, hydrology, soils, vegetation, wildlife, air quality, cultural resources, socioeconomics.
   kind: conditional
   applies_when: BLM requires it (in practice expected for EIS-level projects)
-  vague_if: A resource is listed without the study, source or summary of conditions.
-  catches: [missing, vague, inconsistent]
+  deficient_if: A resource is listed without the study, source or summary of conditions.
+  catches: [missing, inconsistent]
 
 - id: baseline-acid-testing
   cite: 43 CFR 3809.401(c)(1)
@@ -390,8 +393,8 @@ items:
   kind: triggered
   applies_when: rock or process residues could produce acid drainage or leachate (sulfides, metals, process residues)
   trigger_facts: [has_pag_or_leachable_material, has_tailings_facility]
-  vague_if: Testing is referenced without test types or results.
-  catches: [missing, vague, inconsistent, missed_trigger]
+  deficient_if: Testing is referenced without test types or results.
+  catches: [missing, inconsistent, missed_trigger]
 
 # ------------------------------------------------------------ 401(d) Reclamation cost estimate
 - id: cost-estimate
@@ -400,7 +403,7 @@ items:
   text: Reclamation cost estimate (as if BLM hired a third-party contractor, including treatment facilities and interim stabilization), submitted at the time BLM specifies.
   kind: conditional
   applies_when: at a time specified by BLM; deferring it with a commitment to submit is acceptable
-  vague_if: An estimate is given that omits major facilities or treatment costs, or the amount is implausible for the disturbance.
+  deficient_if: An estimate is given that omits major facilities or treatment costs, or the amount is implausible for the disturbance.
   catches: [missing, inconsistent, implausible]
 
 # ------------------------------------------------------------ 420 performance standards that the plan must show it meets
@@ -411,8 +414,8 @@ items:
   kind: triggered
   applies_when: the project has tailings facilities, process ponds or solution-holding facilities
   trigger_facts: [has_tailings_facility, has_process_ponds]
-  vague_if: Liner type/permeability or leak detection is not described.
-  catches: [missing, vague, inconsistent, implausible, missed_trigger]
+  deficient_if: Liner type/permeability or leak detection is not described.
+  catches: [missing, inconsistent, implausible, missed_trigger]
 
 - id: pf-storm-capacity
   cite: 43 CFR 3809.420(b)(12)(iii)
@@ -421,8 +424,8 @@ items:
   kind: triggered
   applies_when: the project has leaching facilities, process ponds or solution impoundments
   trigger_facts: [has_process_ponds, has_leach_facility]
-  vague_if: Design storm is not stated, or the capacity basis does not include the maximum process solution inventory and an allowance for snowmelt and draindown.
-  catches: [missing, vague, implausible, missed_trigger]
+  deficient_if: Design storm is not stated, or the capacity basis does not include the maximum process solution inventory and an allowance for snowmelt and draindown.
+  catches: [missing, implausible, missed_trigger]
 
 - id: pf-secondary-containment
   cite: 43 CFR 3809.420(b)(12)(iv)
@@ -431,8 +434,8 @@ items:
   kind: triggered
   applies_when: the project has process tanks, vats or recovery circuits holding toxic solutions
   trigger_facts: [has_process_tanks]
-  vague_if: Tanks are described without any containment provision.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Tanks are described without any containment provision.
+  catches: [missing, missed_trigger]
 
 - id: pf-exclusion
   cite: 43 CFR 3809.420(b)(12)(v)
@@ -441,8 +444,8 @@ items:
   kind: triggered
   applies_when: the project has ponds or containment structures with lethal solutions
   trigger_facts: [has_process_ponds, has_leach_facility]
-  vague_if: Ponds are described without fencing or wildlife exclusion.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Ponds are described without fencing or wildlife exclusion.
+  catches: [missing, missed_trigger]
 
 - id: pf-closure-detox
   cite: 43 CFR 3809.420(b)(12)(vi)
@@ -451,8 +454,8 @@ items:
   kind: triggered
   applies_when: the project has leaching solutions, tailings or process wastes
   trigger_facts: [has_tailings_facility, has_process_ponds, has_leach_facility]
-  vague_if: Closure of process facilities is mentioned without how solutions/tailings are neutralized, drained or covered.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Closure of process facilities is mentioned without how solutions/tailings are neutralized, drained or covered.
+  catches: [missing, missed_trigger]
 
 - id: pf-wildlife-tes
   cite: 43 CFR 3809.420(b)(7)
@@ -461,8 +464,8 @@ items:
   kind: triggered
   applies_when: baseline identifies threatened, endangered or special status species or their habitat (e.g. greater sage-grouse)
   trigger_facts: [has_special_status_species]
-  vague_if: Species are identified but no protective measure is given.
-  catches: [missing, vague, missed_trigger]
+  deficient_if: Species are identified but no protective measure is given.
+  catches: [missing, missed_trigger]
 
 - id: pf-cultural
   cite: 43 CFR 3809.420(b)(8)
@@ -470,8 +473,8 @@ items:
   text: Protection of cultural and paleontological resources, including stopping work and notifying BLM on discovery.
   kind: always
   applies_when: always
-  vague_if: No discovery/notification procedure.
-  catches: [missing, vague]
+  deficient_if: No discovery/notification procedure.
+  catches: [missing]
 
 - id: pf-air-quality
   cite: 43 CFR 3809.420(b)(4)
@@ -479,8 +482,8 @@ items:
   text: Compliance with air quality standards — dust and emission controls, and the air permits required.
   kind: always
   applies_when: always
-  vague_if: Dust/emissions are not addressed, or controls are named without sources.
-  catches: [missing, vague]
+  deficient_if: Dust/emissions are not addressed, or controls are named without sources.
+  catches: [missing]
 
 - id: pf-solid-waste
   cite: 43 CFR 3809.420(b)(6)
@@ -488,8 +491,8 @@ items:
   text: Disposal or removal of solid waste, garbage and refuse, and management of hazardous wastes.
   kind: always
   applies_when: always
-  vague_if: No disposal method or destination for solid/hazardous waste.
-  catches: [missing, vague]
+  deficient_if: No disposal method or destination for solid/hazardous waste.
+  catches: [missing]
 
 - id: pf-fire
   cite: 43 CFR 3809.420(b)(10)
@@ -497,8 +500,8 @@ items:
   text: Fire prevention and suppression measures.
   kind: always
   applies_when: always
-  vague_if: No fire prevention or suppression measure.
-  catches: [missing, vague]
+  deficient_if: No fire prevention or suppression measure.
+  catches: [missing]
 
 - id: pf-public-safety
   cite: 43 CFR 3809.420(b)(13)
@@ -506,5 +509,5 @@ items:
   text: Maintenance and public safety — hazardous sites marked, signed or fenced.
   kind: always
   applies_when: always
-  vague_if: No fencing, signage or access control for hazardous areas (pit, ponds).
-  catches: [missing, vague]
+  deficient_if: No fencing, signage or access control for hazardous areas (pit, ponds).
+  catches: [missing]
