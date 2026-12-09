@@ -10,7 +10,7 @@ import dspy
 import pytest
 from dspy.utils.dummies import DummyLM
 
-from agent.checklist import items_by_id
+from agent.checklist import items_by_id, load_checklist
 from agent.plan import PlanIndex
 from agent.systems.v4 import AGENT_TOOLS, PlanReviewerV4, quoted
 from agent.tools import make_tools
@@ -163,3 +163,78 @@ def test_v4_shows_an_items_scope_but_v1_does_not():
     assert requirement_text(items["ops-description"]).endswith("Scope: " + items["ops-description"].tag_note)
     assert requirement_text(items["op-tin"]) == items["op-tin"].render()
     assert "Scope:" not in items["ops-description"].render()
+
+
+# ----------------------------------------------------------------- V4.2: budget, evidence rule, backup judge
+def _traj(*reads, hit_cap=False):
+    return {"steps": [{"tool": "read_section", "args": {"file": f, "section": s}} for f, s in reads], "hit_cap": hit_cap}
+
+
+def _missing(section="3.17", file="body.md", confidence=0.9):
+    return {"status": "missing", "quote": "", "file": file, "section": section, "reason": "r", "confidence": confidence}
+
+
+def test_missing_needs_a_read_of_the_section_it_names():
+    from agent.systems.v4 import read_where_missing
+    assert read_where_missing(_missing("3.17"), _traj(("body.md", "3.17")))
+    assert read_where_missing(_missing("§3.17.2 Reclaim Ponds"), _traj(("body.md", "3.17")))     # inside it
+    assert not read_where_missing(_missing("3.17"), _traj(("appendix_C.md", "3.17")))           # other file
+    assert not read_where_missing(_missing("3.1"), _traj(("body.md", "3.17")))                  # not a parent
+    assert not read_where_missing(_missing(""), _traj(("body.md", "3.17")))
+
+
+def _row(status, findings):
+    return {"item": "pf-impoundment-design", "status": status, "findings": findings, "reason": "", "confidence": 0.9}
+
+
+def test_shaky_missing_goes_to_the_judge_and_needs_its_agreement():
+    r = PlanReviewerV4(budget_prompt=False)
+    solid, at_cap, unread = _row("missing", [_missing()]), _row("missing", [_missing()]), _row("missing", [_missing("4.5")])
+    assert not r.route(solid, _traj(("body.md", "3.17")))                       # read it, finished: as-is
+    assert r.route(at_cap, _traj(("body.md", "3.17"), hit_cap=True))
+    assert r.route(unread, _traj(("body.md", "3.17")))
+    judge_present = {"status": "present", "findings": [], "reason": "found it in §3.17", "confidence": 0.9}
+    judge_missing = {"status": "missing", "findings": [_missing("3.17")], "reason": "", "confidence": 0.8}
+    assert r.settle(at_cap, judge_present) == [] and at_cap["findings"][0]["route"] == "judge-dropped"
+    assert len(r.settle(unread, judge_missing)) == 1 and unread["findings"][0]["route"] == "judge-kept"
+    assert r.settle(solid, None) == solid["findings"]
+
+
+def test_not_found_uses_the_judges_own_missing_findings():
+    r = PlanReviewerV4(budget_prompt=False)
+    row = _row("not_found", [])
+    assert r.route(row, _traj(hit_cap=True))
+    [added] = r.settle(row, {"status": "missing", "findings": [_missing("4.5", "appendix_C.md")], "reason": "", "confidence": 0.8})
+    assert added["route"] == "judge-added" and added["section"] == "4.5"
+    assert r.settle(_row("not_found", []), {"status": "present", "findings": [], "reason": "", "confidence": 0.9}) == []
+
+
+def test_without_the_backup_nothing_is_routed():
+    r = PlanReviewerV4(budget_prompt=False, backup=False)
+    assert not r.route(_row("missing", [_missing()]), _traj(hit_cap=True))
+
+
+def test_the_budgeted_agent_sees_steps_left_and_is_told_when_it_ran_out():
+    from agent.systems.v4 import OUT_OF_STEPS, BudgetedReAct, ReviewItemBudgeted, trajectory_log
+    agent = BudgetedReAct(ReviewItemBudgeted, tools=[make_tools(CASES / "TP-000")["calculate"]], max_iters=2)
+    seen = {}
+
+    def scripted(module, trajectory, **kw):
+        if module is agent.extract:
+            seen.update(trajectory)
+            return dspy.Prediction(verdict="not_found", findings=[], reason="ran out", confidence=0.4)
+        return dspy.Prediction(next_thought="add", next_tool_name="calculate", next_tool_args={"expression": "1 + 2"})
+    agent._call_with_potential_trajectory_truncation = scripted
+    pred = agent(requirement="r", missing_references="m", code_checks="c")
+    assert seen["observation_0"].endswith("[Steps left: 1 of 2]") and seen["observation_1"].endswith("[Steps left: 0 of 2]")
+    assert seen["budget"] == OUT_OF_STEPS and pred.verdict == "not_found"
+    log = trajectory_log(load_checklist()[0], pred)
+    assert log["hit_cap"] and log["steps"][0]["observation"] == "3"                        # suffix stripped in the log
+
+
+def test_v41_prompts_are_unchanged_by_v42():
+    """The ablation (v4v41, v4v-net) must replay V4.1's cached answers: same instructions, no not_found."""
+    from agent.systems.v4 import ReviewItem, ReviewItemBudgeted
+    assert "Keep two steps" in ReviewItem.instructions and "not_found" not in ReviewItem.instructions
+    assert "Steps left" not in ReviewItem.instructions and "tool calls; every tool result" not in ReviewItem.instructions
+    assert "not_found" in ReviewItemBudgeted.instructions and "Keep two steps" not in ReviewItemBudgeted.instructions

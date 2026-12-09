@@ -23,7 +23,9 @@ from dataclasses import dataclass
 from agent.plan import MIN_QUOTE_CHARS, Location, Match, PlanIndex, normalize
 from agent.report import FlagDraft
 
-_ELLIPSIS = re.compile(r"\.\.\.+|…|\[\.\.\.\]")
+# Where a model's quote may join pieces of the plan: an ellipsis ("..." / "…" / "[...]"), or quote
+# marks around pieces it glued together with its own words ('"…32.7 M CY" and Table 3-3 lists "37.2"').
+_ELLIPSIS = re.compile(r"\.\.\.+|…|\[\.\.\.\]|[“”\"]")
 
 
 @dataclass(frozen=True)
@@ -69,7 +71,9 @@ def pick(hits: list[Match], index: PlanIndex, prefer_file: str | None = None,
 
 
 def longest_fragment(quote: str) -> str:
-    """The longest piece of a quote the model shortened with '...'."""
+    """The longest piece of a quote the model shortened with '...' or glued together from quoted pieces.
+    'The West WRSF is designed with … 32.7 M CY” and Table 3-3 lists the West WRSF capacity as “37.2” M CY.'
+    -> 'The West WRSF is designed with … 32.7 M CY'  (TP-021: V4 found the conflict, the old check dropped it)"""
     parts = [p.strip() for p in _ELLIPSIS.split(quote)]
     parts = [p for p in parts if len(normalize(p)) >= MIN_QUOTE_CHARS]
     return max(parts, key=len) if parts else ""

@@ -259,6 +259,15 @@ def test_locator_uses_the_longest_fragment_of_a_shortened_quote(tp000):
     assert p.how == "quote" and p.location.section == "3.5"
 
 
+def test_a_quote_glued_from_two_passages_is_checked_piece_by_piece(tp000):
+    """TP-021 (V4): the model joined two quotes with its own words; the longest piece must be in the plan."""
+    from agent.anchor import longest_fragment
+    glued = ("The West WRSF is designed with a storage capacity of approximately 32.7 M CY\u201d and "
+             "Table 3-3 lists the West WRSF capacity as \u201c37.2\u201d M CY.")
+    assert not tp000.find(glued) and tp000.find(longest_fragment(glued))
+    assert not tp000.find(longest_fragment("The pit will be paved with gold bricks\u201d and \u201cthe moon"))
+
+
 def test_locator_prefers_the_named_file_when_a_quote_repeats(tp000):
     from agent.anchor import anchor
     quote = "after which, reclamation, site closure activities"

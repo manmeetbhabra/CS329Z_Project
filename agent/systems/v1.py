@@ -121,21 +121,35 @@ class PlanReviewer(dspy.Module):
         self.queries = load_item_queries()
         self.k, self.min_confidence, self.threads, self.passage_chars = k, min_confidence, threads, passage_chars
 
-    def forward(self, case_dir: str) -> dspy.Prediction:
-        index = PlanIndex.load(case_dir)
-        search = PlanSearch(index)
+    def judge_inputs(self, index: PlanIndex, search: PlanSearch, items) -> tuple[list[dspy.Example], dict]:
+        """The judge's input for each item, and the passages found for it (no AI). forward uses it for
+        all 51 items; V4's backup judge for a few, with the same inputs (so the same cached answers)."""
         refs = render_missing_refs(search.missing_refs())
         the_map = plan_map(index) if self.use_map else "(not provided)"
-        found = {i.id: search.hybrid(self.queries[i.id], k=self.k) for i in self.items}       # no AI
+        found = {i.id: search.hybrid(self.queries[i.id], k=self.k) for i in items}
         inputs = [dspy.Example(requirement=i.render(), plan_map=the_map, missing_references=refs,
                                passages=render_for_judge(found[i.id], search, self.passage_chars)
                                ).with_inputs("requirement", "plan_map", "passages", "missing_references")
-                  for i in self.items]
+                  for i in items]
+        return inputs, found
+
+    def judge_items(self, index: PlanIndex, search: PlanSearch, items) -> dict[str, dict]:
+        """The judge's verdict rows for some items: {item id: verdict_row}."""
+        items = list(items)
+        if not items:
+            return {}
+        inputs, found = self.judge_inputs(index, search, items)
         verdicts = self.judge.batch(inputs, num_threads=self.threads, disable_progress_bar=True,
-                                    max_errors=len(inputs))                                      # 51 judge calls
+                                    max_errors=len(inputs))
+        return {i.id: verdict_row(i, v, found[i.id]) for i, v in zip(items, verdicts)}
+
+    def forward(self, case_dir: str) -> dspy.Prediction:
+        index = PlanIndex.load(case_dir)
+        search = PlanSearch(index)
+        rows = self.judge_items(index, search, self.items)                                       # 51 judge calls
         placed, log = [], []
-        for item, v in zip(self.items, verdicts):
-            row = verdict_row(item, v, found[item.id])
+        for item in self.items:
+            row = rows[item.id]
             log.append(row)
             for f in row["findings"]:
                 if f["confidence"] < self.min_confidence:

@@ -139,3 +139,16 @@ def test_each_miss_gets_the_right_label():
     assert label_miss(gold, [_row("ops-designs", "missing", 0.3, at_flaw)], 0.5)["label"] == "threshold miss"
     hit = label_miss(gold, [_row("ops-designs", "inconsistent", 0.9, at_flaw)], 0.5)
     assert hit["label"] == "placing miss" and hit["seen_rank"] == 2
+
+
+def test_judge_items_gives_a_few_items_the_same_inputs_as_the_full_run():
+    """V4's backup judge reuses V1's judge on a few items; its inputs must match V2's run byte for byte
+    so the answers come from the same cache."""
+    from agent.systems.v1 import PlanReviewer
+    r = PlanReviewer()
+    index = PlanIndex.load(CASES / "TP-000")
+    search = PlanSearch(index)
+    items = load_checklist()
+    full, _ = r.judge_inputs(index, search, items)
+    few, _ = r.judge_inputs(index, search, [items[5], items[20]])
+    assert [dict(e) for e in few] == [dict(full[5]), dict(full[20])]
