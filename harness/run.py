@@ -56,7 +56,13 @@ def systems() -> dict[str, type]:
                 PlanReviewerV4(budget_prompt=True, max_steps=BUDGET_STEPS), "v4p42"), name="v4vp42"),
             "plaus": PlausibilityReviewer,                         # the plausibility check on its own
             "v3p": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV2(), "v2p"), name="v3p"),
-            "v4vp": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV4(), "v4p"), name="v4vp")}
+            "v4vp": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV4(), "v4p"), name="v4vp"),
+            # leave-one-out ablations of the two main systems (v3p, v4vp), built from the same parts
+            "v2p": lambda: WithPlausibility(PlanReviewerV2(), "v2p"),                        # pipeline - verifier
+            "v1pv": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewer(), "v1p"), name="v1pv"),  # - number checker
+            "v4p": lambda: WithPlausibility(PlanReviewerV4(), "v4p"),                        # agent - verifier
+            "v4vp41": lambda: PlanReviewerV3(proposer=WithPlausibility(PlanReviewerV4(backup=False), "v4p41"),
+                                             name="v4vp41")}                                 # agent - safety net
 
 
 class Guarded(dspy.Module):
