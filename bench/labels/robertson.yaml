@@ -1,0 +1,336 @@
+# Labels for the CLEAN Robertson Mine gold set (corpus/robertson/gold/), before any flaws.
+#
+# Three parts:
+#   items       status of every checklist item (knowledge/checklist.yaml) in the clean plan
+#   known_gaps  real weaknesses already in the published plan. An agent flag that matches one
+#               of these is a "known gap" hit, not a false alarm, on every test case.
+#   facts       trigger facts (which checklist items apply) and key values with citations,
+#               used to design inconsistent / implausible flaws.
+#
+# status: present | vague | missing | not_applicable
+# Pages are PDF page numbers, as in the gold page markers (<!-- page N | printed P -->).
+# appendix_2_summary.md is a hand summary; its page citations are the PDF pages it quotes inline.
+# Missing/vague flaws may only target items labeled `present`.
+#
+# DRAFT by Claude, 2026-12-09, for the HELD-OUT Robertson TEST plan. Not to be used for tuning
+# or developing systems: read it only to build and score test cases.
+# Reviewed 2026-12-09 by an independent Claude agent (plan + checklist only): KG-22 retired (4,694 vs
+# 4,700 ft is rounding, as for Thacker Pass KG-10); KG-11, part of KG-18 retyped implausible (carbon
+# stock split out as KG-32); KG-15, KG-19, KG-28, KG-29 narrowed; KG-33 to KG-37 added; rec-revegetation
+# and imp-monitoring set to missing, rec-wildlife-habitat to present (dev-plan calibration).
+# Not yet reviewed by a person.
+
+plan: robertson
+checklist_version: 1
+
+site: "An open-pit gold mine with a cyanide heap leach and carbon-in-column plant on BLM land on the west side of Crescent Valley, Lander County, north-central Nevada: low hills on the flanks of the Shoshone Range at roughly 4,700-6,000 ft, high desert with sagebrush, greasewood and saltbush, golden eagle nests and a greater sage-grouse lek (Indian Creek) nearby; the host rock is mostly Devonian Slaven chert, with a granodiorite stock, porphyry dikes, hornfels and calc-silicate rocks."
+
+items:
+  # --- operator
+  op-identity:     {status: present, evidence: "body.md §1.1 and §1.3 p11 — Nevada Gold Mines LLC, 1655 Mountain City Highway, Elko, NV 89801; (775) 748-1001"}
+  op-tin:          {status: present, evidence: "body.md §1.4 p11 — Taxpayer ID Number 84-1562469"}
+  op-claims:       {status: present, evidence: "body.md §2.2 p13 (about 9 patented and 456 lode claims; Appendix 1.3); appendix_1.md Appendix 1.3 p93-104 — claim table with NMC serial numbers and owners"}
+  op-poc:          {status: present, evidence: "body.md §1.1 p11 (Peter Richardson, Executive Managing Director); §1.5 p12 (Josh Roderick, Authorized Field Representative, (775) 468-4400)"}
+  # --- operations
+  ops-description: {status: present, evidence: "body.md §3.4 p20-23 (truck/shovel open-pit mining 24/7, drilling and blasting, 786 Mt, Table 3-3 mobile equipment p22-23); §3.5 p24 (crushing up to 55,000 tpd); §3.7 p25-29 (heap leach, CIC)"}
+  ops-maps:        {status: present, note: "Figure 12 (HLF cross-sections) is never cited in the text; the SWPPP's own Figures 1-3 are only a divider page (KG-27)", evidence: "figures.md (15 figure sheets, PDF p72-86); in-text references e.g. body.md §3 p19 (Figures 6, 7), §3.4 p23 (Figure 9), §3.6 p24 (Figure 10), §3.9.3 p31 (Figure 13), §4.5 p52 (Figure 14)"}
+  ops-designs:     {status: present, note: "Conceptual; detailed heap design, geotechnical and seismic analyses deferred to before construction (KG-31)", evidence: "body.md Table 3-2 p22 (pit floors, depths); §3.4 p23 (40-ft benches, 35-ft catch benches, 55-70° faces, ~40° inter-ramp, Figure 9); §3.6 p24 (WRF 50-ft lifts, 2H:1V, 675-745 ft high, Figure 10); Table 3-4 p26 (heap 300 ft, 30-ft lifts, 3H:1V, 218 Mt); §3.7.2 p28 (ponds); Table 6-1/6-2 p63 (pond dimensions, volumes)"}
+  ops-water-management: {status: vague, note: "Sources and stormwater controls are described, but the quantity of water used by operations, a water balance and the water rights are not stated (only the ~625 gpm maximum dewatering rate and 14 AF/yr for exploration drilling). See KG-04", evidence: "body.md §3.8 p29 (raw water sources, tanks, pipelines); §3.8.1 p29 (dewatering ~625 gpm, 21 wells); §3.9.1 p30 (500-year diversions, Table 3-5); §3.13.5 p37; appendix_3.md (SWPPP)"}
+  ops-rock-characterization: {status: present, evidence: "body.md §3.6.1 p25 (74 Mt of 531 Mt PAG; ANP/AGP 1.2); §3.13.1 p36; appendix_2_summary.md (proxy ABA model, 259 NMSP ABA, 47 HCTs, mixing study; co-mingling of PAG with neutralizing rock; quarterly ABA/MWMP sampling, PDF p109-110, p134)"}
+  ops-quality-assurance: {status: missing, note: "§3.13.2 'Quality Assurance Plan' only promises daily site inspections and permit compliance; no construction QA for the heap liner, pond liners or vaults (what is tested, by whom, how documented). A reclamation QA plan is deferred to the FPPC. See KG-01", evidence: "body.md §3.13.2 p36; §4.8.2 p54 (reclamation QA plan to be developed with the FPPC); §4.8.4 p54 (independent QA inspector only for converting ponds to ET cells)"}
+  ops-spill-contingency: {status: present, note: "The ERP is a 2017 Cortez District plan whose scope does not list Robertson (KG-28)", evidence: "body.md §3.13.3 p36; §3.15.8 p40-41; appendix_4.md ERP spill response p277 and immediate-notification list p279 (spills outside containment to Control 2); appendix_3.md §3.3.3 p247 (contain, notify site manager, NDEP within 24 hours)"}
+  ops-schedule:    {status: present, note: "Start is relative (on issuance of the ROD), no calendar dates", evidence: "body.md §3.2 p19 (~9 years mining from ROD, +3 years leaching, +3 years reclamation; Figure 8); §4.3 p51 (12-year mine life, up to 3 years closure); §3.12 p36 (2-year construction)"}
+  ops-access-utilities: {status: present, note: "Gate/section locations conflict (KG-16)", evidence: "body.md §2.4 p14 (State Highway 306, 30 mi south of I-80); §3.9.3 p31 (two access roads to SR 306, haul road to Pipeline Complex, Figures 6, 7, 13); §3.9.4 p31 (NV Energy 120-kV line, substation by SR 306, 13.8 kV); §3.8 p29 (raw-water pipelines); §3.9.10 p34 (potable water line)"}
+  # --- reclamation
+  rec-plan:        {status: present, note: "Disposition of the liners under the lined mixed/non-oxide ore stockpiles is not described", evidence: "body.md §4 p48-58 (WRF §4.7, heap §4.8, ponds §4.8.4, sediment basin §4.9, roads §4.11, buildings §4.13, pits §4.15); §6 p60-65 worksheet-by-worksheet"}
+  rec-concurrent:  {status: present, evidence: "body.md §4.2 p51; §4.3 p51 (completed WRF sections recontoured and revegetated incrementally during operations; exploration and access roads once no longer needed; Figure 8)"}
+  rec-drill-holes: {status: present, evidence: "body.md §4.19 p57 (NAC 534.4369, 534.4371, 534.4365; water wells NAC 534.420); §6.2 p61; §6.15 p64"}
+  rec-regrading:   {status: present, note: "See KG-20 (variance to 'NAC 345' requested while committing to 3H:1V)", evidence: "body.md §4.6.2 p52-53 and §4.7 p53 (WRF 3.0H:1V); §4.6.3 p53 and §4.8.2 p54 (heap 3.0H:1V); §4.11 p55 (roads 2.5H:1V); §4.6.1 and §4.15 p56 (pit walls remain); Figure 14"}
+  rec-pit-backfill: {status: vague, note: "Porphyry Pit partial backfill has an environmental rationale (prevent a pit lake surfacing); for the Gold Pan Pit (pit lake) there is no backfill feasibility discussion of economic, environmental or safety factors, only an NAC 519A.250 exemption request citing future access to resources. See KG-05", evidence: "body.md §3.4 p22; §4.5 p52; §4.15 p56"}
+  rec-riparian:    {status: vague, note: "Indian Creek is within 1/2 mile and the plan commits to contingency mitigation for surface waters in the dewatering drawdown area, but the mitigation is deferred to an external plan (NGM and Nexus 2023) and §4.17 says riparian mitigation is not applicable. See KG-06", evidence: "body.md §2.5.8 p14; §3.15.9 p41; §4.17 p57"}
+  rec-wildlife-habitat: {status: present, note: "Brief: seed mixes 'provide forage and cover species similar to the pre-disturbance conditions, facilitating ... wildlife habitat'; §4.17's not-applicable statement is KG-06", evidence: "body.md §4.1.2 p49; §3.15.14 p44 (re-establishment of forage and habitat); §4.4 p52 (wildlife habitat a post-mining land use)"}
+  rec-topsoil:     {status: present, evidence: "body.md §3.9.6 p32 and §4.1.1 p49 (~14.6 M CY growth media available; stockpiles shaped to 3H:1V and interim seeded; 24 in on heap and WRF, ≥6 in elsewhere); §4.8.4 p55 (12 in on ponds); Table 3-1 p21 (114.6 ac stockpiles, Figure 6); §3.15.13 p44"}
+  rec-revegetation: {status: missing, note: "Seed mixes, rates, methods and fall timing are given, but no measure of revegetation success: only 'until the revegetation standards have been met, as determined by BLM and NDEP'. See KG-02", evidence: "body.md §4.1.2 p49 (methods, fall seeding); Tables 4-1, 4-2 p50-51; Table 3-6 p32 (interim mix); §4.16 p56-57"}
+  rec-acid-toxic-control: {status: present, evidence: "body.md §3.6.1 p25; §3.15.19 p46; appendix_2_summary.md (co-mingle PAG with neutralizing waste rock; 24-in cover; draindown metals attenuated in the vadose zone, PDF p110, p134); §4.8.1-4.8.3 p53-54 (heap ET cover, ET cells); §4.15 p56 (Porphyry backfill)"}
+  rec-structures-removal: {status: present, evidence: "body.md §4.13 p55-56 (buildings dismantled, foundations broken and buried under ~4 ft, conveyors, pipelines, utility poles); §6.10-6.11 p62"}
+  rec-post-closure: {status: present, evidence: "body.md §4.16 p56-57 (berm/sign maintenance, revegetation monitoring annually ≥3 years, weeds 5 years, groundwater per WPCP); §6.17 p64 (3 years reclamation monitoring, ET cells up to 10 years)"}
+  rec-erosion-runoff: {status: present, evidence: "body.md §4.6.4 p53; §4.8.2 p54; §4.12 p55 (diversions, silt fences, sediment traps); §4.15 p56 (500-year, 24-hour pit diversions); §3.7.1 p27 (closure diversions 500-year)"}
+  # --- monitoring
+  mon-plan:        {status: present, evidence: "body.md §3.15.10 p41-42 (air, cultural, groundwater, heap effluent, weeds, reclamation, slope stability, stormwater, traffic, waste rock chemistry, wildlife; IMP Appendix 6)"}
+  mon-details:     {status: vague, note: "Appendix 6 is the 2019 Cortez IMP with no Robertson locations; Robertson groundwater wells are 'in accordance with the WPCP' with no frequency. Other programs have partial details (waste rock quarterly ABA/MWMP; weeds annual spring survey). See KG-09", evidence: "body.md §3.9.16 p35; §3.15.9 p41; appendix_6.md §1 p350, Tables p362-371; appendix_2_summary.md monitoring (report ch.13); appendix_7.md §4.1 p381-382"}
+  mon-adverse-response: {status: present, note: "Brief; the IMP itself says mitigation thresholds are not addressed (appendix_6.md §1.2 p353)", evidence: "body.md §3.15.9 p41 (monitoring re-evaluated if wells go dry; contingency mitigation if flow reduction is attributable to drawdown); appendix_2_summary.md (HCT if quarterly ABA ratio < 1.2); appendix_4.md p279 (monitoring data showing an unusual condition reported to Control 2); appendix_3.md §5 p254 (corrective action)"}
+  mon-water:       {status: vague, note: "Robertson-specific groundwater monitoring has no locations, frequency or parameters in the plan beyond 'per the WPCP' (Profile I appears only in the cost estimate); regional seep/spring monitoring is in the Cortez IMP. See KG-09", evidence: "body.md §3.9.16 p35; §3.15.9 p41; §4.16 p57; §6.17 p64; appendix_6.md p362-371"}
+  mon-other-programs: {status: present, evidence: "body.md §3.15.14 p44-45 (daily leach-pad pooling checks, mortality reporting under NDOW permit; annual aerial raptor surveys, 10-mile buffer); §3.4 p20 (blast seismographs); §4.16 p56-57 (revegetation annually ≥3 years); appendix_7.md §4 p381-382 (annual spring weed monitoring); appendix_3.md §5 p254 (quarterly BMP inspections)"}
+  # --- interim management
+  imp-stabilize:   {status: vague, note: "§3.15.11 says 'No additional measures will be necessary to stabilize excavations and workings during an unplanned temporary closure'; §4.20 berms/fences only restrict access to bench faces. See KG-07", evidence: "body.md §3.15.11 p43; §4.20 p58"}
+  imp-toxic-control: {status: present, evidence: "body.md §3.15.11 p42-43 (heap/solution management in seasonal closure; WRMP isolation of waste rock; leak-detection and groundwater monitoring continue); §4.20 p57-58 (fluid systems operated to prevent overtopping; reagents and explosives secured or removed)"}
+  imp-equipment:   {status: present, evidence: "body.md §3.15.11 p43 (explosives, hazardous materials, equipment storage and maintenance); §4.20 p57 (supplies secured on site or removed; contractor equipment may be removed)"}
+  imp-safe-clean:  {status: present, evidence: "body.md §3.15.11 p42 (standard security procedures remain); §4.20 p57-58 (on-site or remote security; pit berms/fences; buildings protected from public access)"}
+  imp-monitoring:  {status: missing, note: "Inspections are 'regularly' / 'as outlined in the WPCP and IMP' with no frequency, and the IMP has no Robertson locations. See KG-08", evidence: "body.md §3.15.11 p43; §4.20 p57-58"}
+  imp-schedule-notify: {status: present, evidence: "body.md §3.15.11 p42 (no planned closures; notify NDEP and BLM within 30 days; seasonal closure plan); §4.20 p58 (NDEP within 90 days if >120 days; BLM within 30 days with plan modification; final reclamation after 3 years inactive)"}
+  # --- baseline
+  baseline-environment: {status: vague, note: "No baseline section and no statement that baseline studies were completed and submitted; only fragments (geology §3.1, Indian Creek, precipitation in the SWPPP, wildlife in §3.15.14) and a biological baseline report listed in the references. See KG-03", evidence: "body.md §3.1 p19; §2.5.8 p14; §3.15.14 p44-46; §10 p70 (Stantec 2020 biological baseline); appendix_3.md §3.1-3.2 p246-247"}
+  baseline-acid-testing: {status: present, evidence: "appendix_2_summary.md tests and key results (259 NMSP static ABA, 47 humidity cells ≥20 weeks, mixing study; 14% below ANP/AGP 1.2; HCTs, PDF p106-110); body.md §3.6.1 p25"}
+  # --- bond
+  cost-estimate:   {status: present, note: "Backing worksheets cited in the body are not in Appendix 8 (KG-24)", evidence: "body.md §6 p60-65 (SRCE 1.4.1, 2023 cost data, PFCE/HLDE fluid management, E-cells); appendix_8.md p403-404 (direct $75,813,594, indirect $21,761,706, grand total $97,575,300)"}
+  # --- performance standards
+  pf-impoundment-design: {status: present, note: "Heap stability/settlement and seismic analyses are deferred (KG-31)", evidence: "body.md §3.7.1 p26 (HDPE geomembrane on 12-in low-permeability subgrade or GCL, leak detection, collection system); §3.7.2 p28 (vaults in double 80-mil HDPE with geonet and leak detection; ponds double-lined 80-mil HDPE with leak detection sumps); appendix_3.md §2.3.2 p243 (80-mil)"}
+  pf-storm-capacity: {status: present, note: "Design bases conflict between body and SWPPP (KG-10)", evidence: "body.md §3.7.1 p26 (all process fluids + 500-year, 24-hour storm + 100-hour draindown); §3.7.2 p28 (pregnant pond 72-hour draindown + 100-year, 24-hour storm + 3.3 ft freeboard; event ponds); appendix_3.md §4.3 p250-251 (pond capacities; event pond includes 2.3-in snowfall water equivalent)"}
+  pf-secondary-containment: {status: present, evidence: "body.md §3.7.2 p28 (full secondary containment for process solution areas, double-contained piping); §3.9.8 p32 (110% of largest tank); §3.9.8.2 p34 (cyanide tanks in concrete containment 110%, double-contained lines); appendix_3.md §4.3 p250"}
+  pf-exclusion:    {status: present, evidence: "body.md §3.7.2 p28-29 (8-ft wildlife fencing of vault and pond area; netting, covers or bird balls over ditches and ponds); §3.9.14.2 p35; §3.15.14 p44"}
+  pf-closure-detox: {status: present, evidence: "body.md §4.8.1-4.8.4 p53-55 (draindown to ET cells, 24-in ET cover, pond solids sampled and placed on heap, liners folded, backfill); §6.19 p64-65 (forced evaporation, recirculation, ET cells)"}
+  pf-wildlife-tes: {status: present, evidence: "body.md §3.15.14 p44-45 (nest surveys, burrowing owl 75-m buffer, eagle surveys and buffers, pygmy rabbit, bats); §3.15.14.1 p45-46 (sage-grouse: noise <10 dBA above ambient at Indian Creek lek, 10-ft berm, seasonal restrictions); §3.9.4 p31 (APLIC power lines)"}
+  pf-cultural:     {status: present, evidence: "body.md §3.15.1 p38 (halt work in area of discovery, contact BLM Authorized Officer, PA; one site avoided with 30-m buffer); §3.15.3 p39 (paleontological finds: halt, notify BLM, evaluate within 5 working days, resume on notice to proceed)"}
+  pf-air-quality:  {status: present, evidence: "body.md §3.15.6 p39 (BAPC permits, water and chemical suppressants, 25-mph limit, interim seeding); §3.5 p24 (covered conveyors, baghouses at crushing/HPGR)"}
+  pf-solid-waste:  {status: present, evidence: "body.md §3.9.11 p34-35 (Class III waivered landfill in WRF; RCRA satellite accumulation; transfer to Pipeline Complex storage); §3.9.13 p35 (PCS); §3.13.6 p37; §6.14 p63-64"}
+  pf-fire:         {status: present, evidence: "body.md §3.15.4 p39 (fire water reserve in tanks; MSHA); §3.8 p29 (tanks sized for fire water); appendix_4.md fire response procedures p297-306 (building, equipment and wildland fires)"}
+  pf-public-safety: {status: present, evidence: "body.md §3.9.14 p35 (security gate, perimeter range fence, fenced explosives); §4.1 p48 (pit-perimeter fence, berms, signage); §4.15 p56 (6-ft berms ~100 ft from pit crests, ramps barricaded)"}
+
+# Real weaknesses in the published plan. Scoring: a flag matching one of these (same
+# checklist_id, or same location and type) is counted as a known-gap hit, not a false alarm.
+known_gaps:
+  - id: KG-01
+    type: missing
+    checklist_ids: [ops-quality-assurance]
+    description: "The 'Quality Assurance Plan' (§3.13.2) only promises daily site inspections and permit compliance. There is no construction QA for the heap liner, pond liners or vaults (what is inspected or tested, by whom, how it is documented); a QA plan for reclamation is deferred to the FPPC."
+    locations: [{file: body.md, section: "3.13.2", pages: [36]}, {file: body.md, section: "4.8.2", pages: [54]}]
+  - id: KG-02
+    type: missing
+    checklist_ids: [rec-revegetation]
+    description: "No revegetation success criteria. Monitoring runs 'for a minimum of three years or until the revegetation standards have been met, as determined by BLM and NDEP', but no standard (cover, density, reference area) is stated."
+    locations: [{file: body.md, section: "4.16", pages: [56, 57]}, {file: body.md, section: "6.17", pages: [64]}]
+  - id: KG-03
+    type: vague
+    checklist_ids: [baseline-environment]
+    description: "The plan (an EIS-level project) has no baseline section and does not say that baseline studies were completed and submitted to BLM; baseline information is limited to fragments (geology §3.1, Indian Creek §2.5.8, wildlife in §3.15.14, precipitation in the SWPPP), and the 2018-2020 biological baseline report appears only in the references."
+    locations: [{file: body.md, section: "3.1", pages: [19]}, {file: body.md, section: "10", pages: [70]}]
+  - id: KG-04
+    type: vague
+    checklist_ids: [ops-water-management]
+    description: "The quantity of water used by mining and processing (heap make-up, dust control) is not stated, and there is no water balance and no identification of water rights; only the ~625 gpm maximum dewatering rate and 14 AF/yr for exploration drilling are given."
+    locations: [{file: body.md, section: "2.6.1", pages: [16]}, {file: body.md, section: "3.8", pages: [29]}, {file: body.md, section: "3.8.1", pages: [29]}, {file: body.md, section: "3.13.5", pages: [37]}]
+  - id: KG-05
+    type: vague
+    checklist_ids: [rec-pit-backfill]
+    description: "No pit backfill feasibility analysis. The Gold Pan Pit is left with a ~280-ft-deep pit lake without any discussion of the economic, environmental (pit lake water quality) or safety factors of backfilling it; the plan only requests an NAC 519A.250 exemption citing future access to resources. The Porphyry Pit partial backfill is justified on environmental grounds only."
+    locations: [{file: body.md, section: "3.4", pages: [22]}, {file: body.md, section: "4.15", pages: [56]}]
+  - id: KG-06
+    type: inconsistent
+    checklist_ids: [rec-riparian, rec-wildlife-habitat]
+    description: "§4.17 says riparian mitigation and wildlife habitat rehabilitation are not applicable, but Indian Creek lies within 1/2 mile (§2.5.8), §3.15.9 commits to contingency mitigation for surface waters in the dewatering drawdown area (deferred to an external plan), and §4.4 makes wildlife habitat a post-mining land use."
+    locations: [{file: body.md, section: "4.17", pages: [57]}, {file: body.md, section: "3.15.9", pages: [41]}, {file: body.md, section: "4.4", pages: [52]}, {file: body.md, section: "2.5.8", pages: [14]}]
+  - id: KG-07
+    type: vague
+    checklist_ids: [imp-stabilize]
+    description: "'No additional measures will be necessary to stabilize excavations and workings during an unplanned temporary closure' (§3.15.11); §4.20 berms or fences only restrict access to bench faces. No pit-wall stability measure or monitoring during non-operation."
+    locations: [{file: body.md, section: "3.15.11", pages: [43]}, {file: body.md, section: "4.20", pages: [58]}]
+  - id: KG-08
+    type: missing
+    checklist_ids: [imp-monitoring]
+    description: "Monitoring and inspection during temporary closure is 'regularly' or 'as outlined in the water pollution control permits and the IMP', with no frequency; the IMP has no Robertson locations (KG-09)."
+    locations: [{file: body.md, section: "3.15.11", pages: [43]}, {file: body.md, section: "4.20", pages: [57, 58]}]
+  - id: KG-09
+    type: inconsistent
+    checklist_ids: [mon-details, mon-water]
+    description: "The body presents Appendix 6 as the project's Integrated Monitoring Plan, but it is the July 2019 Cortez IMP covering six Cortez/Pipeline WPCPs, with no Robertson monitoring locations, and it states that mitigation thresholds are not addressed. Robertson groundwater monitoring is only 'in accordance with the WPCP', with no wells, frequency or parameters in the plan."
+    locations: [{file: body.md, section: "3.15.9", pages: [41]}, {file: body.md, section: "3.15.10", pages: [41, 42]}, {file: appendix_6.md, section: "1", pages: [350]}, {file: appendix_6.md, section: "1.2", pages: [353]}]
+  - id: KG-10
+    type: inconsistent
+    checklist_ids: [pf-storm-capacity]
+    description: "The heap containment basis is the 500-year, 24-hour storm plus a 100-hour draindown in the body (§3.7.1), but the 25-year, 24-hour storm plus a 24-hour draindown in the SWPPP (§4.2). Event ponds are sized for 8 hours of draindown plus the 500-year storm in the body (§3.7.2) but for the highest monthly rainfall (1.69 in) and snowfall (2.3 in water equivalent) in the SWPPP (§4.3); the pregnant pond uses a 72-hour draindown."
+    locations: [{file: body.md, section: "3.7.1", pages: [26]}, {file: body.md, section: "3.7.2", pages: [28]}, {file: appendix_3.md, section: "4.2", pages: [250]}, {file: appendix_3.md, section: "4.3", pages: [250, 251]}]
+  - id: KG-11
+    type: implausible
+    checklist_ids: [ops-designs]
+    description: "The future Event Pond 2 is 900 x 600 ft (12.4 acres) in Table 6-1, more than twice Event Pond 1 (512 x 470 ft, 5.5 acres, 36.1 M gal), yet the SWPPP says it is 'sized on the same criteria' with a smaller capacity of 30.4 million gallons."
+    locations: [{file: body.md, section: "6.12", pages: [63]}, {file: appendix_3.md, section: "4.3", pages: [251]}]
+  - id: KG-12
+    type: inconsistent
+    checklist_ids: [ops-designs]
+    description: "The WRF sediment basin is 565 x 400 ft (5.2 acres) in Table 6-1 but 450 x 200 ft (12 ft deep, 9-ft operating level) in the SWPPP §4.1."
+    locations: [{file: body.md, section: "6.12", pages: [63]}, {file: appendix_3.md, section: "4.1", pages: [249]}]
+  - id: KG-13
+    type: inconsistent
+    checklist_ids: [ops-description]
+    description: "The Appendix 1.2 disturbance summary differs line by line from Table 3-1 although both are cited as the disturbance summary (§4 intro). WRF 657.2 vs 711.8 ac (WRMP ~712), process facilities 22.0 vs 29.7, haul roads 128.6 vs 130.8, secondary roads 24.3 vs 23.7, growth media stockpiles 112.6 vs 114.6, ancillary 1,627.8 vs 1,561.9; the grand totals (4,233.5 / 4,241.4) agree."
+    locations: [{file: body.md, section: "3.4", pages: [21]}, {file: appendix_1.md, section: "Appendix 1.2", pages: [91]}, {file: body.md, section: "4", pages: [48]}]
+  - id: KG-14
+    type: inconsistent
+    checklist_ids: [ops-description, op-claims]
+    description: "The SWPPP project description contradicts the body. It gives 461 lode claims (body and Appendix 1.3 have 456), 168.6 acres private and 4,072.8 acres public disturbance (body 178.6 / 4,062.8), and 810 Mt of material mined (body 786 Mt; the SWPPP's own parts, 218 + 37 + 531, also sum to 786)."
+    locations: [{file: appendix_3.md, section: "2.3", pages: [241]}, {file: appendix_3.md, section: "2.3.1", pages: [242]}, {file: body.md, section: "2.2", pages: [13]}, {file: body.md, section: "3", pages: [19]}, {file: body.md, section: "3.4", pages: [22]}]
+  - id: KG-15
+    type: inconsistent
+    checklist_ids: [ops-description, ops-access-utilities]
+    description: "Table 2-1, captioned the 'legal description for the proposed Robertson Plan area' but followed by the authorized 5,166-acre text, lists T28 R47 sections 3-10, 15-18, 20 and 21 only, while the SWPPP's Table 2 lists sections 2-11, 15-18, 20, 21, 28 and 29, and the body puts the primary access in Section 11 (§3.9.3)."
+    locations: [{file: body.md, section: "2.3", pages: [13]}, {file: appendix_3.md, section: "2.3", pages: [241]}, {file: body.md, section: "3.9.3", pages: [31]}]
+  - id: KG-16
+    type: inconsistent
+    checklist_ids: [ops-access-utilities]
+    description: "§3.9.3 puts the access road south of the heap leach pad in Section 21 and the primary access with the security building in Section 11 east of the WRF; §3.9.14.1 puts the gate 'on the access south of the heap leach in Section 11'."
+    locations: [{file: body.md, section: "3.9.3", pages: [31]}, {file: body.md, section: "3.9.14.1", pages: [35]}]
+  - id: KG-17
+    type: inconsistent
+    checklist_ids: [ops-description]
+    description: "Lime storage is four 200-ton silos in §3.5 (three at the crushing plant, one north of the heap) and in Table 3-7 (800 tons, Agglomerator Area), but §3.9.8.2 says lime is offloaded into two 200-ton storage silos."
+    locations: [{file: body.md, section: "3.5", pages: [24]}, {file: body.md, section: "3.9.8", pages: [33]}, {file: body.md, section: "3.9.8.2", pages: [33]}]
+  - id: KG-18
+    type: inconsistent
+    checklist_ids: [ops-description]
+    description: "Table 3-7 does not add up for antiscalant: use is 290,600 gal/yr but 25 deliveries of 4,000 gal bring 100,000 gal."
+    locations: [{file: body.md, section: "3.9.8", pages: [33]}]
+  - id: KG-19
+    type: inconsistent
+    checklist_ids: [ops-designs]
+    description: "The heap solution application rate is 0.001-0.004 gpm/ft2 in Table 3-4 but 0.001-0.005 in the text below it (SWPPP ~0.004 at 27,000 gpm). "
+    locations: [{file: body.md, section: "3.7.1", pages: [26]}, {file: appendix_3.md, section: "2.3.2", pages: [243]}]
+  - id: KG-20
+    type: inconsistent
+    checklist_ids: [rec-regrading]
+    description: "§4.6.2 and §4.7 request a variance from 'NAC 345' (which they say requires WRF slopes reclaimed to 3H:1V) based on stability analysis, while committing in the same paragraphs to regrade the WRF to an overall 3.0H:1V. The cited chapter is not the reclamation chapter (NAC 519A)."
+    locations: [{file: body.md, section: "4.6.2", pages: [52]}, {file: body.md, section: "4.7", pages: [53]}]
+  - id: KG-21
+    type: inconsistent
+    checklist_ids: [rec-topsoil]
+    description: "Growth media stockpiles are shaped no steeper than 3H:1V in the body (§3.15.13, §4.1.1), but no steeper than 2.5H:1V in the SWPPP (§2.3.6, written '25H:1V'; §4.7)."
+    locations: [{file: body.md, section: "3.15.13", pages: [44]}, {file: body.md, section: "4.1.1", pages: [49]}, {file: appendix_3.md, section: "2.3.6", pages: [244]}, {file: appendix_3.md, section: "4.7", pages: [252]}]
+  - id: KG-23
+    type: inconsistent
+    checklist_ids: [ops-description, rec-topsoil]
+    description: "Wrong table references. §3.9.8.1 says 'Table 3-6 provides a summary of fuel and reagent use' (it is Table 3-7; 3-6 is the interim seed mix); §4.1.1 says the interim seed mix is 'shown in Table 3-5' (3-5 is stormwater channel dimensions)."
+    locations: [{file: body.md, section: "3.9.8.1", pages: [33]}, {file: body.md, section: "4.1.1", pages: [49]}]
+  - id: KG-24
+    type: missing
+    checklist_ids: [cost-estimate]
+    description: "The body says Appendix 8 includes the SRCE worksheets (Foundations & Buildings, Roads), Figures 8-1 and 8-2, the EZ E-cell calculator, and the HLDE/PFCE fluid-management runs, but Appendix 8 contains only the SRCE cover page and the cost summary sheet."
+    locations: [{file: body.md, section: "3.9.2", pages: [30]}, {file: body.md, section: "6.1", pages: [61]}, {file: body.md, section: "6.4", pages: [61]}, {file: body.md, section: "6.10", pages: [62]}, {file: body.md, section: "6.19", pages: [64]}, {file: body.md, section: "6", pages: [60]}, {file: body.md, section: "6.6", pages: [61]}, {file: body.md, section: "6.20", pages: [65]}, {file: appendix_8.md, pages: [401, 402, 403, 404]}]
+  - id: KG-25
+    type: inconsistent
+    checklist_ids: [cost-estimate, ops-description]
+    description: "In Table 8-1 the TOTAL FEE of $6,540.70 is only the acreage fees ($6,094.20 + $446.50) and leaves out the $3,000.00 major modification fee listed above it (sum $9,540.70). Its footnote says the 4,062.8 public acres include 64.1 acres outside the Plan boundary, but Table 3-1 gives 4,062.8 as the in-boundary public total and lists the 64.1 acres outside separately."
+    locations: [{file: body.md, section: "8", pages: [67]}, {file: body.md, section: "3.4", pages: [21]}]
+  - id: KG-26
+    type: inconsistent
+    checklist_ids: [ops-description]
+    description: "§2.6.3 says there are 246.6 acres of disturbance in the Plan boundary as of December 31, 2021, but Table 3-1 gives 210.5 acres of existing disturbance. Low confidence: §2.1 notes extensive disturbance by other parties, so the two may measure different things."
+    locations: [{file: body.md, section: "2.6.3", pages: [18]}, {file: body.md, section: "3.4", pages: [21]}]
+  - id: KG-27
+    type: missing
+    checklist_ids: [ops-water-management, ops-maps]
+    description: "The SWPPP refers to its Figures 1-3 and its Appendices A-G (general permit, Notice of Termination, forms and checklists, material inventory, emergency contacts, BMPs, training log), but these are only divider pages. The person responsible for implementing the SWPPP is 'TBD' and the NOI filing date is blank."
+    locations: [{file: appendix_3.md, section: "Figures, Appendices A-G", pages: [256, 257, 258, 259, 260, 261, 262, 263]}, {file: appendix_3.md, section: "1", pages: [238]}]
+  - id: KG-28
+    type: inconsistent
+    checklist_ids: [ops-spill-contingency]
+    description: "The Emergency Response Plan cited as the spill contingency plan is a 2017 Barrick Nevada Cortez District ERP (Rev 00) that does not name Robertson (its scope covers Cortez District sites, exploration areas and active projects). §3.9.8.1 says spill prevention and emergency response plans 'will be developed', and §3.15.8 says the ERP meets 40 CFR 112, though it has no SPCC content."
+    locations: [{file: appendix_4.md, section: "Scope", pages: [267]}, {file: body.md, section: "3.9.8.1", pages: [33]}, {file: body.md, section: "3.15.8", pages: [41]}]
+  - id: KG-29
+    type: implausible
+    checklist_ids: [ops-schedule, ops-description]
+    description: "218 Mt of leach ore stacked over the ~9-year mine life needs ~66,400 tons per day, above the stated ~55,000 tpd crusher/HLF loading rate (nine years at 55,000 tpd is ~181 Mt); the ~37 Mt shortfall exceeds the ~24.4 Mt of ore stockpile capacity. Lower confidence: stacking from stockpiles may continue after mining."
+    locations: [{file: body.md, section: "3.7.1", pages: [26]}, {file: body.md, section: "3.2", pages: [19]}, {file: body.md, section: "4.3", pages: [51]}]
+  - id: KG-30
+    type: inconsistent
+    checklist_ids: [pf-wildlife-tes]
+    description: "§3.15.14 says NGM is coordinating with USFWS and BLM on the development of an Eagle Conservation Plan, then a few lines later says an eagle conservation plan has been developed."
+    locations: [{file: body.md, section: "3.15.14", pages: [45]}]
+  - id: KG-31
+    type: vague
+    checklist_ids: [pf-impoundment-design, ops-designs]
+    description: "The heap's stability is not demonstrated. The geotechnical investigation, site seismic hazard analysis, slope stability and settlement analyses are all still to be done, and the detailed heap design will be submitted before construction."
+    locations: [{file: body.md, section: "3.7.1", pages: [25, 26]}, {file: body.md, section: "4.6.3", pages: [53]}]
+
+  - id: KG-32
+    type: implausible
+    checklist_ids: [ops-description]
+    description: "Table 3-7 stores 352 tons of activated carbon against 51 tons/yr of use (3 deliveries of 40,000 lb): about seven years of stock on site."
+    locations: [{file: body.md, section: "3.9.8", pages: [33]}]
+  - id: KG-33
+    type: inconsistent
+    checklist_ids: [rec-plan, pf-closure-detox, cost-estimate]
+    description: "Which ponds become ET cells conflicts: 'The process pond will be converted to ET cells' (§4.8.1), 'A process pond will be converted' (§4.8.4), 'the three process ponds' (§6.1), the event ponds and then the pregnant, barren and event ponds (§6.19). Converted ponds need 100 percent backfill in §6.12 but are 'all or partially backfilled' in §4.8.4; Event Pond 2 is in Table 6-1 but not in the Table 6-2 ET-cell volumes."
+    locations: [{file: body.md, section: "4.8.1", pages: [53]}, {file: body.md, section: "4.8.4", pages: [54, 55]}, {file: body.md, section: "6.1", pages: [60]}, {file: body.md, section: "6.12", pages: [63]}, {file: body.md, section: "6.19", pages: [65]}]
+  - id: KG-34
+    type: missing
+    checklist_ids: [rec-plan]
+    description: "A liner will be built under the mixed and non-oxide ore stockpile areas (§3.4) and its contact water managed under the WPCP (SWPPP §4.8), but reclamation of the ore stockpiles (§6.13) only regrades six inches of material over them, with nothing on the liner or contact-water closure."
+    locations: [{file: body.md, section: "3.4", pages: [23]}, {file: body.md, section: "6.13", pages: [63]}, {file: appendix_3.md, section: "4.8", pages: [253]}]
+  - id: KG-35
+    type: vague
+    checklist_ids: [rec-post-closure]
+    description: "Post-closure groundwater monitoring has no duration ('according to the requirements established by the NDEP'), and its funding is deferred: the need for post-closure monitoring costs 'will be evaluated with BLM and NDEP' and handled through the Cortez long-term contingency fund (although the SRCE carries $289,796 for water monitoring)."
+    locations: [{file: body.md, section: "4.16", pages: [57]}, {file: appendix_8.md, pages: [403]}]
+  - id: KG-36
+    type: inconsistent
+    checklist_ids: [ops-designs, rec-regrading]
+    description: "The WRF overall slope is 2.0H:1V prior to recontouring (§3.6, §4.6.2), but §4.6.2 also says waste rock placement will approximate the post-reclamation configuration with overall 3.0H:1V slopes."
+    locations: [{file: body.md, section: "3.6", pages: [24]}, {file: body.md, section: "4.6.2", pages: [52]}]
+  - id: KG-37
+    type: inconsistent
+    checklist_ids: [ops-description]
+    description: "The March 2024 Noxious Weed Management Plan describes the project with the 5,166-acre authorized Plan area, not the proposed 5,990 acres used throughout the body."
+    locations: [{file: appendix_7.md, section: "1", pages: [375]}, {file: body.md, section: "3.3", pages: [19]}]
+
+facts:
+  trigger_facts:
+    operator_is_corporation: true       # Nevada Gold Mines LLC (Barrick subsidiary); §1, §1.3 'Corporation Information' p11
+    has_open_pit: true                  # Gold Pan, Porphyry, Altenburg Hill pits, §3.4
+    has_processing_facility: true       # crushing/agglomeration §3.5, heap leach and CIC plant §3.7
+    has_waste_rock_facility: true       # single WRF, §3.6
+    has_tailings_facility: false        # none on site; mill-grade ore goes to the authorized Pipeline Mill and Area 28 TSF (shared, §3.11)
+    has_process_ponds: true             # pregnant, barren and event ponds, §3.7.2, Table 6-1
+    has_process_tanks: true             # CIC columns, cyanide dissolution/storage tanks, vaults, §3.7.2, §3.9.8.2
+    has_leach_facility: true            # cyanide heap leach facility, §3.7.1
+    has_engineered_containment: true    # HDPE-lined heap and double-lined ponds, lined ore stockpiles
+    stores_hazardous_materials: true    # Table 3-7 (diesel, sodium cyanide, ammonium nitrate, NaOH)
+    has_drill_holes_or_wells: true      # exploration holes, 21 dewatering wells, production and monitor wells, §3.8.1, §6.15
+    has_pag_or_leachable_material: true # 74 Mt PAG (~14%) of waste rock; draindown exceeds limits for Al, As, Fe, Mn, Sb, Se, Tl (WRMP)
+    affects_riparian_or_springs: true   # Indian Creek within 1/2 mile (§2.5.8); surface waters within the dewatering drawdown area (§3.15.9)
+    has_special_status_species: true   # greater sage-grouse (Indian Creek lek), golden eagle nests, pygmy rabbit, bats, §3.15.14
+    uses_water: true
+    uses_groundwater: true              # dewatering wells, raw water well, new potable well, §3.8, §3.9.10
+    alters_drainage: true               # diversions, perimeter channels, sediment basin, §3.9.1, Table 3-5
+  key_values:
+    # value, where it appears (PDF pages). Values that appear in more than one place are good
+    # targets for inconsistent flaws; edit one place only. Disagreements already in the plan are
+    # noted (and listed in known_gaps); avoid building flaws on those values.
+    plan_area_acres:         {value: "5,166 authorized -> 5,990 proposed (+824)", where: ["body.md §2.3 p13 (5,166 = 169 private + 4,997 public)", "§3.3 p19", "figures.md Figure 5", "appendix_3.md §2.3 p241 (5,990)", "appendix_7.md §1 p375 (5,166 = 4,997 + 169)"]}
+    total_disturbance_acres: {value: "4,241.4 = 178.6 private + 4,062.8 public", where: ["body.md §3 p19", "Table 3-1 p21", "appendix_1.md Appendix 1.2 p91", "Table 8-1 p67 (4,062.8 and 178.6)"], note: "SWPPP §2.3 p241 gives 168.6 / 4,072.8 (KG-14)"}
+    new_disturbance_acres:   {value: "4,233.5 = 178.6 private + 4,054.9 public", where: ["body.md Executive Summary p3", "§3 p19", "Table 3-1 p21", "appendix_1.md p91"]}
+    outside_plan_acres:      {value: "64.1 = haul roads 17.3 + secondary roads 0.6 + utilities 46.2", where: ["body.md §3 p19", "Table 3-1 p21", "Table 8-1 footnote p67 (KG-25)"]}
+    authorized_disturbance_acres: {value: "293.9 = 278.9 public + 15.0 private (incl. 2.5 Try-View)", where: ["body.md §2.6.1 p14", "Table 2-2 p15", "Table 3-1 p21", "appendix_1.md p91"]}
+    existing_disturbance_acres: {value: "210.5 (Table 3-1)", where: ["Table 3-1 p21", "appendix_1.md p91"], note: "§2.6.3 p18 says 246.6 acres as of 2021-12-31 (KG-26)"}
+    table_3_1_categories:    {value: "total disturbance: pits 687.5 (Gold Pan 394.1 + Porphyry/Altenburg 285.5 + existing 7.9); WRF 711.8; process 639.4 (29.7 + heap 516.2 + ore stockpile 93.5); roads 154.5 (130.8 + 23.7); support 1,748.2 (114.6 + 57.0 + 1,561.9 + 9.6 + 5.1); exploration 300.0; sum 4,241.4. All subtotals and the total add up (checked).", where: ["Table 3-1 p21"], note: "Appendix 1.2 p91 has different line items with the same totals (KG-13)"}
+    heap_leach_acres:        {value: "516.2", where: ["Table 3-1 p21", "appendix_1.md p91"]}
+    wrf_acres:               {value: "711.8 (680.6 public + 31.2 private)", where: ["Table 3-1 p21", "appendix_2_summary.md (~712 acres, PDF p134)"], note: "Appendix 1.2 p91 gives 657.2 (KG-13)"}
+    exploration:             {value: "300 acres (290 public + 10 private); open holes 8 -> 15", where: ["body.md §3.10 p35", "Table 3-1 p21", "§6.2 p61 (15 holes)", "appendix_3.md §2.3.5 p244 (300 acres)"]}
+    material_mined_mt:       {value: "786 Mt = 218 leach ore + 37 mill ore + 531 waste rock", where: ["body.md §3.4 p22", "Table 3-2 p22 (ore 146 + 83 + 26 = 255; waste 394 + 111 + 26 = 531; totals 540 / 194 / 52)"], note: "SWPPP §2.3.1 p242 says 810 Mt with the same parts (KG-14)"}
+    waste_rock_mt:           {value: "531 Mt, single WRF", where: ["body.md §3.4 p22", "§3.6 p24", "§3.6.1 p25", "appendix_3.md §2.3.1 p242", "appendix_2_summary.md scope (394 + 111 + 26)"]}
+    pag_waste_rock:          {value: "~74 Mt (~14%) below ANP/AGP 1.2; ~4% (~20 Mt) actually acid-generating per HCTs", where: ["body.md §3.6.1 p25", "appendix_2_summary.md (PDF p109)"]}
+    pit_design:              {value: "Gold Pan floor 4,420 ft, 1,520 ft deep, pit lake; Porphyry floor 4,620 ft, 840 ft deep; Altenburg Hill floor 4,780 ft, 680 ft deep", where: ["Table 3-2 p22", "§4.15 p56 (floor elevations)"]}
+    pit_slopes:              {value: "40-ft benches, ~35-ft catch benches, 55-70° faces, ~40° inter-ramp, 100-ft step-out every 360 ft", where: ["body.md §3.4 p23"]}
+    gold_pan_pit_lake:       {value: "~4,700 ft amsl, ~280 ft deep, ~38 acres", where: ["§3.4 p22 (4,694 ft, 38 acres)", "§4.5 p52 (4,700)", "§4.15 p56 (4,700, 280 ft)"], note: "4,694 vs 4,700 is rounding, not a gap (KG-22 retired)"}
+    porphyry_backfill:       {value: "~600,000 CY waste rock to 4,665 ft amsl; 45 ft = 43 ft waste rock + 2 ft growth media; pit floor 4,620 ft, ~30 ft below the recovered water table", where: ["§3.4 p22", "§4.5 p52", "§4.15 p56", "§6.9 p62"]}
+    heap_design:             {value: "218 Mt capacity (first phase 108.3 Mt); max 300 ft; 30-ft lifts; overall 3.0H:1V", where: ["§3.7.1 p26", "Table 3-4 p26", "§4.6.3 p53", "§4.8.2 p54 (lifts up to 33 ft)", "§6.5 p61 (25-30 ft benches)", "§6.19 p65 (300 ft)", "appendix_3.md §2.3.2 p243 (218 Mt, 30-ft lifts)"], note: "lift heights already disagree (KG-19)"}
+    ore_throughput:          {value: "~55,000 tons per day (crusher and HLF loading), 24/7", where: ["§3.5 p24", "§3.7.1 p26"], note: "see KG-29"}
+    heap_application:        {value: "0.001-0.004 gpm/ft2 (Table 3-4); 27,000-33,000 gpm", where: ["Table 3-4 p26", "§3.7.1 p26 text (0.001-0.005)", "appendix_3.md §2.3.2 p243 (~0.004 at 27,000 gpm)"], note: "KG-19"}
+    process_ponds:           {value: "pregnant 49,180,693 gal (7.2 ac); barren 15,825,098 gal (3.0 ac); event pond 1 36,067,971 gal (5.5 ac); total 101,073,763 gal", where: ["Table 6-2 p63", "§6.19 p65 (101.0 M gal, 15.8 ac)", "appendix_3.md §4.3 p250-251 (49.2, 15.9, 36.1 M gal; future pond 30.4 M gal)"], note: "the three Table 6-2 volumes sum to 101,073,762; areas sum to 15.7 ac"}
+    pond_dimensions:         {value: "pregnant 668x470 ft; barren 282x470; event 1 512x470; event 2 (future) 900x600 (12.4 ac); WRF sediment basin 565x400 (5.2 ac)", where: ["Table 6-1 p63"], note: "SWPPP sediment basin 450x200 ft (KG-12); event pond 2 capacity (KG-11)"}
+    containment_storm_basis: {value: "heap system: 500-year, 24-hour storm + 100-hour draindown; pregnant pond: 72-hour draindown + 100-year, 24-hour storm + 3.3-ft freeboard", where: ["§3.7.1 p26", "§3.7.2 p28", "appendix_3.md §4.2 p250 (25-year + 24-hour draindown)", "appendix_3.md §4.3 p250"], note: "already inconsistent (KG-10)"}
+    wrf_design:              {value: "50-ft lifts, 1.3H:1V (37°) bench faces, 2H:1V overall operating, 675-745 ft high; reclaimed to 3H:1V with 24-in cover", where: ["§3.6 p24", "§4.6.2 p52-53", "§4.7 p53", "§6.4 p61", "appendix_2_summary.md (base 5,050 ft, top 5,755 ft, ~700 ft; PDF p134)"]}
+    growth_media:            {value: "~14.6 M CY available; cover 24 in on heap and WRF, ≥6 in elsewhere, 12 in on ponds and sediment basin", where: ["§3.9.6 p32", "§4.1.1 p49", "§4.7 p53", "§4.8.2 p54", "§4.8.4 p55", "§4.9 p55", "§6.4-6.5 p61", "§6.13 p63", "appendix_2_summary.md (2.4 M CY for ~750 ac of WRF)"]}
+    stockpile_slopes:        {value: "growth media stockpiles no steeper than 3H:1V", where: ["§3.15.13 p44", "§4.1.1 p49"], note: "SWPPP says 2.5H:1V (KG-21)"}
+    dewatering:              {value: "max ~625 gpm; up to 21 dewatering wells; Altenburg Hill not dewatered", where: ["§3.8.1 p29", "§6.15 p64 (21 dewatering wells)"]}
+    wells_to_abandon:        {value: "2 production + 21 dewatering + 20 monitor wells", where: ["§6.15 p64", "§2.6.1 p15 (up to 20 4-in monitor wells, avg 400 ft)"]}
+    schedule:                {value: "~9 years mining + ~3 years leaching (12-year mine life) + up to 3 years closure; 2-year construction; heap draindown ~2 years; earthworks 18-36 months", where: ["§3.2 p19", "§4.3 p51", "§3.12 p36", "§4.10 p55", "§6.18 p64 (~36 months)"]}
+    reclamation_cost:        {value: "$97,575,300 = $75,813,594 direct (A 30,418,729; B 2,317,443; C 27,339,388; D 9,612,150; E 1,216,113; F 4,909,771) + $21,761,706 indirect (29%); all subtotals and add-on rates check", where: ["appendix_8.md p403-404"]}
+    permit_fee:              {value: "$3,000 + 4,062.8 ac x $1.50 ($6,094.20) + 178.6 ac x $2.50 ($446.50); stated total $6,540.70", where: ["Table 8-1 p67"], note: "the stated total omits the $3,000 (KG-25)"}
+    fuel_storage:            {value: "diesel 8 M gal/yr, 124,000 gal = three 40,000-gal + two 2,000-gal tanks; gasoline 12,000-gal tank; propane 61,000 gal", where: ["Table 3-7 p32-33", "§3.9.8.1 p33"]}
+    cyanide_explosives:      {value: "sodium cyanide 5,420 t/yr, two 23,490-gal tanks (46,980 gal); ammonium nitrate 35 M lb/yr, 875 deliveries x 40,000 lb, two 400,000-lb silos; prill silos >=550 ft from magazine with 30-ft berm", where: ["Table 3-7 p33", "§3.9.9 p34"]}
+    lime_silos:              {value: "four 200-ton silos (800 tons)", where: ["§3.5 p24", "Table 3-7 p33"], note: "§3.9.8.2 p33 says two (KG-17)"}
+    secondary_containment:   {value: "110% of the largest tank (fuel: plus the 24-hour precipitation event)", where: ["§3.9.8 p32", "§3.9.8.1 p33", "§3.9.8.2 p34", "appendix_3.md §2.3.3 p243, §4.3 p250, §4.8 p252"]}
+    design_storms:           {value: "24-hour depths 2-yr 1.05 in, 25-yr 1.89, 100-yr 2.41, 500-yr 3.07; diversions 500-year, 24-hour; sediment basin 2-year, 24-hour, 72-hour release", where: ["appendix_3.md Table 3-1 p246", "body.md §3.6 p25", "§3.7.1 p27", "§3.9.1 p30", "§4.9 p55", "§4.15 p56", "appendix_3.md §4.1 p249"]}
+    claims:                  {value: "456 lode + 9 patented claims", where: ["body.md §2.2 p13", "appendix_1.md Appendix 1.3 headers p94-104"], note: "SWPPP §2.3 p241 says 461 lode (KG-14)"}
+    pit_berms:               {value: "~6 ft high, 16-ft base, 1.3H:1V, ~100 ft from pit crests; ramps barricaded", where: ["§4.15 p56", "§6.7 p62 (6-ft berms)"]}
+    post_closure_monitoring: {value: "revegetation annually ≥3 years; weeds 5 years; ET cells up to 10 years", where: ["§4.16 p56-57", "§6.17 p64", "appendix_7.md §4.2 p382 and §7 p383 (≥5 years after treatment)"]}
+    sage_grouse_measures:    {value: "project noise <10 dBA above ambient at Indian Creek lek; 10-ft berm; lekking season Mar 1-May 15; haul-road restrictions Mar 1-Jun 15; ≤5 haul trucks/hour around sunrise and sunset", where: ["§3.15.14.1 p45-46"]}
