@@ -504,7 +504,7 @@
      "page": 13,
      "printed_page": null,
      "heading": "Phases",
-     "section": "4",
+     "section": null,
      "role": "related",
      "original": "Broadcast seeding will be at a rate of approximately 12.10 pounds",
      "replacement": null,
@@ -894,7 +894,7 @@
      "page": 13,
      "printed_page": null,
      "heading": "Phases",
-     "section": "4",
+     "section": null,
      "role": "content",
      "original": "Broadcast seeding will be at a rate of approximately 12.10 pounds",
      "replacement": "Broadcast seeding will be at a rate of approximately 0.12 pounds"
@@ -904,7 +904,7 @@
      "page": 13,
      "printed_page": null,
      "heading": "Phases",
-     "section": "4",
+     "section": null,
      "role": "content",
      "original": "| Wyoming Big Sagebrush | Artemisia tridentate spp. Wyomingensis | 1.00 |\n| Fourwing Saltbush | Atriplex canescens | 0.50 |\n| Squirreltail | Elymus elymoides | 2.75 |\n| Sandberg's Bluegrass | Poa secunda | 1.00 |\n| Crested Wheatgrass | Agropyron cristatum | 6.00 |\n| Blue Flax | Linum lewisii | 0.50 |\n| Scarlet globemallow | Sphaeralcea coccinea | 0.25 |\n| Western Yarrow | Achillia millifolium | 0.10 |\n|  | Total | 12.10 |",
      "replacement": "| Wyoming Big Sagebrush | Artemisia tridentate spp. Wyomingensis | 0.010 |\n| Fourwing Saltbush | Atriplex canescens | 0.005 |\n| Squirreltail | Elymus elymoides | 0.028 |\n| Sandberg's Bluegrass | Poa secunda | 0.010 |\n| Crested Wheatgrass | Agropyron cristatum | 0.060 |\n| Blue Flax | Linum lewisii | 0.005 |\n| Scarlet globemallow | Sphaeralcea coccinea | 0.003 |\n| Western Yarrow | Achillia millifolium | 0.001 |\n|  | Total | 0.12 |"

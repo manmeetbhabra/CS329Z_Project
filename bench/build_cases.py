@@ -65,9 +65,16 @@ def locate(text: str, offset: int, find: str = "") -> dict:
     in_front_matter = "....." in text[text.rfind("\n", 0, offset) + 1: text.find("\n", offset)]
     sec = re.match(r"^(\d+(?:\.\d+)*)\b", heading or "")
     if not sec:
-        # Under an unnumbered heading (a table or diagram title): the section is the last numbered one.
+        # Under an unnumbered heading (a table or diagram title): the section of its numbered parent,
+        # the same rule as agent.plan's index (a deeper heading below an open numbered one).
+        stack = []                                            # (level, number or None)
         for m in HEADING.finditer(text, 0, max(first_line_end, offset + 1)):
-            sec = re.match(r"^(\d+(?:\.\d+)*)\b", m.group(2).strip()) or sec
+            level = len(m.group(1))
+            while stack and stack[-1][0] >= level:
+                stack.pop()
+            num = re.match(r"^(\d+(?:\.\d+)*)\b", m.group(2).strip())
+            stack.append((level, num.group(1) if num else None))
+        sec = next((re.match(r"(.+)", n) for _, n in reversed(stack) if n), None)
     return {
         "page": page,
         "printed_page": printed,
