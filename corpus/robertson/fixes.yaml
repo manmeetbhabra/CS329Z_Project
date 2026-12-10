@@ -1,0 +1,234 @@
+# Manual corrections applied to the normalized raw extraction to produce the Robertson gold set.
+# Each edit: file (gold output name), find (exact, must match once), replace, note.
+# Checked against the PDF. Navigation blocks the automatic stripper misses are deleted here,
+# keeping their page markers.
+
+- file: appendix_4.md
+  note: Table of contents (PDF p265-266); its first entry swallowed the OBJECTIVE heading, restored below
+  find: |2-
+
+    ##### TABLE OF CONTENTS: OBJECTIVE…………………………………………………………………………………………………………………………………………………………….. 3 SCOPE…………………………………………………………………………………………………………………………………………………………………… 3 FLYOVER MAP………………………………………………………………………………………………………………………………………………………. 3 INTRODUCTION………………………………………………………………………………………………………………………………………………..….. 3 DOCUMENT CONTROL………………………………………………………………………………………………………………………………………….. 3 FLYOVER MAP………………………………………………………………………………………………………………………………………………………. 4 RESPONSIBILITIES…………………………………………………………………………………………………………………………………………………. 5 PLAN...………………………………………………………………………………………………………………………………………………………………….. 6 RESPONSE PROCEDURES AND PROTOCOLS…………………………………………………………………………………………………………… 6 Classifying Incidents…………………………………………………………………………………………………………………………………………… 6 Incident Response……………………………………………………………………………………………………………………………………………… 6 Emergency Response PPE…………………………………………………………………………………………………………………………………… 7 Emergency Response Critique……………………………………………………………………………………………………………………………. 8 EMERGENCY EVACUATION PROCEDURES……………………………………………………………………………………………………………… 8 Surface Evacuation Procedures………………………………………………………………………………………………………………………….. 8
+
+    Responsibilities……………………………………………………………………………………………………………………………………………………… 8 Performance Requirements…………………………………………………………………………………………………………………………………… 9 Pit Evacuation………………………………………………………………………………………………………………………………………………………. 10 Emergency Shutdown Procedures…………………………………………………………………………………………………………………………. 10 Open Pit Operations………………………………………………………………………………………………………………………………………… 10 Truck Shop, Tire Shop, and Welding Shop……………………………………………………………………………………………………….. 11 Gyratory Crusher…………………………………………………………………………………………………………………………………………….. 11 Jaw Crusher…………………………………………………………………………………………………………………………………………………….. 11 Mill 2………………………………………………………………………………………………………………………………………………………………. 11 CIL and CIC Circuits…………………………………………………………………………………………………………………………………………. 11 Elution……………………………………………………………………………………………………………………………………………………………. 11 Detox………………………………………………………………………………………………………………………………………………………………. 12 Area 28 Decant……………………………………………………………………………………………………………………………………………….. 12 Facilities Maintenance Shop……………………………………………………………………………………………………………………………. 12 Water Management……………………………………………………………………………………………………………………………………….. 12
+
+    ##### Underground Evacuation Procedures………………………………………………………………………………………………………………… 12 IMMEDIATE ACTIONS TO BE TAKEN IN THE EVENT OF AN EMERGENCY…………………………………………………………………. 12
+
+    <!-- page 266 | printed 2 -->
+
+    ##### Chemical Release Actions…………………………………………………………………………………………………………………………………… 13 Earthquake Actions……………………………………………………………………………………………………………………………………………. 14 Environmental Emergency Actions…………………………………………………………………………………………………………………….. 15 Fire Actions……………………………………………………………………………………………………………………………………………………….. 16 Gas Inundation Actions……………………………………………………………………………………………………………………………………… 16 Ground Failure Actions………………………………………………………………………………………………………………………………………. 17 Injury, Illness, or Property Damage Actions……………………………………………………………………………………………………….. 17 Off-site Emergency Actions……………………………………………………………………………………………………………………………….. 18 Radioactive Materials Emergency Actions………………………………………………………………………………………………………….. 18 Sodium Cyanide Release or Exposure Actions……………………………………………………………………………………………………. 19
+
+    Tailings Storage Facility Breach or Incident.......................................................................................................... 20
+
+    ##### Terrorism or Bomb Threat Actions…………………………………………………………………………………………………………………….. 20 Unplanned Explosion Actions…………………………………………………………………………………………………………………………….. 20 EMERGENCY RESPONSE TEAM FACILITY PRE-INCIDENT PLANS………………………………………………………………………………. 21 Chemical Release and Response………………………………………………………………………………………………………………………… 21 Confined Space or Trench Rescue………………………………………………………………………………………………………………………. 23 Cyanide Poisoning Response……………………………………………………………………………………………………………………………… 24 Cyanide Release Response…………………………………………………………………………………………………………………………………. 25 Entrapment Resulting from Man-made or Natural Disasters……………………………………………………………………………… 26 Epidemic Outbreak……………………………………………………………………………………………………………………………………………. 27 Injury or Illness…………………………………………………………………………………………………………………………………………………. 28 Radioactive Materials………………………………………………………………………………………………………………………………………… 29 Rescue Involving Explosives……………………………………………………………………………………………………………………………….. 30
+
+    Responder Rehabilitation..................................................................................................................................... 31
+
+    ##### Structural Fire……………………………………………………………………………………………………………………………………………………. 33 Surface Mobile Equipment Fires………………………………………………………………………………………………………………………… 35 Technical Rope Rescue………………………………………………………………………………………………………………………………………. 38 Vehicle Stabilization and Extrication………………………………………………………………………………………………………………….. 39 Water Rescue…………………………………………………………………………………………………………………………………………………….. 40 Wildland Fire Response……………………………………………………………………………………………………………………………………… 41 EXTERNAL RESPONSE INFORMATION……………………………………………………………………………………………………………………. 43 CRITICAL STRESS DEBRIEFING……………………………………………………………………………………………………………………………….. 43 APPENDICES…………………………………………………………………………………………………………………………………………………………. 43 Appendix A: Signature Page…………………………………………………………………………………………………………………………....... 44 Appendix B: Barrick Nevada Emergency Communications Standard Appendix C: Barrick Nevada Incident Command Center Standard Appendix D: Underground Division Evacuation Policy
+  replace: <!-- page 266 | printed 2 -->
+- file: appendix_4.md
+  note: OBJECTIVE heading lost in the TOC line (PDF p267)
+  find: Barrick Nevada strives to maintain a high degree of emergency preparedness
+  replace: |-
+    ##### OBJECTIVE:
+
+    Barrick Nevada strives to maintain a high degree of emergency preparedness
+- file: appendix_6.md
+  note: Table of contents, list of figures and list of tables (PDF p347-349)
+  find: |-
+    ## TABLE OF CONTENTS
+
+    ## Page
+
+    LIST OF FIGURES.................................................................................................................................... III
+
+    LIST OF TABLES...................................................................................................................................... IV
+
+    1.0 INTRODUCTION ............................................................................................................................. 1
+
+    1.1 OBJECTIVES OF THE IMP ....................................................................................................... 2
+
+    1.2 MITIGATION OF IMPACTS ..................................................................................................... 4
+
+    1.3 UPDATES TO THE IMP ........................................................................................................... 4
+
+    2.0 IMP MONITORING ......................................................................................................................... 5
+
+    2.1 MONITORING REPORTED VIA NDEP-BMRR WPCP AND NDWR REPORTS .......................... 5
+
+    2.2 MONITORING REPORTED DIRECTLY TO BLM ....................................................................... 5
+
+    2.3 GROUNDWATER FLOW MODEL ........................................................................................... 6
+
+    3.0 SAMPLING, MONITORING, AND DATA ARCHIVE PROTOCOLS ..................................................... 7
+
+    4.0 REFERENCES .................................................................................................................................. 8
+
+    FIGURES
+
+    TABLES
+
+    <!-- page 348 -->
+
+    ## LIST OF FIGURES
+
+    Figure 1 Cortez IMP Water Level Monitoring Locations
+
+    Figure 2 Cortez IMP Water Quality Monitoring Locations
+
+    Figure 3 IMP Stream, Seep, and Spring Monitoring Locations
+
+    Figure 4 Other Monitoring Locations
+
+    iii
+
+    <!-- page 349 -->
+
+    ## LIST OF TABLES
+
+    Table 1 IMP Monitoring Provided to the BLM via Copies of the NDEP WPCPs and
+
+    NDWR Reports
+
+    Table 2 Additional IMP-Specific Monitoring Provided Directly to the BLM
+
+    iv
+
+    <!-- page 350 | printed 1 -->
+
+    ### 1.0 INTRODUCTION
+  replace: |-
+    <!-- page 348 -->
+
+    <!-- page 349 -->
+
+    <!-- page 350 | printed 1 -->
+- file: appendix_7.md
+  note: Table of contents, list of tables and list of appendices (PDF p374)
+  find: |-
+    ## 1 Introduction and Scope of Report ............................................................................... 1
+
+    1.1 Purpose of the Plan ............................................................................................................................ 1
+
+    1.2 Enactment Authority ........................................................................................................................... 1
+
+    1.3 Goals of Plan ...................................................................................................................................... 2
+
+    ## 2 Noxious Weed Management Objectives ..................................................................... 2
+
+    ## 3 Weed Management Measures ...................................................................................... 2
+
+    3.1 Construction Measures....................................................................................................................... 2
+
+    3.2 Operation and Maintenance Measures .............................................................................................. 3
+
+    3.3 Treatment Management Measures .................................................................................................... 3
+
+    3.4 Reclamation Measures ....................................................................................................................... 3
+
+    3.5 Post-Reclamation Surveys and Weed Control Measures .................................................................. 5
+
+    3.6 Weed Management as an Assigned Duty .......................................................................................... 5
+
+    3.7 Awareness and Education .................................................................................................................. 6
+
+    3.8 Cultural Practices ............................................................................................................................... 6
+
+    4 Monitoring ..................................................................................................................... 7
+
+    4.1 Monitoring for New Infestations .......................................................................................................... 7
+
+    4.2 Monitoring Existing Infestations .......................................................................................................... 8
+
+    5 Annual Plan Update ...................................................................................................... 8
+
+    6 Treatment ...................................................................................................................... 8
+
+    ## 7 Post-Treatment Management ...................................................................................... 9
+
+    ## 8 Monitoring for New Infestations .................................................................................. 9
+
+    ## Tables
+
+    Table 1: Seed Mix for Elevations Below 5,500 Feet amsl ................................................................................. 3
+
+    Table 2: Seed Mix for Elevations between 5,500 and 7,500 Feet amsl ............................................................ 4
+
+    Table 3: Interim Reclamation Seed Mix ............................................................................................................. 5
+
+    ## Appendices
+
+    Appendix A: NRS 555.010 Designation and Categorization of Noxious Weeds
+
+    Appendix B: BLM Approved Herbicides
+
+    <!-- page 375 -->
+  replace: <!-- page 375 -->
+- file: body.md
+  note: Heading split over two lines; level from its number (PDF p11)
+  find: |-
+    ## 1.1. Name and Business Address of Individual Completing
+
+    ## Application
+  replace: '### 1.1 Name and Business Address of Individual Completing Application'
+- file: body.md
+  note: Heading level (PDF p11)
+  find: '## 1.2. Partnership Information'
+  replace: '### 1.2 Partnership Information'
+- file: body.md
+  note: Heading level (PDF p11)
+  find: '## 1.3. Corporation Information'
+  replace: '### 1.3 Corporation Information'
+- file: body.md
+  note: Heading level (PDF p11)
+  find: '## 1.4. Taxpayer ID Number'
+  replace: '### 1.4 Taxpayer ID Number'
+- file: body.md
+  note: Heading level (PDF p12)
+  find: '## 1.5. Authorized Field Representative'
+  replace: '### 1.5 Authorized Field Representative'
+- file: body.md
+  note: Heading level (PDF p12)
+  find: '## 1.6. Nevada Registered Agent'
+  replace: '### 1.6 Nevada Registered Agent'
+- file: body.md
+  note: Heading level (PDF p12)
+  find: '## 1.7. Notifications'
+  replace: '### 1.7 Notifications'
+- file: body.md
+  note: Heading level (PDF p12)
+  find: '## 1.8. Occupancy'
+  replace: '### 1.8 Occupancy'
+- file: body.md
+  note: Heading split over two lines (PDF p14)
+  find: |-
+    2.5.4 Disturbed by Current Operator after January 1, 1981 but Prior to October 1,
+
+    ##### 1990 and Inactive
+  replace: '#### 2.5.4 Disturbed by Current Operator after January 1, 1981 but Prior to October 1, 1990 and Inactive'
+- file: body.md
+  note: Two headings merged on one line (PDF p35)
+  find: '#### 3.9.14 Security 3.9.14.1 Gates'
+  replace: |-
+    #### 3.9.14 Security
+
+    ##### 3.9.14.1 Gates
+- file: body.md
+  note: Heading split over two lines (PDF p59)
+  find: |-
+    ## 5 Assumption of Reclamation
+
+    ## Responsibility
+  replace: '## 5 Assumption of Reclamation Responsibility'
+- file: body.md
+  note: Heading not detected (PDF p63)
+  find: |2+
+
+
+    6.13 Yards, Etc.
+
+  replace: |2+
+
+
+    ### 6.13 Yards, Etc.
+
+...

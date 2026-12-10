@@ -1,0 +1,50 @@
+# Gold set for the Robertson Mine Plan of Operations and Reclamation Permit Application (March 2024).
+# Held-out TEST plan (Data/manifest.json, role "test"): do not develop or tune systems against it.
+# Built by:  uv run python -m prep.build_gold corpus/robertson
+# The plan, its figures and its appendices are one PDF; every page marker gives that PDF's page.
+plan: robertson
+files:
+  - out: body.md
+    title: Robertson Mine – Plan of Operations and Reclamation Permit Application (main body)
+    raw: [body.md]
+    source: "Data/Robertson/58a7d8d9-9a9c-4764-b583-b1f59549ca1f.pdf, PDF pages 1-70"
+    note: "Figures (PDF pages 71-86) are described in figures.md; appendices follow from PDF page 87. Page markers give the PDF page."
+  - out: appendix_1.md
+    title: Appendix 1 – List of NEPA Actions, Disturbance Summary and Claims
+    raw: [appendix_1.md]
+    source: "Data/Robertson/58a7d8d9-9a9c-4764-b583-b1f59549ca1f.pdf, PDF pages 88-104"
+    replace_pages:
+      92: "[Map: Appendix 1.3 – Robertson Mining Claims. Map of the unpatented lode claims and patented claims within the Robertson Plan boundary. Drawing; full map on file. Its text is not reproduced here.]"
+  - out: appendix_2_summary.md
+    handwritten: appendix_2_summary.md
+  - out: appendix_3.md
+    title: Appendix 3 – Stormwater Pollution Prevention Plan
+    raw: [appendix_3.md]
+    source: "Data/Robertson/58a7d8d9-9a9c-4764-b583-b1f59549ca1f.pdf, PDF pages 234-263"
+  - out: appendix_4.md
+    title: Appendix 4 – Emergency Response Plan
+    raw: [appendix_4.md]
+    source: "Data/Robertson/58a7d8d9-9a9c-4764-b583-b1f59549ca1f.pdf, PDF pages 265-308"
+    replace_pages:
+      268: "[Map: Barrick Nevada Cortez District. Map of the district's operations, plan of operations boundaries, private land and BLM district and county boundaries. Drawing; full map on file. Its text is not reproduced here.]"
+  - out: appendix_5.md
+    handwritten: appendix_5.md
+  - out: appendix_6.md
+    title: Appendix 6 – Integrated Monitoring Plan
+    raw: [appendix_6.md]
+    source: "Data/Robertson/58a7d8d9-9a9c-4764-b583-b1f59549ca1f.pdf, PDF pages 346-371"
+    replace_pages:
+      358: "[Figure: Figure 1 – Cortez IMP Water Level Monitoring Locations. Map of the water level monitoring wells, split between those reported directly to the BLM and those reported to the BLM via WPCP and NDWR reports. Drawing; full figure on file. Its text is not reproduced here.]"
+      359: "[Figure: Figure 2 – Cortez IMP Water Quality Monitoring Locations. Map of the groundwater quality monitoring wells, split between those reported directly to the BLM and those reported via WPCP and NDWR reports. Drawing; full figure on file. Its text is not reproduced here.]"
+      360: "[Figure: Figure 3 – IMP Stream, Seep, and Spring Monitoring Locations. Map of the stream, seep and spring monitoring locations, with the plan of operations and hydrographic basin boundaries. Drawing; full figure on file. Its text is not reproduced here.]"
+      361: "[Figure: Figure 4 – Other Monitoring Locations. Map of the other, mainly process-related, monitoring locations at the Cortez operations. Drawing; full figure on file. Its text is not reproduced here.]"
+  - out: appendix_7.md
+    title: Appendix 7 – Noxious Weed Management Plan
+    raw: [appendix_7.md]
+    source: "Data/Robertson/58a7d8d9-9a9c-4764-b583-b1f59549ca1f.pdf, PDF pages 373-399"
+  - out: appendix_8.md
+    title: Appendix 8 – Reclamation Cost Estimate
+    raw: [appendix_8.md]
+    source: "Data/Robertson/58a7d8d9-9a9c-4764-b583-b1f59549ca1f.pdf, PDF pages 401-404"
+  - out: figures.md
+    handwritten: figures.md

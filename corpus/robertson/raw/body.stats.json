@@ -1,0 +1,422 @@
+[
+ {
+  "page": 1,
+  "printed": null,
+  "md_chars": 639,
+  "plain_chars": 643
+ },
+ {
+  "page": 2,
+  "printed": null,
+  "md_chars": 3636,
+  "plain_chars": 3793
+ },
+ {
+  "page": 3,
+  "printed": null,
+  "md_chars": 983,
+  "plain_chars": 1115
+ },
+ {
+  "page": 4,
+  "printed": null,
+  "md_chars": 5460,
+  "plain_chars": 5624
+ },
+ {
+  "page": 5,
+  "printed": null,
+  "md_chars": 7104,
+  "plain_chars": 7279
+ },
+ {
+  "page": 6,
+  "printed": null,
+  "md_chars": 5538,
+  "plain_chars": 5700
+ },
+ {
+  "page": 7,
+  "printed": null,
+  "md_chars": 4197,
+  "plain_chars": 4324
+ },
+ {
+  "page": 8,
+  "printed": null,
+  "md_chars": 978,
+  "plain_chars": 1119
+ },
+ {
+  "page": 9,
+  "printed": null,
+  "md_chars": 1291,
+  "plain_chars": 1455
+ },
+ {
+  "page": 10,
+  "printed": null,
+  "md_chars": 791,
+  "plain_chars": 954
+ },
+ {
+  "page": 11,
+  "printed": null,
+  "md_chars": 1411,
+  "plain_chars": 1599
+ },
+ {
+  "page": 12,
+  "printed": null,
+  "md_chars": 1242,
+  "plain_chars": 1389
+ },
+ {
+  "page": 13,
+  "printed": null,
+  "md_chars": 3341,
+  "plain_chars": 3454
+ },
+ {
+  "page": 14,
+  "printed": null,
+  "md_chars": 2615,
+  "plain_chars": 2699
+ },
+ {
+  "page": 15,
+  "printed": null,
+  "md_chars": 3564,
+  "plain_chars": 3642
+ },
+ {
+  "page": 16,
+  "printed": null,
+  "md_chars": 4870,
+  "plain_chars": 5040
+ },
+ {
+  "page": 17,
+  "printed": null,
+  "md_chars": 4460,
+  "plain_chars": 4614
+ },
+ {
+  "page": 18,
+  "printed": null,
+  "md_chars": 1227,
+  "plain_chars": 1360
+ },
+ {
+  "page": 19,
+  "printed": null,
+  "md_chars": 3408,
+  "plain_chars": 3554
+ },
+ {
+  "page": 20,
+  "printed": null,
+  "md_chars": 2970,
+  "plain_chars": 3130
+ },
+ {
+  "page": 21,
+  "printed": null,
+  "md_chars": 3601,
+  "plain_chars": 3039
+ },
+ {
+  "page": 22,
+  "printed": null,
+  "md_chars": 2928,
+  "plain_chars": 2904
+ },
+ {
+  "page": 23,
+  "printed": null,
+  "md_chars": 3325,
+  "plain_chars": 3368
+ },
+ {
+  "page": 24,
+  "printed": null,
+  "md_chars": 4481,
+  "plain_chars": 4634
+ },
+ {
+  "page": 25,
+  "printed": null,
+  "md_chars": 4120,
+  "plain_chars": 4266
+ },
+ {
+  "page": 26,
+  "printed": null,
+  "md_chars": 3816,
+  "plain_chars": 3915
+ },
+ {
+  "page": 27,
+  "printed": null,
+  "md_chars": 2460,
+  "plain_chars": 2601
+ },
+ {
+  "page": 28,
+  "printed": null,
+  "md_chars": 4909,
+  "plain_chars": 5073
+ },
+ {
+  "page": 29,
+  "printed": null,
+  "md_chars": 4084,
+  "plain_chars": 4241
+ },
+ {
+  "page": 30,
+  "printed": null,
+  "md_chars": 2695,
+  "plain_chars": 2728
+ },
+ {
+  "page": 31,
+  "printed": null,
+  "md_chars": 4049,
+  "plain_chars": 4196
+ },
+ {
+  "page": 32,
+  "printed": null,
+  "md_chars": 3193,
+  "plain_chars": 3223
+ },
+ {
+  "page": 33,
+  "printed": null,
+  "md_chars": 3547,
+  "plain_chars": 3628
+ },
+ {
+  "page": 34,
+  "printed": null,
+  "md_chars": 4460,
+  "plain_chars": 4612
+ },
+ {
+  "page": 35,
+  "printed": null,
+  "md_chars": 3487,
+  "plain_chars": 3605
+ },
+ {
+  "page": 36,
+  "printed": null,
+  "md_chars": 2892,
+  "plain_chars": 3016
+ },
+ {
+  "page": 37,
+  "printed": null,
+  "md_chars": 2820,
+  "plain_chars": 2876
+ },
+ {
+  "page": 38,
+  "printed": null,
+  "md_chars": 3747,
+  "plain_chars": 3843
+ },
+ {
+  "page": 39,
+  "printed": null,
+  "md_chars": 3629,
+  "plain_chars": 3757
+ },
+ {
+  "page": 40,
+  "printed": null,
+  "md_chars": 4292,
+  "plain_chars": 4455
+ },
+ {
+  "page": 41,
+  "printed": null,
+  "md_chars": 4275,
+  "plain_chars": 4426
+ },
+ {
+  "page": 42,
+  "printed": null,
+  "md_chars": 4159,
+  "plain_chars": 4322
+ },
+ {
+  "page": 43,
+  "printed": null,
+  "md_chars": 4101,
+  "plain_chars": 4255
+ },
+ {
+  "page": 44,
+  "printed": null,
+  "md_chars": 4558,
+  "plain_chars": 4722
+ },
+ {
+  "page": 45,
+  "printed": null,
+  "md_chars": 4547,
+  "plain_chars": 4709
+ },
+ {
+  "page": 46,
+  "printed": null,
+  "md_chars": 3426,
+  "plain_chars": 3558
+ },
+ {
+  "page": 47,
+  "printed": null,
+  "md_chars": 946,
+  "plain_chars": 1074
+ },
+ {
+  "page": 48,
+  "printed": null,
+  "md_chars": 3487,
+  "plain_chars": 3643
+ },
+ {
+  "page": 49,
+  "printed": null,
+  "md_chars": 4076,
+  "plain_chars": 4226
+ },
+ {
+  "page": 50,
+  "printed": null,
+  "md_chars": 2194,
+  "plain_chars": 2266
+ },
+ {
+  "page": 51,
+  "printed": null,
+  "md_chars": 3695,
+  "plain_chars": 3811
+ },
+ {
+  "page": 52,
+  "printed": null,
+  "md_chars": 3845,
+  "plain_chars": 3982
+ },
+ {
+  "page": 53,
+  "printed": null,
+  "md_chars": 4005,
+  "plain_chars": 4141
+ },
+ {
+  "page": 54,
+  "printed": null,
+  "md_chars": 4335,
+  "plain_chars": 4482
+ },
+ {
+  "page": 55,
+  "printed": null,
+  "md_chars": 3920,
+  "plain_chars": 4056
+ },
+ {
+  "page": 56,
+  "printed": null,
+  "md_chars": 4043,
+  "plain_chars": 4196
+ },
+ {
+  "page": 57,
+  "printed": null,
+  "md_chars": 3623,
+  "plain_chars": 3766
+ },
+ {
+  "page": 58,
+  "printed": null,
+  "md_chars": 1526,
+  "plain_chars": 1666
+ },
+ {
+  "page": 59,
+  "printed": null,
+  "md_chars": 279,
+  "plain_chars": 398
+ },
+ {
+  "page": 60,
+  "printed": null,
+  "md_chars": 3756,
+  "plain_chars": 3908
+ },
+ {
+  "page": 61,
+  "printed": null,
+  "md_chars": 3446,
+  "plain_chars": 3583
+ },
+ {
+  "page": 62,
+  "printed": null,
+  "md_chars": 3601,
+  "plain_chars": 3735
+ },
+ {
+  "page": 63,
+  "printed": null,
+  "md_chars": 2671,
+  "plain_chars": 2659
+ },
+ {
+  "page": 64,
+  "printed": null,
+  "md_chars": 3434,
+  "plain_chars": 3567
+ },
+ {
+  "page": 65,
+  "printed": null,
+  "md_chars": 2865,
+  "plain_chars": 3007
+ },
+ {
+  "page": 66,
+  "printed": null,
+  "md_chars": 242,
+  "plain_chars": 364
+ },
+ {
+  "page": 67,
+  "printed": null,
+  "md_chars": 670,
+  "plain_chars": 741
+ },
+ {
+  "page": 68,
+  "printed": null,
+  "md_chars": 2614,
+  "plain_chars": 2780
+ },
+ {
+  "page": 69,
+  "printed": null,
+  "md_chars": 570,
+  "plain_chars": 729
+ },
+ {
+  "page": 70,
+  "printed": null,
+  "md_chars": 2421,
+  "plain_chars": 2568
+ }
+]
