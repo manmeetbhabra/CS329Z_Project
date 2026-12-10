@@ -64,6 +64,10 @@ def locate(text: str, offset: int, find: str = "") -> dict:
         heading = m.group(2).strip()
     in_front_matter = "....." in text[text.rfind("\n", 0, offset) + 1: text.find("\n", offset)]
     sec = re.match(r"^(\d+(?:\.\d+)*)\b", heading or "")
+    if not sec:
+        # Under an unnumbered heading (a table or diagram title): the section is the last numbered one.
+        for m in HEADING.finditer(text, 0, max(first_line_end, offset + 1)):
+            sec = re.match(r"^(\d+(?:\.\d+)*)\b", m.group(2).strip()) or sec
     return {
         "page": page,
         "printed_page": printed,
