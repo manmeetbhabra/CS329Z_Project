@@ -419,7 +419,7 @@ def list_tables(text: str) -> list[tuple[tuple[str, ...], int]]:
 
 
 def list_counts(index: PlanIndex) -> dict[str, str]:
-    """For each appendix that is mainly a list, a note giving how many entries it lists, by letter.
+    """For each appendix that is mainly a list, a note giving how many entries it lists, by letter or number.
     TP-000 -> {"A": "Appendix A lists 492 entries in its table (columns: Claim Name, Claim Number, …)", …}
     Computed once per index."""
     cached = _LIST_COUNTS.get(id(index))
@@ -427,7 +427,7 @@ def list_counts(index: PlanIndex) -> dict[str, str]:
         return cached[1]
     out = {}
     for file in index.files:
-        m = re.match(r"appendix_([A-Z])(?:_|\.)", file)
+        m = re.match(r"appendix_([A-Z]|\d{1,2})(?:_|\.)", file)
         tables = list_tables(PAGE_MARKER.sub(" ", index.text(file))) if m else []
         if tables:
             header, n = max(tables, key=lambda t: t[1])
@@ -438,7 +438,7 @@ def list_counts(index: PlanIndex) -> dict[str, str]:
 
 
 _LIST_COUNTS: dict[int, tuple[PlanIndex, dict[str, str]]] = {}
-_APPENDIX_CITED = re.compile(r"\bAppendix\s+([A-Z])\b")
+_APPENDIX_CITED = re.compile(r"\bAppendix\s+([A-Z]|\d{1,2})\b")   # lettered or numbered
 
 
 def code_notes(text: str, index: PlanIndex, file: str | None = None) -> list[str]:
@@ -449,7 +449,7 @@ def code_notes(text: str, index: PlanIndex, file: str | None = None) -> list[str
     §1.6 of TP-030 ("LNC owns 429 … claims … Appendix A") -> ["Appendix A lists 492 entries in its table (…)"]"""
     text = PAGE_MARKER.sub(" ", text)
     counts = list_counts(index)
-    own = re.match(r"appendix_([A-Z])(?:_|\.)", file or "")
+    own = re.match(r"appendix_([A-Z]|\d{1,2})(?:_|\.)", file or "")
     cited = sorted({m.group(1) for m in _APPENDIX_CITED.finditer(text)} - ({own.group(1)} if own else set()))
     return table_total_checks(text) + [counts[l] for l in cited if l in counts]
 

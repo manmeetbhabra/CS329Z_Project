@@ -35,7 +35,8 @@ SNIPPET_CHARS = 300
 # "Section 6.5.16", "Sections 3.2 and 3.4" (first one), "§ 4.12". A first number above
 # MAX_TOP_SECTION is a CFR/NAC/statute paragraph ("Section 3809.401", "Section 404"), not a plan section.
 SECTION_REF = re.compile(r"\b(?:Sections?|§)\s*(\d+(?:\.\d+)*)", re.I)
-APPENDIX_REF = re.compile(r"\bAppendix\s+([A-Z])\b")
+# Appendices are lettered ("Appendix E", Thacker Pass) or numbered ("Appendix 3", Robertson).
+APPENDIX_REF = re.compile(r"\bAppendix\s+([A-Z]|\d{1,2})\b")
 # "Figure 7", "Figures 7 and 8" (first one). Only in body.md: the appendices number their own
 # figures, which are not in figures.md.
 FIGURE_REF = re.compile(r"\bFigures?\s+(\d+)\b")
@@ -295,6 +296,6 @@ def _figure_numbers(text: str) -> set[str]:
 
 
 def _appendix_letter(file: str) -> str | None:
-    """"appendix_E.md" -> "E";  "appendix_B_summary.md" -> "B";  "body.md" -> None"""
-    m = re.match(r"appendix_([A-Z])(?:_|\.)", file)
+    """"appendix_E.md" -> "E";  "appendix_B_summary.md" -> "B";  "appendix_3.md" -> "3";  "body.md" -> None"""
+    m = re.match(r"appendix_([A-Z]|\d{1,2})(?:_|\.)", file)
     return m.group(1) if m else None

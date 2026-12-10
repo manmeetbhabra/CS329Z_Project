@@ -337,3 +337,14 @@ def test_agent_code_never_touches_the_hidden_side():
     offenders = [str(p.relative_to(ROOT)) for p in (ROOT / "agent").rglob("*.py")
                  if FORBIDDEN.search(p.read_text(encoding="utf-8"))]
     assert not offenders, f"agent/ must not reference the answer key, flaws, labels, diffs or bench code: {offenders}"
+
+
+def test_appendix_refs_and_files_may_be_numbered():
+    """Robertson numbers its appendices ("Appendix 3", appendix_3.md); Thacker Pass letters them."""
+    from agent.search import APPENDIX_REF, _appendix_letter
+    from agent.facts import _APPENDIX_CITED
+    text = "see the SWPPP (Appendix 3), Appendix 1.1 and Appendix E; not Appendix 123 or Appendices"
+    assert [m.group(1) for m in APPENDIX_REF.finditer(text)] == ["3", "1", "E"]
+    assert [m.group(1) for m in _APPENDIX_CITED.finditer(text)] == ["3", "1", "E"]
+    assert [_appendix_letter(f) for f in ("appendix_3.md", "appendix_2_summary.md", "appendix_E.md", "body.md")] \
+        == ["3", "2", "E", None]

@@ -28,6 +28,16 @@ def answer_key(plan: str = DEFAULT_PLAN) -> dict:
     return json.loads((ROOT / "bench" / "answer_key" / f"{plan}.json").read_text(encoding="utf-8"))
 
 
+def is_control(case_id: str) -> bool:
+    """The clean control of a plan is its case 000: TP-000 (Thacker Pass), RB-000 (Robertson)."""
+    return case_id.endswith("-000")
+
+
+def control_id(case_ids) -> str:
+    """The control among case ids, e.g. "TP-000" ("TP-000" when there is none, so lookups just miss)."""
+    return next((c for c in case_ids if is_control(c)), "TP-000")
+
+
 def select(case_ids: list[str], cases: str | list[str] = "all") -> list[str]:
     """'all' | 'smoke' | 'flawed' | 'TP-000,TP-021' | a list of ids."""
     if isinstance(cases, list):
@@ -37,7 +47,7 @@ def select(case_ids: list[str], cases: str | list[str] = "all") -> list[str]:
     elif cases == "smoke":
         wanted = SMOKE
     elif cases == "flawed":
-        return [c for c in case_ids if c != "TP-000"]
+        return [c for c in case_ids if not is_control(c)]
     else:
         wanted = [c.strip() for c in cases.split(",") if c.strip()]
     unknown = [c for c in wanted if c not in case_ids]

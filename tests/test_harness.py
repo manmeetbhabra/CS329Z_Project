@@ -84,3 +84,10 @@ def test_false_alarm_counts_split_standing_from_case_specific():
     keys = [("TP-000", k1), ("TP-001", k1), ("TP-002", k1), ("TP-002", k2)]
     assert false_alarm_counts(keys, {k1}) == {"total": 4, "control": 1, "standing": 2, "case_specific": 1, "distinct": 2}
     assert false_alarm_counts(keys, None)["standing"] == 0
+
+
+def test_control_is_case_000_of_any_plan():
+    from harness.data import control_id, is_control, select
+    assert is_control("TP-000") and is_control("RB-000") and not is_control("RB-001")
+    assert control_id(["RB-001", "RB-000"]) == "RB-000"
+    assert select(["RB-000", "RB-001", "RB-011"], "flawed") == ["RB-001", "RB-011"]

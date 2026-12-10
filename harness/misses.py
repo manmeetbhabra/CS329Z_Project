@@ -27,7 +27,7 @@ import dspy
 from agent.plan import Location, PlanIndex
 from agent.search import PlanSearch
 from agent.systems.v1 import PROBLEMS
-from harness.data import load_devset
+from harness.data import control_id, is_control, load_devset
 from bench import score as bench_score
 from harness.metric import gold_case, score_row, search_hit
 
@@ -83,7 +83,7 @@ def analyse(run_dir: Path, plan: str = "thacker_pass_clean") -> dict:
     min_conf = (summary.get("params") or {}).get("min_confidence", 0.5)
     misses, alarms, control, catches = [], defaultdict(list), [], []
     fa_keys = []                       # (case_id, flag key) of every false alarm
-    control_path = run_dir / "TP-000.json"
+    control_path = run_dir / f"{control_id(p.stem for p in run_dir.glob('*-000.json'))}.json"
     control_keys = ({_flag_key(f) for f in json.loads(control_path.read_text())["flags"]}
                     if control_path.exists() else None)
     for ex in load_devset(plan, summary.get("cases", "all")):
@@ -97,7 +97,7 @@ def analyse(run_dir: Path, plan: str = "thacker_pass_clean") -> dict:
         for f in row["false_alarm_flags"]:
             alarms[f["checklist_id"]].append(ex.case_id)
             fa_keys.append((ex.case_id, _flag_key(f)))
-            if ex.case_id == "TP-000":
+            if is_control(ex.case_id):
                 control.append(f)
         if row["planted"] and not row["caught"]:
             m = label_miss(ex.gold, verdicts, min_conf, ex.case_dir)
@@ -121,9 +121,9 @@ def false_alarm_counts(fa_keys: list[tuple], control_keys: set | None) -> dict:
     and case-specific ones, and count distinct places - what a user reviewing one plan would see.
     [("TP-000", k1), ("TP-001", k1), ("TP-001", k2)], control {k1}
       -> {"total": 3, "control": 1, "standing": 1, "case_specific": 1, "distinct": 2}"""
-    flawed = [(c, k) for c, k in fa_keys if c != "TP-000"]
+    flawed = [(c, k) for c, k in fa_keys if not is_control(c)]
     standing = sum(1 for _, k in flawed if control_keys and k in control_keys)
-    return {"total": len(fa_keys), "control": sum(1 for c, _ in fa_keys if c == "TP-000"),
+    return {"total": len(fa_keys), "control": sum(1 for c, _ in fa_keys if is_control(c)),
             "standing": standing, "case_specific": len(flawed) - standing,
             "distinct": len({k for _, k in fa_keys})}
 

@@ -110,3 +110,13 @@ def test_plaus_runs_through_the_harness_and_writes_its_log(tmp_path, monkeypatch
                           lm=dspy.utils.dummies.DummyLM([]))
     assert summary["errors"] == 0 and summary["caught"] == 1
     assert (tmp_path / "p" / "plausibility" / "TP-037.json").exists()
+
+
+def test_site_line_comes_from_the_plan_folder(tmp_path):
+    """bench/cases/<plan>/site.txt gives the plan's setting; without it, the Thacker Pass line."""
+    from agent.systems.plausibility import SITE, plan_site
+    case = tmp_path / "RB-000"
+    case.mkdir()
+    assert plan_site(str(case)) == SITE
+    (tmp_path / "site.txt").write_text("An open-pit gold mine with heap leach.\n")
+    assert plan_site(str(case)) == "An open-pit gold mine with heap leach."

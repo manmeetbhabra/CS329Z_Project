@@ -21,7 +21,7 @@ from pathlib import Path
 import yaml
 
 from bench import score as bench_score
-from harness.data import DEFAULT_PLAN, answer_key, select
+from harness.data import DEFAULT_PLAN, answer_key, control_id, select
 from harness.misses import _flag_key, false_alarm_counts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,21 +37,22 @@ def _side(key: dict, reports: dict[str, list[dict]]) -> dict:
     """Score one side (before or after) of the run."""
     cases = [c for c in key["cases"] if c["case_id"] in reports]
     res = bench_score.score(key | {"cases": cases}, reports)
-    control = {_flag_key(f) for f in reports.get("TP-000", [])}
+    ctrl = control_id(reports)
+    control = {_flag_key(f) for f in reports.get(ctrl, [])}
     fa_keys, genuine, lucky, caught = [], 0, 0, set()
     for c, row in zip(cases, res["cases"]):
         fa_keys += [(c["case_id"], _flag_key(f)) for f in row["false_alarm_flags"]]
         if row["planted"] and row["caught"]:
             case = bench_score.Case.from_dict(c)
             hits = [f for f in reports[c["case_id"]] if bench_score.hit(bench_score.Flag.from_dict(f), case)]
-            is_lucky = "TP-000" in reports and all(_flag_key(f) in control for f in hits)
+            is_lucky = ctrl in reports and all(_flag_key(f) in control for f in hits)
             lucky += is_lucky
             genuine += not is_lucky
             caught.add(c["case_id"])
     s = res["summary"]
     return {"recall": s["recall"], "precision": s["precision"], "genuine": genuine, "lucky": lucky,
             "caught": sorted(caught), "flags": sum(len(v) for v in reports.values()),
-            "false_alarms": false_alarm_counts(fa_keys, control if "TP-000" in reports else None)}
+            "false_alarms": false_alarm_counts(fa_keys, control if ctrl in reports else None)}
 
 
 def compare(run_dir: Path, plan: str | None = None, labels_path: Path = LABELS, cases: str | None = None) -> dict:
@@ -82,7 +83,7 @@ def compare(run_dir: Path, plan: str | None = None, labels_path: Path = LABELS, 
 
     labels = load_labels(labels_path)
     control_rows = []
-    for v in verifications.get("TP-000", []):
+    for v in verifications.get(control_id(verifications), []):
         k = _flag_key(v["flag"])
         lab = labels.get(k)
         control_rows.append({"key": list(k), "type": v["flag"]["type"], "label": lab["label"] if lab else "unlabelled",

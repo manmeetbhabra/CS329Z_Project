@@ -18,6 +18,8 @@ Registered in harness/run.py as "plaus" (on its own), "v3p" (V3 over V2 + plausi
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import dspy
 from pydantic import BaseModel
 
@@ -33,6 +35,13 @@ from agent.systems.v4 import quoted
 # on the setting: "claystone" matters for pit slopes, "sage-grouse" for nesting seasons.
 SITE = ("An open-pit lithium mine and processing plant on BLM land in northern Humboldt County, Nevada: "
         "high desert, sagebrush steppe and sage-grouse habitat; the host rock is mostly claystone.")
+
+
+def plan_site(case_dir: str) -> str:
+    """The plan's one-line setting: bench/cases/<plan>/site.txt (written by bench.build_cases from the
+    labels' `site:` field), or SITE (Thacker Pass) when the plan has none."""
+    p = Path(case_dir).parent / "site.txt"
+    return p.read_text(encoding="utf-8").strip() if p.exists() else SITE
 
 
 class ValueIssue(BaseModel):
@@ -84,17 +93,18 @@ class PlausibilityReviewer(dspy.Module):
 
     name = "plaus"
 
-    def __init__(self, threads: int = 8, min_confidence: float = 0.5, site: str = SITE):
+    def __init__(self, threads: int = 8, min_confidence: float = 0.5, site: str | None = None):
         super().__init__()
         self.check = dspy.Predict(CheckPlausible)
         self.pick = dspy.Predict(PickItem)
-        self.threads, self.min_confidence, self.site = threads, min_confidence, site
+        self.threads, self.min_confidence, self.site = threads, min_confidence, site   # None: the plan's own
 
     def forward(self, case_dir: str) -> dspy.Prediction:
         index = PlanIndex.load(case_dir)
         chunks = numeric_chunks(index)                                                    # no AI
+        site = self.site or plan_site(case_dir)
         reads = self.check.batch(
-            [dspy.Example(site=self.site, passage=render_chunk(c, index)).with_inputs("site", "passage")
+            [dspy.Example(site=site, passage=render_chunk(c, index)).with_inputs("site", "passage")
              for c in chunks], num_threads=self.threads, disable_progress_bar=True, max_errors=len(chunks) + 1)
 
         log, keep = [], []

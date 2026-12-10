@@ -263,6 +263,8 @@ def build(plan: str, out_root: Path = ROOT / "bench") -> dict:
             "locations": locations,
         })
 
+    if labels.get("site"):                       # the plan's setting, read by the plausibility check
+        (cases_dir / "site.txt").write_text(labels["site"].strip() + "\n", encoding="utf-8")
     (cases_dir / "cases.json").write_text(json.dumps({"plan": plan, "cases": index}, indent=1), encoding="utf-8")
     key = {
         "plan": plan,

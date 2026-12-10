@@ -91,7 +91,8 @@ def replace_pages(text: str, replacements: dict) -> str:
 
 TOC_START = re.compile(r"(?m)^(?:#+ )?Table of Contents$")
 NAV_HEADINGS = {"table of contents", "list of tables", "list of figures", "list of appendices",
-                "list of attachments", "list of forms", "attachments"}
+                "list of attachments", "list of forms", "attachments",
+                "tables", "figures", "diagrams", "appendices"}          # Robertson's list headings
 ANY_HEADING = re.compile(r"(?m)^#{1,6} (.+)$")
 
 
