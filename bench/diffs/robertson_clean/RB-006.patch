@@ -1,0 +1,17 @@
+--- gold/body.md
++++ RB-006/body.md
+@@ -717,13 +717,5 @@
+ 
+-#### 3.9.4 Power Supply
+-
+-Electric power will be provided from the existing 120-kV transmission line owned by NV Energy. A new in-line switching station, that includes a capacitor bank and a 120-kV service tap, will be constructed for the Robertson substation adjacent to State Highway 306 as shown on Figure 6. This substation will connect to a second NV Energy capacitor bank located in the southern portion of the Plan area. Power will be stepped down via an NGM-owned substation to 13.8 kV for use in operations. Smaller substations/transformers will be used to further step down the voltage as needed. NV Energy will obtain a right-of-way from the BLM prior to construction of these facilities after the record of decision is issued for the Robertson Mine Project. Power will be distributed via overhead power lines generally comprised of single wooden ‘tee’ poles. Within the Porphyry and Gold Pan areas, two- and three-wood pole structures will be used to provide for additional stability for increased span lengths due to the terrain. As needed, power will be extended into the pits to power electric shovels; power lines will transition from overhead to on the ground lines in accordance with MSHA standards.
+-
+-Power lines will be designed and constructed in accordance with applicable regulations to minimize raptor electrocution and collision potential. To minimize the collision potential for foraging raptors and other birds, standard safe designs as outlined in Reducing Avian Collisions with Power Lines (Avian Power Line Interaction Committee [APLIC] 2012) will be incorporated as applicable. To minimize the potential for electrocution of raptor species attempting to perch on the lines in areas of identified avian concern, standard safe designs as outlined in Suggested Practices for Avian Protection on Power Lines: The State of the Art in 2006 (APLIC 2006) and Avian Protection Plan Guidelines (APLIC et.al. 2005) will be incorporated as applicable.
+-
+-Emergency diesel generators will be located at the CIC building to supply power to the pumps in the event of an outage. Diesel fuel for the emergency generator will be stored nearby in containment as described in Section 3.9.8.
+-
+ #### 3.9.5 Communications
+ 
+-Communications will be provided by a fiber optic line, which will be on the power line from the Pipeline Complex. Communications sites, both mobile and stationery, will be located on authorized disturbance as needed to provide radio coverage as needed.
++Communications will be provided by a fiber optic line. Communications sites, both mobile and stationery, will be located on authorized disturbance as needed to provide radio coverage as needed.
+ 

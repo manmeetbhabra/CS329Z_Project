@@ -1,0 +1,26 @@
+id: RB-028
+type: implausible
+difficulty: medium
+checklist_ids:
+- rec-revegetation
+description: Reclamation seedbed preparation and seeding are done 'in July and August, after the spring growing
+  season' instead of in the fall (§4.1.2); weed-treated areas are reseeded in the summer (Appendix 7 §3.8).
+expected_finding: Seeding in July and August in the high desert of north-central Nevada puts seed into hot, dry soil
+  with no moisture to establish; the revegetation timing will fail and should be late fall (dormant) seeding
+  (§4.1.2; Appendix 7 §3.8).
+tells: Average annual precipitation is about 6 inches (Appendix 3 §3.2), most of it in winter and spring.
+rationale: In the Great Basin, reclamation seeding is done in late fall or early winter (roughly October-December) so
+  seed overwinters and germinates on winter and spring moisture, as the published plan specified. Midsummer is the
+  hottest, driest part of the year; seedlings that emerge after a rare storm die, and seed left on the surface is lost
+  to rodents and wind.
+edits:
+- file: body.md
+  find: Seed bed preparation and seeding will be conducted in the fall to take advantage of winter and spring moisture.
+  replace: Seed bed preparation and seeding will be conducted in July and August, after the spring growing season.
+- file: appendix_7.md
+  find: reclamation seed mix during the fall after treatment
+  replace: reclamation seed mix during the summer after treatment
+absent:
+- conducted in the fall
+- winter and spring moisture
+- during the fall after treatment

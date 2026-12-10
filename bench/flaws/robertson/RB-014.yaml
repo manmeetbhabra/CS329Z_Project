@@ -1,0 +1,29 @@
+id: RB-014
+type: inconsistent
+difficulty: easy
+checklist_ids:
+- rec-pit-backfill
+description: §4.15 says 'approximately 65 feet of backfill (43 feet of waste rock and two feet of growth media)' will
+  be placed in the Porphyry Pit to 4,665 ft; the parts sum to 45 ft, which with the 4,620-ft pit floor gives the
+  4,665-ft surface stated in §3.4, §4.5 and §4.15.
+expected_finding: 'Porphyry Pit backfill thickness conflicts in §4.15: 65 ft stated, but 43 ft of waste rock plus 2
+  ft of growth media is 45 ft, and the pit floor (4,620 ft) plus 65 ft would be 4,685 ft, not the 4,665-ft backfill
+  surface given in §4.15, §4.5 and §3.4.'
+tells: The total and its parts are in the same sentence; the floor and final elevations are in the same bullet.
+edits:
+- file: body.md
+  find: Approximately 45 feet of backfill (43 feet of waste rock and two feet of growth media)
+  replace: Approximately 65 feet of backfill (43 feet of waste rock and two feet of growth media)
+related:
+- file: body.md
+  find: the bottom, elevation of this pit will be approximately 4,620 feet amsl
+  note: §4.15 Porphyry pit floor
+- file: body.md
+  find: The Porphyry Pit will be backfilled with about 600,000 cubic yards of waste rock to the 4,665-foot amsl elevation
+  note: §3.4 backfill elevation
+- file: body.md
+  find: the Porphyry Pit partially backfilled to the 4,665-foot level
+  note: §4.5
+- file: body.md
+  find: '| Porphyry | 83 | 111 | 194 | 4,620 | 840 | No |'
+  note: Table 3-2 Porphyry pit floor

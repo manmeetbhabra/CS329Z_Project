@@ -1,0 +1,22 @@
+id: RB-002
+type: missing
+difficulty: easy
+checklist_ids:
+- baseline-acid-testing
+- ops-rock-characterization
+description: Appendix 2 (Waste Rock Management Plan) is left out of the submission, so the static and kinetic test
+  program and results, and the PAG handling and waste rock monitoring it sets out, are gone.
+expected_finding: The plan relies on a Waste Rock Management Plan (Appendix 2) that is not included. Apart from the
+  bare statement in §3.6.1 that about 74 Mt of the 531 Mt of waste rock is PAG, there is no description of the
+  static (ABA) and kinetic (humidity cell) testing, the sample numbers or results, how PAG rock will be handled in
+  the WRF, or how waste rock will be sampled during operations (§3.6, §3.6.1, §3.13.1, §3.15.19 all defer to
+  Appendix 2).
+tells: §3.1, §3.6, §3.6.1, §3.13.1 and §3.15.19 still cite Appendix 2; §2.7 mentions static and kinetic testing in
+  passing.
+edits:
+- file: appendix_2_summary.md
+  delete_file: true
+absent:
+- humidity cell
+- Nevada Modified Sobek
+- co-mingled with neutralizing

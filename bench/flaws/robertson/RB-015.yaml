@@ -1,0 +1,24 @@
+id: RB-015
+type: inconsistent
+difficulty: medium
+checklist_ids:
+- rec-regrading
+description: §6.6 says road fill side slopes will be regraded to 2H:1V; §4.11 says 2.5H:1V, and no steeper than
+  2.5H:1V overall in steep terrain.
+expected_finding: 'Reclaimed road fill slope conflicts: 2H:1V in §6.6 (the basis of the Roads cost worksheet) vs
+  2.5H:1V in §4.11.'
+tells: §6.6 repeats §4.11 almost word for word, apart from the slope.
+edits:
+- file: body.md
+  find: regraded to approximate the original contour before disturbance. Where the road is located on fill, the side
+    slopes will be rounded and regraded to 2.5H:1V.
+  replace: regraded to approximate the original contour before disturbance. Where the road is located on fill, the side
+    slopes will be rounded and regraded to 2H:1V.
+related:
+- file: body.md
+  find: regraded approximately to the original contour before disturbance. Where the road is located on fill, the side
+    slopes will be rounded and regraded to 2.5H:1V.
+  note: §4.11
+- file: body.md
+  find: no steeper than 2.5H:1V overall
+  note: §4.11 steep terrain

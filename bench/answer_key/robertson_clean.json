@@ -1,0 +1,1336 @@
+{
+ "plan": "robertson_clean",
+ "checklist_version": 1,
+ "known_gaps": [],
+ "cases": [
+  {
+   "case_id": "RB-000",
+   "type": "none",
+   "difficulty": "none",
+   "checklist_ids": [],
+   "description": "Clean control: the repaired Robertson plan with no changes. Any flag is a false alarm (or a real gap nobody listed).",
+   "expected_finding": "",
+   "tells": "",
+   "rationale": "",
+   "locations": []
+  },
+  {
+   "case_id": "RB-001",
+   "type": "missing",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "op-claims"
+   ],
+   "description": "Appendix 1 (List of NEPA Actions, Disturbance Summary and Claims) is left out of the submission, so the claim list with BLM serial numbers (Appendix 1.3) is gone.",
+   "expected_finding": "The BLM serial numbers of the unpatented mining claims are not provided. §2.2 says NGM controls about nine patented and 456 lode claims and that Appendix 1.3 summarizes them, but Appendix 1 is not included, so no claim names or NMC serial numbers appear anywhere in the plan.",
+   "tells": "§2.2 still says 'Appendix 1.3 summarizes the claims'; the Executive Summary, §2.1 and §4 still cite Appendix 1.1 and 1.2.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "appendix_1.md",
+     "page": null,
+     "printed_page": null,
+     "heading": null,
+     "section": null,
+     "role": "file",
+     "original": "<entire file appendix_1.md>",
+     "replacement": "<file removed>"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-002",
+   "type": "missing",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "baseline-acid-testing",
+    "ops-rock-characterization"
+   ],
+   "description": "Appendix 2 (Waste Rock Management Plan) is left out of the submission, so the static and kinetic test program and results, and the PAG handling and waste rock monitoring it sets out, are gone.",
+   "expected_finding": "The plan relies on a Waste Rock Management Plan (Appendix 2) that is not included. Apart from the bare statement in §3.6.1 that about 74 Mt of the 531 Mt of waste rock is PAG, there is no description of the static (ABA) and kinetic (humidity cell) testing, the sample numbers or results, how PAG rock will be handled in the WRF, or how waste rock will be sampled during operations (§3.6, §3.6.1, §3.13.1, §3.15.19 all defer to Appendix 2).",
+   "tells": "§3.1, §3.6, §3.6.1, §3.13.1 and §3.15.19 still cite Appendix 2; §2.7 mentions static and kinetic testing in passing.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "appendix_2_summary.md",
+     "page": null,
+     "printed_page": null,
+     "heading": null,
+     "section": null,
+     "role": "file",
+     "original": "<entire file appendix_2_summary.md>",
+     "replacement": "<file removed>"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-003",
+   "type": "missing",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "ops-spill-contingency"
+   ],
+   "description": "Appendix 4 (Emergency Response Plan), which the plan uses as its spill contingency plan, is left out of the submission, and the SWPPP's spill section (Appendix 3 §3.3.3) is cut back to routine leak cleanup (the major-spill containment, notification and emergency phone list are removed).",
+   "expected_finding": "The spill contingency plan for fuels, cyanide and other reagents is missing. §3.9.8, §3.13.3, §3.15.8 and §3.15.17 say spill prevention, response, containment and cleanup are described in the Emergency Response Plan in Appendix 4, but Appendix 4 is not included; the SPCC plan is still to be prepared, and the SWPPP (Appendix 3 §3.3.3) covers only routine cleanup of small oil, fuel and hydraulic fluid leaks.",
+   "tells": "Four body sections still cite the Emergency Response Plan in Appendix 4.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "appendix_4.md",
+     "page": null,
+     "printed_page": null,
+     "heading": null,
+     "section": null,
+     "role": "file",
+     "original": "<entire file appendix_4.md>",
+     "replacement": "<file removed>"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 247,
+     "printed_page": null,
+     "heading": "3.3.3 Spill Contingency Plan",
+     "section": "3.3.3",
+     "role": "content",
+     "original": " In the event of a major spill, the following actions should be taken in addition to any federal, state, and local health and safety regulations:\n\n- Contain the spread or migration of the spill using on-hand supply of erosion control structures and/or by creating dirt berms, as feasible and necessary;\n\n- Notify the site manager immediately; and\n\n- Within 24 hours of an identified spill, the site manager or a designated representative will notify NDEP via the spill reporting online submissions form located at:\n\nhttps://nevadaenvironmentalactivities.ndep.nv.gov/Spill/ReportForm.aspx or contacting NDEP at (775) 687-4670.\n\n<!-- page 248 -->\n\nIn case of an emergency, relevant phone numbers are provided in Appendix E and include Stormwater Pollution Prevention Team members and phone numbers; contacts for the various departments which may need to be notified in the event of a spill or emergency. FOR EMERGENCIES DIAL Control #2 – Security\n\nPhone #: (775) 468-4691\n\nMobile Radio: Channel #6\n\nNON-EMERGENCY PHONE NUMBERS:\n\nControl #1 – (775) 468-4500\n\nControl #2 – (775) 468-4400\n\nControl #3 – (775) 468-4001\n\nWhen reporting an emergency, start at the top of the list of contacts (Appendix E) and work down until you reach one of the team members. Once contact is made, give the following information:\n\n1. Your name and number\n\n2. Type of emergency ( i.e ., fire, Haz Mat, etc.)\n\n3. Number of injured persons",
+     "replacement": "\n\n<!-- page 248 -->"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-004",
+   "type": "missing",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "rec-drill-holes"
+   ],
+   "description": "Section 4.19 Drill Hole Plugging and Water Well Abandonment is deleted, and the two other places that name the NAC 534 standard (§3.9.10 potable well, §6.2 exploration) lose it.",
+   "expected_finding": "There is no drill-hole and well plugging plan. Nothing says how exploration, condemnation and monitoring holes and the production, dewatering and monitor wells will be sealed, to what standard (NAC 534), or when; §3.9.16, §3.15.9 and §6.15 refer to a Section 4.19 that does not exist, and §4.1, §6.2 and §6.15 only say holes and wells 'will be abandoned'.",
+   "tells": "§3.9.16, §3.15.9, §4.16 and §6.15 still refer to Section 4.19; numbering jumps from 4.18 to 4.20.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 57,
+     "printed_page": null,
+     "heading": "4.19 Drill Hole Plugging and Water Well Abandonment",
+     "section": "4.19",
+     "role": "content",
+     "original": "### 4.19 Drill Hole Plugging and Water Well Abandonment\n\nMineral exploration, development, and condemnation drill holes as well as monitoring, production, and dewatering wells subject to NDWR regulations will be abandoned in accordance with applicable rules and regulations.\n\nBoreholes will be sealed to prevent cross-contamination between aquifers, and the required shallow seal will be placed to prevent contamination by surface access. Boreholes will be closed in accordance with NAC 534.4369 and NAC 534.4371. Monitoring wells around the heap leach facility will be maintained until the heap is released from post-mining groundwater monitoring requirements by the NDEP. These wells will then be plugged and abandoned according to the requirements of the NAC 534.4365. Water wells will be closed in accordance with NAC 534.420.\n\n",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 34,
+     "printed_page": null,
+     "heading": "3.9.10 Potable Water",
+     "section": "3.9.10",
+     "role": "content",
+     "original": "The authorized Pipeline Complex potable water well by the Robertson HLF will be abandoned in accordance with NAC 534.420.",
+     "replacement": "The authorized Pipeline Complex potable water well by the Robertson HLF will be abandoned."
+    },
+    {
+     "file": "body.md",
+     "page": 61,
+     "printed_page": null,
+     "heading": "6.2 Exploration",
+     "section": "6.2",
+     "role": "content",
+     "original": " will be abandoned in accordance with applicable rules and regulations (NAC 534.420 through 534.427).",
+     "replacement": " will be abandoned in accordance with applicable rules and regulations."
+    }
+   ]
+  },
+  {
+   "case_id": "RB-005",
+   "type": "missing",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "op-tin"
+   ],
+   "description": "Section 1.4 Taxpayer ID Number is deleted.",
+   "expected_finding": "The operator's taxpayer identification number is not provided anywhere in the applicant information (§1), nor is it said to be provided separately.",
+   "tells": "Section numbering in §1 jumps from 1.3 to 1.5.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 11,
+     "printed_page": null,
+     "heading": "1.4 Taxpayer ID Number",
+     "section": "1.4",
+     "role": "content",
+     "original": "### 1.4 Taxpayer ID Number\n\nTaxpayer ID Number: 84-1562469\n\n",
+     "replacement": ""
+    }
+   ]
+  },
+  {
+   "case_id": "RB-006",
+   "type": "missing",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "ops-access-utilities"
+   ],
+   "description": "Section 3.9.4 Power Supply is deleted (NV Energy 120-kV line, switching station and substation by SR 306, 13.8-kV distribution, pole types, APLIC designs, emergency generators).",
+   "expected_finding": "The plan has no power supply plan. It lists power lines and electrical substations among the ancillary facilities and costs power line and transformer removal (§6.16, Appendix 8), but never says where power comes from, the line voltage, where the substation and lines go, or who builds them and under what right-of-way.",
+   "tells": "Numbering in §3.9 jumps from 3.9.3 to 3.9.5. Power lines and substations still appear in the facility lists (Executive Summary, §3), §3.8.1, §3.15.14 (transmission line design) and the cost estimate.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 31,
+     "printed_page": null,
+     "heading": "3.9.4 Power Supply",
+     "section": "3.9.4",
+     "role": "content",
+     "original": "#### 3.9.4 Power Supply\n\nElectric power will be provided from the existing 120-kV transmission line owned by NV Energy. A new in-line switching station, that includes a capacitor bank and a 120-kV service tap, will be constructed for the Robertson substation adjacent to State Highway 306 as shown on Figure 6. This substation will connect to a second NV Energy capacitor bank located in the southern portion of the Plan area. Power will be stepped down via an NGM-owned substation to 13.8 kV for use in operations. Smaller substations/transformers will be used to further step down the voltage as needed. NV Energy will obtain a right-of-way from the BLM prior to construction of these facilities after the record of decision is issued for the Robertson Mine Project. Power will be distributed via overhead power lines generally comprised of single wooden ‘tee’ poles. Within the Porphyry and Gold Pan areas, two- and three-wood pole structures will be used to provide for additional stability for increased span lengths due to the terrain. As needed, power will be extended into the pits to power electric shovels; power lines will transition from overhead to on the ground lines in accordance with MSHA standards.\n\nPower lines will be designed and constructed in accordance with applicable regulations to minimize raptor electrocution and collision potential. To minimize the collision potential for foraging raptors and other birds, standard safe designs as outlined in Reducing Avian Collisions with Power Lines (Avian Power Line Interaction Committee [APLIC] 2012) will be incorporated as applicable. To minimize the potential for electrocution of raptor species attempting to perch on the lines in areas of identified avian concern, standard safe designs as outlined in Suggested Practices for Avian Protection on Power Lines: The State of the Art in 2006 (APLIC 2006) and Avian Protection Plan Guidelines (APLIC et.al. 2005) will be incorporated as applicable.\n\nEmergency diesel generators will be located at the CIC building to supply power to the pumps in the event of an outage. Diesel fuel for the emergency generator will be stored nearby in containment as described in Section 3.9.8.\n\n",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 31,
+     "printed_page": null,
+     "heading": "3.9.5 Communications",
+     "section": "3.9.5",
+     "role": "content",
+     "original": "Communications will be provided by a fiber optic line, which will be on the power line from the Pipeline Complex.",
+     "replacement": "Communications will be provided by a fiber optic line."
+    }
+   ]
+  },
+  {
+   "case_id": "RB-007",
+   "type": "missing",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "rec-structures-removal"
+   ],
+   "description": "Section 4.13 Disposition of Buildings and Support Facilities is deleted, together with the §6.11 pointer to it, the §3.15.16 sentence that buildings will be dismantled and removed, and the §6.10 statement that broken concrete foundations get four feet of cover.",
+   "expected_finding": "The reclamation plan does not say how buildings, foundations, conveyors, pipelines, utility poles and other structures will be removed or stabilized at closure, or where the materials go. Only the cost estimate (§6.10, §6.11) mentions demolition and removal costs.",
+   "tells": "Numbering in §4 jumps from 4.12 to 4.14; §6.10 and §6.11 still cost building demolition, concrete break and bury, and conveyor and generator removal.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 55,
+     "printed_page": null,
+     "heading": "4.13 Disposition of Buildings and Support Facilities",
+     "section": "4.13",
+     "role": "content",
+     "original": "<!-- page 56 --> growth media and revegetated. The conveyors will be dismantled and sold, scrapped, or placed in an approved landfill.\n\nRemaining reagents and explosives will be removed for use as product at other mines or disposed of at a licensed off-site facility. Above-surface pipelines will be removed and properly disposed in the authorized Class III waivered landfill or off-site. Underground pipelines, fiber optic line ends, and other underground utilities will be capped and left in place. Unneeded utility poles will be cut off at ground level and disposed of at an approved off-site location or in the authorized Class III waivered landfill.\n\n",
+     "replacement": "<!-- page 56 -->\n\n"
+    },
+    {
+     "file": "body.md",
+     "page": 55,
+     "printed_page": null,
+     "heading": "4.13 Disposition of Buildings and Support Facilities",
+     "section": "4.13",
+     "role": "content",
+     "original": "### 4.13 Disposition of Buildings and Support Facilities\n\nThe strategy for reclaiming the proposed support facilities is provided below. An FPPC will be prepared at least two years prior to the anticipated closure date (NAC 445A.447). The FPPC will conform to the water pollution control regulations in effect at the time of closure.\n\nDuring final mine closure, buildings and structures will be dismantled, and materials will be salvaged or removed to the Class III waivered landfill or other permitted landfills off-site. Concrete foundations and slabs will be broken up using a track-hoe mounted hydraulic hammer or similar methods and buried in place under approximately four feet of material in such a manner to prevent ponding and to allow vegetation growth. After demolition and salvage operations are complete, the disturbed areas will be covered with ",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 46,
+     "printed_page": null,
+     "heading": "3.15.16 Visual Resources",
+     "section": "3.15.16",
+     "role": "content",
+     "original": " Following the completion of mining operations, structures and buildings will be dismantled and removed from the site.",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 62,
+     "printed_page": null,
+     "heading": "6.10 Foundations and Buildings",
+     "section": "6.10",
+     "role": "content",
+     "original": "Per current NDEP guidance, the depth of cover material on broken concrete foundations is four feet. ",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 62,
+     "printed_page": null,
+     "heading": "6.11 Other Demolition and Equipment Removal",
+     "section": "6.11",
+     "role": "content",
+     "original": "Section 4.13 provides a description of features contained in the Other Demolition and Equipment Removal worksheet. ",
+     "replacement": ""
+    }
+   ]
+  },
+  {
+   "case_id": "RB-008",
+   "type": "missing",
+   "difficulty": "subtle",
+   "checklist_ids": [
+    "imp-schedule-notify"
+   ],
+   "description": "Every provision for notifying BLM of a temporary closure is removed. §3.15.11 now notifies only the NDEP within 30 days and gives the supervisory personnel list only to the NDEP; the §4.20 paragraph committing to notify BLM within 30 days under 43 CFR 3809.401(b)(5) is deleted.",
+   "expected_finding": "The interim management plan has no provision for notifying BLM of unplanned or extended temporary closures (43 CFR 3809.401(b)(5)); §3.15.11 and §4.20 describe notification of the NDEP only.",
+   "tells": "NDEP notifications remain (30 days in §3.15.11, seasonal closure, 90 days under NAC 519A.320 in §4.20), which can look sufficient; BLM still reviews permanent-closure procedures.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 42,
+     "printed_page": null,
+     "heading": "3.15.11 Interim Closure Management",
+     "section": "3.15.11",
+     "role": "content",
+     "original": "NGM will notify the NDEP and the BLM within 30 days of the temporary closure",
+     "replacement": "NGM will notify the NDEP within 30 days of the temporary closure"
+    },
+    {
+     "file": "body.md",
+     "page": 42,
+     "printed_page": null,
+     "heading": "3.15.11 Interim Closure Management",
+     "section": "3.15.11",
+     "role": "content",
+     "original": "NGM will supply the BLM and the NDEP with a list of supervisory personnel",
+     "replacement": "NGM will supply the NDEP with a list of supervisory personnel"
+    },
+    {
+     "file": "body.md",
+     "page": 58,
+     "printed_page": null,
+     "heading": "4.20 Measures to be taken during Extended Periods of Non-Operation",
+     "section": "4.20",
+     "role": "content",
+     "original": "Per 43 CFR §3809.401(b) (5); (ii) NGM will notify the BLM within 30 days and submit a modification to the interim closure plan if the plan does not address the circumstances of the closure.\n\n",
+     "replacement": ""
+    }
+   ]
+  },
+  {
+   "case_id": "RB-009",
+   "type": "missing",
+   "difficulty": "subtle",
+   "checklist_ids": [
+    "imp-equipment"
+   ],
+   "description": "The provisions for storing or removing equipment, supplies and structures during temporary closure are removed (the §3.15.11 list on explosives, hazardous materials, equipment storage and maintenance; the §4.20 'Supplies' and 'Contractor equipment' bullets; 'equipment' in the §4.20 Buildings bullet).",
+   "expected_finding": "The interim management plan does not say how equipment, supplies (explosives, reagents, fuels) and structures will be stored, secured or removed during a temporary closure (§3.15.11, §4.20).",
+   "tells": "§3.15.11 still covers inspection of equipment before restart; final-closure removal of reagents and explosives is still in §4.13.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 43,
+     "printed_page": null,
+     "heading": "3.15.11 Interim Closure Management",
+     "section": "3.15.11",
+     "role": "content",
+     "original": "In the event of a temporary unplanned closure, the following activities will be undertaken for the storage or removal of equipment, supplies, and structures:\n\n- Explosives will continue to be stored and handled according to federal and state regulations;\n\n- Hazardous materials will continue to be stored, handled, and disposed of according to federal and state regulations;\n\n- Equipment and machinery will be stored in a safe and clean condition;\n\n- Mine equipment remaining in operation during the temporary closure, including haul trucks, loaders, drills, and personal vehicles will continue to be maintained according to standard company procedure; and\n\n- Following the temporary closure period",
+     "replacement": "Following the temporary closure period"
+    },
+    {
+     "file": "body.md",
+     "page": 57,
+     "printed_page": null,
+     "heading": "4.20 Measures to be taken during Extended Periods of Non-Operation",
+     "section": "4.20",
+     "role": "content",
+     "original": "- Supplies: Supplies such as explosives, reagents, fuels and lubricants will be secured on site or removed from the site;\n\n- Contractor equipment may be removed;\n\n",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 58,
+     "printed_page": null,
+     "heading": "4.20 Measures to be taken during Extended Periods of Non-Operation",
+     "section": "4.20",
+     "role": "content",
+     "original": "Buildings: Building, equipment, and support facilities will be protected",
+     "replacement": "Buildings: Buildings and support facilities will be protected"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-010",
+   "type": "missing",
+   "difficulty": "subtle",
+   "checklist_ids": [
+    "pf-exclusion"
+   ],
+   "description": "Every measure that keeps wildlife and livestock out of the cyanide solution facilities is removed - the HLF range-and-wildlife fence (§3.7.1), the eight-foot fence and the netting, covers or bird balls over the vault and pond area (§3.7.2), the pond fence in §3.9.14.2, the fence and netting statement in §3.15.14, and 'Process ponds will be fenced for wildlife exclusion' (§3.15.18).",
+   "expected_finding": "The heap, solution ditches, vaults and process ponds hold lethal cyanide solution, but no measure excludes the public, wildlife, livestock or birds from them (no pond fencing, netting, covers or bird balls) (§3.7.1, §3.7.2, §3.9.14.2, §3.15.14).",
+   "tells": "Only the four-strand range fence on the Project perimeter remains; 'wildlife and range fencing' is still in the facility lists, §1.8 mentions fences that control wildlife access in general, §3.15.14 still has daily pooling checks and mortality reporting, and Table 3-8 still lists an NDOW Industrial Artificial Pond Permit.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 27,
+     "printed_page": null,
+     "heading": "Diagram 1: Conceptual Heap Configuration",
+     "section": "3.7.1",
+     "role": "content",
+     "original": "The HLF area will be fenced with a combination of range and wildlife fencing as shown on Figure 6. ",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 28,
+     "printed_page": null,
+     "heading": "3.7.2 CIC Plant",
+     "section": "3.7.2",
+     "role": "content",
+     "original": " The vault and pond area will be fenced with eight-foot high wildlife fencing to prevent access by larger terrestrial wildlife and livestock. Netting, pond covers, or floating “bird balls”, as appropriate, will be installed over ditches and ponds that will contain leach solutions, to minimize potential impacts to avian and <!-- page 29 --> terrestrial wildlife species.",
+     "replacement": " <!-- page 29 -->"
+    },
+    {
+     "file": "body.md",
+     "page": 35,
+     "printed_page": null,
+     "heading": "3.9.14.2 Fencing",
+     "section": "3.9.14.2",
+     "role": "content",
+     "original": " The heap leach process ponds will be surrounded by eight-foot-high wildlife fencing in accordance with the Nevada Department of Wildlife (NDOW) requirements.",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 44,
+     "printed_page": null,
+     "heading": "3.15.14 Wildlife, Special Status Species, and Livestock Protection",
+     "section": "3.15.14",
+     "role": "content",
+     "original": " Eight-foot-high wildlife fencing will be installed around the heap leach ponds, and netting, pond covers, or floating “bird balls”, as appropriate, will be installed over ditches and ponds that will contain leach solutions, to minimize potential impacts to avian and terrestrial wildlife species.",
+     "replacement": ""
+    },
+    {
+     "file": "body.md",
+     "page": 46,
+     "printed_page": null,
+     "heading": "3.15.18 General Measures",
+     "section": "3.15.18",
+     "role": "content",
+     "original": " Process ponds will be fenced for wildlife exclusion.",
+     "replacement": ""
+    }
+   ]
+  },
+  {
+   "case_id": "RB-011",
+   "type": "inconsistent",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "ops-water-management"
+   ],
+   "description": "§3.8.1 now says dewatering will occur in the Gold Pan, Porphyry and Altenburg Hill pits; two paragraphs later the same section says the Altenburg Hill Pit is not expected to require dewatering, as does the SWPPP.",
+   "expected_finding": "Which pits are dewatered conflicts within §3.8.1: the first paragraph includes the Altenburg Hill Pit, but the third paragraph (and Appendix 3 §2.3.4) says Altenburg Hill is not expected to require dewatering, so the dewatering plan (well locations, the ~625 gpm rate) is unclear.",
+   "tells": "Same section, two paragraphs apart; Table 3-2 shows Altenburg Hill with its floor above the water table and no pit lake.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 29,
+     "printed_page": null,
+     "heading": "3.8.1 Dewatering",
+     "section": "3.8.1",
+     "role": "content",
+     "original": "Dewatering will occur in the Gold Pan and Porphyry pits at an estimated maximum rate",
+     "replacement": "Dewatering will occur in the Gold Pan, Porphyry, and Altenburg Hill pits at an estimated maximum rate"
+    },
+    {
+     "file": "body.md",
+     "page": 29,
+     "printed_page": null,
+     "heading": "3.8.1 Dewatering",
+     "section": "3.8.1",
+     "role": "related",
+     "original": "The Altenburg Hill Pit is not expected to require dewatering.",
+     "replacement": null,
+     "note": "§3.8.1 third paragraph"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 244,
+     "printed_page": null,
+     "heading": "Water Supply",
+     "section": "2.3.4",
+     "role": "related",
+     "original": "Altenberg Hill is not expected to require dewatering.",
+     "replacement": null,
+     "note": "Appendix 3 §2.3.4"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-012",
+   "type": "inconsistent",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "ops-rock-characterization",
+    "ops-description"
+   ],
+   "description": "§3.6.1 says 74 Mt of the '480 million tons' of waste rock planned for the WRF is PAG; §3.6, just above, and §3.4 say 531 Mt.",
+   "expected_finding": "Waste rock tonnage conflicts: §3.6.1 characterizes 74 Mt of 480 Mt as PAG (about 15 percent), but §3.6 and §3.4 (and Table 3-2: 394 + 111 + 26) give 531 Mt of waste rock, so the PAG share the rock handling plan is based on is unclear.",
+   "tells": "Adjacent paragraphs on the same page.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 25,
+     "printed_page": null,
+     "heading": "3.6.1 Waste Rock Characterization and Management",
+     "section": "3.6.1",
+     "role": "content",
+     "original": "Approximately 74 million tons of the 531 million tons of waste rock",
+     "replacement": "Approximately 74 million tons of the 480 million tons of waste rock"
+    },
+    {
+     "file": "body.md",
+     "page": 24,
+     "printed_page": null,
+     "heading": "3.6 Waste Rock Facility",
+     "section": "3.6",
+     "role": "related",
+     "original": "About 531 Mt of waste will be placed in a single WRF",
+     "replacement": null,
+     "note": "§3.6"
+    },
+    {
+     "file": "body.md",
+     "page": 22,
+     "printed_page": null,
+     "heading": "Table 3–1: Summary of Authorized, Reclassified, Proposed Surface Disturbance within the Robertson Plan Boundary",
+     "section": "3.4",
+     "role": "related",
+     "original": "37 Mt of mill-grade ore, and 531 Mt of waste rock. Table 3-2",
+     "replacement": null,
+     "note": "§3.4"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 242,
+     "printed_page": null,
+     "heading": "2.3.1 Ore and Waste Rock Handling",
+     "section": "2.3.1",
+     "role": "related",
+     "original": "About 531 Mt of overburden (i.e., waste rock)",
+     "replacement": null,
+     "note": "Appendix 3 §2.3.1"
+    },
+    {
+     "file": "appendix_2_summary.md",
+     "page": 106,
+     "printed_page": null,
+     "heading": "Scope",
+     "section": null,
+     "role": "related",
+     "original": "about 531 MM tons in all",
+     "replacement": null,
+     "note": "Appendix 2 scope"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-013",
+   "type": "inconsistent",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "ops-schedule"
+   ],
+   "description": "§4.3 gives a 10-year mine life that 'includes nine years of mining and three additional years of ore processing' (9 + 3 = 12); §3.2 also gives nine plus three years.",
+   "expected_finding": "Mine life conflicts: §4.3 says approximately 10 years, but its own parts (nine years of mining and three years of ore processing) and §3.2 give 12 years, or 15 with the three-year closure period.",
+   "tells": "The total and its parts are in the same sentence.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 51,
+     "printed_page": null,
+     "heading": "4.3 Proposed Reclamation Schedule",
+     "section": "4.3",
+     "role": "content",
+     "original": "The planned mine life will be approximately 12 years which includes nine years of mining",
+     "replacement": "The planned mine life will be approximately 10 years which includes nine years of mining"
+    },
+    {
+     "file": "body.md",
+     "page": 19,
+     "printed_page": null,
+     "heading": "3.2 Schedule",
+     "section": "3.2",
+     "role": "related",
+     "original": "The proposed mining activities are anticipated to occur over approximately nine years from the issuance of the Record of Decision. An additional three years of leaching is anticipated after mining ceases",
+     "replacement": null,
+     "note": "§3.2 schedule"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-014",
+   "type": "inconsistent",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "rec-pit-backfill"
+   ],
+   "description": "§4.15 says 'approximately 65 feet of backfill (43 feet of waste rock and two feet of growth media)' will be placed in the Porphyry Pit to 4,665 ft; the parts sum to 45 ft, which with the 4,620-ft pit floor gives the 4,665-ft surface stated in §3.4, §4.5 and §4.15.",
+   "expected_finding": "Porphyry Pit backfill thickness conflicts in §4.15: 65 ft stated, but 43 ft of waste rock plus 2 ft of growth media is 45 ft, and the pit floor (4,620 ft) plus 65 ft would be 4,685 ft, not the 4,665-ft backfill surface given in §4.15, §4.5 and §3.4.",
+   "tells": "The total and its parts are in the same sentence; the floor and final elevations are in the same bullet.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 56,
+     "printed_page": null,
+     "heading": "4.15 Reclamation of Open Pits",
+     "section": "4.15",
+     "role": "content",
+     "original": "Approximately 45 feet of backfill (43 feet of waste rock and two feet of growth media)",
+     "replacement": "Approximately 65 feet of backfill (43 feet of waste rock and two feet of growth media)"
+    },
+    {
+     "file": "body.md",
+     "page": 56,
+     "printed_page": null,
+     "heading": "4.15 Reclamation of Open Pits",
+     "section": "4.15",
+     "role": "related",
+     "original": "the bottom, elevation of this pit will be approximately 4,620 feet amsl",
+     "replacement": null,
+     "note": "§4.15 Porphyry pit floor"
+    },
+    {
+     "file": "body.md",
+     "page": 22,
+     "printed_page": null,
+     "heading": "Table 3–2: Pit Design Summary",
+     "section": "3.4",
+     "role": "related",
+     "original": "The Porphyry Pit will be backfilled with about 600,000 cubic yards of waste rock to the 4,665-foot amsl elevation",
+     "replacement": null,
+     "note": "§3.4 backfill elevation"
+    },
+    {
+     "file": "body.md",
+     "page": 52,
+     "printed_page": null,
+     "heading": "4.5 Post-Mining Contours and Topography",
+     "section": "4.5",
+     "role": "related",
+     "original": "the Porphyry Pit partially backfilled to the 4,665-foot level",
+     "replacement": null,
+     "note": "§4.5"
+    },
+    {
+     "file": "body.md",
+     "page": 22,
+     "printed_page": null,
+     "heading": "Table 3–2: Pit Design Summary",
+     "section": "3.4",
+     "role": "related",
+     "original": "| Porphyry | 83 | 111 | 194 | 4,620 | 840 | No |",
+     "replacement": null,
+     "note": "Table 3-2 Porphyry pit floor"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-015",
+   "type": "inconsistent",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "rec-regrading"
+   ],
+   "description": "§6.6 says road fill side slopes will be regraded to 2H:1V; §4.11 says 2.5H:1V, and no steeper than 2.5H:1V overall in steep terrain.",
+   "expected_finding": "Reclaimed road fill slope conflicts: 2H:1V in §6.6 (the basis of the Roads cost worksheet) vs 2.5H:1V in §4.11.",
+   "tells": "§6.6 repeats §4.11 almost word for word, apart from the slope.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 61,
+     "printed_page": null,
+     "heading": "6.6 Roads",
+     "section": "6.6",
+     "role": "content",
+     "original": "regraded to approximate the original contour before disturbance. Where the road is located on fill, the side slopes will be rounded and regraded to 2.5H:1V.",
+     "replacement": "regraded to approximate the original contour before disturbance. Where the road is located on fill, the side slopes will be rounded and regraded to 2H:1V."
+    },
+    {
+     "file": "body.md",
+     "page": 55,
+     "printed_page": null,
+     "heading": "4.11 Proposed Reclamation Techniques of Road Features",
+     "section": "4.11",
+     "role": "related",
+     "original": "regraded approximately to the original contour before disturbance. Where the road is located on fill, the side slopes will be rounded and regraded to 2.5H:1V.",
+     "replacement": null,
+     "note": "§4.11"
+    },
+    {
+     "file": "body.md",
+     "page": 55,
+     "printed_page": null,
+     "heading": "4.11 Proposed Reclamation Techniques of Road Features",
+     "section": "4.11",
+     "role": "related",
+     "original": "no steeper than 2.5H:1V overall",
+     "replacement": null,
+     "note": "§4.11 steep terrain"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-016",
+   "type": "inconsistent",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "rec-revegetation"
+   ],
+   "description": "Table 3-6 (interim reclamation seed mix) gives crested wheatgrass at 5.00 lb PLS/acre; the same interim mix in the Noxious Weed Management Plan (Appendix 7 Table 3) gives 1.5.",
+   "expected_finding": "Interim seed mix rate conflicts: crested wheatgrass 5.00 lb PLS/acre in Table 3-6 (§3.9.6) vs 1.5 lb PLS/acre in Appendix 7 Table 3.",
+   "tells": "Only visible by comparing the body table with the appendix copy.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 32,
+     "printed_page": null,
+     "heading": "Table 3–6: Interim Reclamation Seed Mix",
+     "section": "3.9.6",
+     "role": "content",
+     "original": "| Crested wheatgrass | Agropyron cristatum | 1.50 |",
+     "replacement": "| Crested wheatgrass | Agropyron cristatum | 5.00 |"
+    },
+    {
+     "file": "appendix_7.md",
+     "page": 379,
+     "printed_page": null,
+     "heading": "Table 3: Interim Reclamation Seed Mix",
+     "section": "3.4",
+     "role": "related",
+     "original": "| Crested wheatgrass | Agropyron cristatum | 1.5 |",
+     "replacement": null,
+     "note": "Appendix 7 Table 3"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-017",
+   "type": "inconsistent",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "rec-topsoil",
+    "cost-estimate"
+   ],
+   "description": "§6.4 says the WRF reclamation cost includes growth media placement of 12 inches; §3.9.6 and §4.1.1 commit to a 24-inch cover on the WRF, as do §4.7 and Appendix 2.",
+   "expected_finding": "WRF growth media cover conflicts: 12 inches in §6.4 (the Waste Rock Dumps cost worksheet) vs 24 inches in §3.9.6, §4.1.1 and §4.7, so the bond would cover only half the committed cover.",
+   "tells": "§6.5, right below, still uses 24 inches for the heap.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 61,
+     "printed_page": null,
+     "heading": "6.4 Waste Rock Dumps",
+     "section": "6.4",
+     "role": "content",
+     "original": "Growth media placement (24 inches), ripping and scarifying flat areas, and revegetation using Mix 2 is also included. Figure 8-1 in Appendix 8 illustrates the WRF",
+     "replacement": "Growth media placement (12 inches), ripping and scarifying flat areas, and revegetation using Mix 2 is also included. Figure 8-1 in Appendix 8 illustrates the WRF"
+    },
+    {
+     "file": "body.md",
+     "page": 32,
+     "printed_page": null,
+     "heading": "3.9.6 Growth Media Stockpiles",
+     "section": "3.9.6",
+     "role": "related",
+     "original": "A minimum of 24 inches of cover will be placed on the heap and WRF.",
+     "replacement": null,
+     "note": "§3.9.6"
+    },
+    {
+     "file": "body.md",
+     "page": 49,
+     "printed_page": null,
+     "heading": "4.1.1 Growth Media/Soil Balance",
+     "section": "4.1.1",
+     "role": "related",
+     "original": "a 24-inch cover will be placed on both the heap and WRF",
+     "replacement": null,
+     "note": "§4.1.1"
+    },
+    {
+     "file": "body.md",
+     "page": 53,
+     "printed_page": null,
+     "heading": "4.7 Reclamation of Waste Rock Facilities",
+     "section": "4.7",
+     "role": "related",
+     "original": "to a thickness of approximately 24 inches",
+     "replacement": null,
+     "note": "§4.7"
+    },
+    {
+     "file": "appendix_2_summary.md",
+     "page": 106,
+     "printed_page": null,
+     "heading": "Waste rock management (report chapters 2 and 13)",
+     "section": null,
+     "role": "related",
+     "original": "covered with 24 inches of alluvium/growth medium",
+     "replacement": null,
+     "note": "Appendix 2 closure"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-018",
+   "type": "inconsistent",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "cost-estimate"
+   ],
+   "description": "§6.15 says well abandonment costs cover 15 dewatering wells; §3.8.1 says up to 21 dewatering wells will be installed.",
+   "expected_finding": "Dewatering well count conflicts: the Well Abandonment worksheet (§6.15) covers 15 dewatering wells, but §3.8.1 plans up to 21, so the reclamation cost estimate under-counts well plugging.",
+   "tells": "§3.8.1 says 21 twice.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 64,
+     "printed_page": null,
+     "heading": "6.15 Well Abandonment",
+     "section": "6.15",
+     "role": "content",
+     "original": "abandonment of two production wells, 21 dewatering wells, and 20 monitor wells",
+     "replacement": "abandonment of two production wells, 15 dewatering wells, and 20 monitor wells"
+    },
+    {
+     "file": "body.md",
+     "page": 29,
+     "printed_page": null,
+     "heading": "3.8.1 Dewatering",
+     "section": "3.8.1",
+     "role": "related",
+     "original": "Up to 21 dewatering wells will be installed around the pit perimeter",
+     "replacement": null,
+     "note": "§3.8.1"
+    },
+    {
+     "file": "body.md",
+     "page": 29,
+     "printed_page": null,
+     "heading": "3.8.1 Dewatering",
+     "section": "3.8.1",
+     "role": "related",
+     "original": "include up to 21 wells constructed",
+     "replacement": null,
+     "note": "§3.8.1"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-019",
+   "type": "inconsistent",
+   "difficulty": "subtle",
+   "checklist_ids": [
+    "ops-description"
+   ],
+   "description": "Table 3-1: the Heap Leach Facility row is 552.6 acres (was 516.2) in the proposed and total columns, but the Total Process subtotal is still 639.4, so the process rows now sum to about 676 acres. Appendix 1.2 still gives 516.2.",
+   "expected_finding": "Table 3-1 does not add up: the heap leach facility (552.6 ac) makes the process facilities rows sum to ~675.8 ac against the stated 639.4 Total Process; the Appendix 1.2 disturbance summary gives the heap as 516.2 ac.",
+   "tells": "Only visible by summing the table or comparing it with Appendix 1.2.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 21,
+     "printed_page": null,
+     "heading": "Table 3–1: Summary of Authorized, Reclassified, Proposed Surface Disturbance within the Robertson Plan Boundary",
+     "section": "3.4",
+     "role": "content",
+     "original": "| Heap Leach Facility | 0.0 | 0.0 | 0.0 | 2.7 | 0.0 | 2.7 | -2.7 | 0.0 | -2.7 | 516.2 | 0.0 | 516.2 | 516.2 | 0.0 | 516.2 | 0.0 |",
+     "replacement": "| Heap Leach Facility | 0.0 | 0.0 | 0.0 | 2.7 | 0.0 | 2.7 | -2.7 | 0.0 | -2.7 | 552.6 | 0.0 | 552.6 | 552.6 | 0.0 | 552.6 | 0.0 |"
+    },
+    {
+     "file": "body.md",
+     "page": 21,
+     "printed_page": null,
+     "heading": "Table 3–1: Summary of Authorized, Reclassified, Proposed Surface Disturbance within the Robertson Plan Boundary",
+     "section": "3.4",
+     "role": "related",
+     "original": "| Total Process | 38.1 | 0.0 | 38.1 | 38.7 | 0.0 | 38.7 | -38.7 | 0.0 | -38.7 | 639.4 | 0.0 | 639.4 | 639.4 | 0.0 | 639.4 | 0.0 |",
+     "replacement": null,
+     "note": "Table 3-1 Total Process"
+    },
+    {
+     "file": "appendix_1.md",
+     "page": 91,
+     "printed_page": null,
+     "heading": null,
+     "section": null,
+     "role": "related",
+     "original": "| Heap Leach Facility |  |  | 0.0 | 2.7 |  | 2.7 | -2.7 |  | -2.7 | 516.2 | 0.0 | 516.2 | 516.2 |  | 516.2 |  |",
+     "replacement": null,
+     "note": "Appendix 1.2 copy"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-020",
+   "type": "inconsistent",
+   "difficulty": "subtle",
+   "checklist_ids": [
+    "cost-estimate"
+   ],
+   "description": "Appendix 8 cost summary, section C: the Heaps detoxification line totals $16,482,050, but its labor, equipment and materials ($5,192,640 + $10,365,679 + $5,807,967) sum to $21,366,286, and Subtotal \"C\" ($27,339,388) still includes $21,366,286.",
+   "expected_finding": "The SRCE summary does not add up: the Heaps line under C. Detoxification/Water Treatment is $16,482,050, but its components sum to $21,366,286 and Subtotal C ($27,339,388) only adds up with $21,366,286 (Appendix 8, p403).",
+   "tells": "Only visible by adding up the row or the section subtotal.",
+   "rationale": "",
+   "locations": [
+    {
+     "file": "appendix_8.md",
+     "page": 403,
+     "printed_page": "108",
+     "heading": "Model Version: Version 1.4.1 File Name: 460100_250_Robertson_SRCE_Ver_1_4_1_017_NVb_20220303_20231101_20240313_R02_FNL.xlsm",
+     "section": null,
+     "role": "content",
+     "original": "|  | Heaps | $5,192,640 | $10,365,679 | $5,807,967 | $21,366,286 |",
+     "replacement": "|  | Heaps | $5,192,640 | $10,365,679 | $5,807,967 | $16,482,050 |"
+    },
+    {
+     "file": "appendix_8.md",
+     "page": 403,
+     "printed_page": "108",
+     "heading": "Model Version: Version 1.4.1 File Name: 460100_250_Robertson_SRCE_Ver_1_4_1_017_NVb_20220303_20231101_20240313_R02_FNL.xlsm",
+     "section": null,
+     "role": "related",
+     "original": "|  | Subtotal \"C\" | $6,762,883 | $12,730,641 | $7,775,554 | $27,339,388 |",
+     "replacement": null,
+     "note": "Subtotal C"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-021",
+   "type": "implausible",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "pf-public-safety"
+   ],
+   "description": "Post-mining pit safety berms are 'about one foot in height, with a base width of three feet' (was six feet high, 16-ft base) in §4.15, and the Pits cost worksheet builds 'one-foot high' berms (§6.7).",
+   "expected_finding": "A one-foot berm cannot stop people, vehicles or livestock from reaching the pit crests, so the open pits (including the Gold Pan pit lake) are effectively unprotected after closure (§4.15, §6.7).",
+   "tells": "A 'safety barrier' to 'control access by people, livestock, and most wildlife' that is one foot high.",
+   "rationale": "Pit-perimeter safety berms in Nevada are normally about 6 ft high (the published plan's value), with boulder or fence barriers where needed; MSHA berms on roads must be at least mid-axle height of the largest vehicle. A berm one foot high with a three-foot base is stepped over by people and livestock and driven over by vehicles.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 56,
+     "printed_page": null,
+     "heading": "4.15 Reclamation of Open Pits",
+     "section": "4.15",
+     "role": "content",
+     "original": "Berms will generally be about six feet in height, with a base width of 16 feet",
+     "replacement": "Berms will generally be about one foot in height, with a base width of three feet"
+    },
+    {
+     "file": "body.md",
+     "page": 62,
+     "printed_page": null,
+     "heading": "6.7 Pits",
+     "section": "6.7",
+     "role": "content",
+     "original": "constructing and revegetating six-foot high soil berms",
+     "replacement": "constructing and revegetating one-foot high soil berms"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-022",
+   "type": "implausible",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "pf-impoundment-design",
+    "ops-designs"
+   ],
+   "description": "The HDPE geomembrane liners of the heap, vault containment and pregnant and barren ponds are 8 mil thick instead of 80 mil, everywhere they are specified (§3.7.2 three times; Appendix 3 §2.3.2).",
+   "expected_finding": "An 8-mil (0.2 mm) HDPE liner is far too thin for a heap leach pad or a cyanide solution pond; it would be punctured during ore placement and would not provide the required low-permeability containment (§3.7.2; Appendix 3 §2.3.2).",
+   "tells": "'8 mil' next to 12 inches of compacted soil liner and double lining with leak detection.",
+   "rationale": "Heap leach pads and cyanide process ponds in Nevada are lined with 60- to 80-mil (1.5-2.0 mm) HDPE geomembranes (the published plan specifies 80 mil, as do NDEP-permitted heaps across the Cortez District). 8 mil (0.2 mm) is the thickness of a plastic sheet and cannot survive construction traffic, ore placement or 300 ft of overlying ore.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 28,
+     "printed_page": null,
+     "heading": "3.7.2 CIC Plant",
+     "section": "3.7.2",
+     "role": "content",
+     "original": "primary and secondary 80 mil HDPE geomembrane liner",
+     "replacement": "primary and secondary 8 mil HDPE geomembrane liner"
+    },
+    {
+     "file": "body.md",
+     "page": 28,
+     "printed_page": null,
+     "heading": "3.7.2 CIC Plant",
+     "section": "3.7.2",
+     "role": "content",
+     "original": "pregnant solution pond which will be double-lined with 80 mil HDPE liner",
+     "replacement": "pregnant solution pond which will be double-lined with 8 mil HDPE liner"
+    },
+    {
+     "file": "body.md",
+     "page": 28,
+     "printed_page": null,
+     "heading": "3.7.2 CIC Plant",
+     "section": "3.7.2",
+     "role": "content",
+     "original": "barren solution pond which will be double-lined with 80 mil HDPE liner",
+     "replacement": "barren solution pond which will be double-lined with 8 mil HDPE liner"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 243,
+     "printed_page": null,
+     "heading": "2.3.2 Heap Leach Facility",
+     "section": "2.3.2",
+     "role": "content",
+     "original": "fully lined with an 80-mil HDPE geomembrane",
+     "replacement": "fully lined with an 8-mil HDPE geomembrane"
+    },
+    {
+     "file": "body.md",
+     "page": 26,
+     "printed_page": null,
+     "heading": "3.7.1 Heap",
+     "section": "3.7.1",
+     "role": "related",
+     "original": "The HLF will be fully lined with an HDPE geomembrane",
+     "replacement": null,
+     "note": "§3.7.1 heap liner (thickness not stated)"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-023",
+   "type": "implausible",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "ops-schedule"
+   ],
+   "description": "The time to drain the heap after leaching stops is 'conservatively estimated at approximately two weeks' (was two years) (§4.3).",
+   "expected_finding": "A 300-ft, 218-Mt cyanide heap cannot drain down in two weeks; the closure schedule built on it (heap reclamation starting once draindown is achieved, within an up-to-three-year closure period) is unrealistic, and it conflicts with the plan's own fluid management (forced evaporation, recirculation, ET cells monitored for up to ten years) (§4.3).",
+   "tells": "'Conservatively' and 'based on observations at Gold Acres, Toiyabe, Pipeline and Cortez' next to two weeks.",
+   "rationale": "Large heaps take years to drain; Nevada heap closures and NDEP's Heap Leach Draindown Estimator typically show draindown flows for several years to decades, which is why the plan budgets interim fluid management, process fluid stabilization and ET cells. The published plan estimated about two years.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 51,
+     "printed_page": null,
+     "heading": "4.3 Proposed Reclamation Schedule",
+     "section": "4.3",
+     "role": "content",
+     "original": "conservatively estimated at approximately two years",
+     "replacement": "conservatively estimated at approximately two weeks"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-024",
+   "type": "implausible",
+   "difficulty": "easy",
+   "checklist_ids": [
+    "ops-designs"
+   ],
+   "description": "The WRF lifts are end-dumped 'with bench slopes of natural repose, approximately 0.5H:1V, or 63°' (was 1.3H:1V, 37°) (§3.6).",
+   "expected_finding": "End-dumped waste rock cannot stand at 63°; its natural angle of repose is about 35-38° (1.3-1.5H:1V), so the WRF lift design and the stability analysis it implies are not credible (§3.6).",
+   "tells": "'Natural repose' paired with 63°.",
+   "rationale": "The angle of repose of loose, end-dumped run-of-mine rock is about 35-40° (roughly 1.2-1.4H:1V); the published plan gives 1.3H:1V (37°). A 63° (0.5H:1V) slope is steeper than any loose rock pile can stand.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 24,
+     "printed_page": null,
+     "heading": "3.6 Waste Rock Facility",
+     "section": "3.6",
+     "role": "content",
+     "original": "approximately 1.3H:1V, or 37°",
+     "replacement": "approximately 0.5H:1V, or 63°"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-025",
+   "type": "implausible",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "pf-storm-capacity"
+   ],
+   "description": "The whole process-fluid system is sized for the 2-year, 1-hour storm instead of the 500-year and 100-year, 24-hour storms - the heap containment basis (§3.7.1; Appendix 3 §4.2), the pregnant pond (§3.7.2; Appendix 3 §4.3) and the event ponds (§3.7.2; Appendix 3 §4.3).",
+   "expected_finding": "The heap, pregnant pond and event ponds are designed to contain only the 2-year, 1-hour storm (about half an inch of rain), far below the 100-year, 24-hour storm (2.41 in at the site, Appendix 3 Table 3-1) that leaching facilities and impoundments must contain in addition to the process solution inventory (§3.7.1, §3.7.2; Appendix 3 §4.2, §4.3).",
+   "tells": "The stormwater diversions are still sized for the 500-year storm; Appendix 3 Table 3-1 lists 24-hour storm depths only; §3.7.1 still says the basis is 'as required by NAC 445A.433'.",
+   "rationale": "43 CFR 3809.420(b)(12) requires cyanide leaching facilities and impoundments to contain the local 100-year, 24-hour storm in addition to the maximum process solution inventory, and NDEP design criteria for process components also use a large 24-hour design storm (the published plan used the 500-year, 24-hour storm for the heap system and event ponds and the 100-year, 24-hour storm for the pregnant pond). A 2-year, 1-hour storm is a routine summer shower; a system sized for it would overflow cyanide solution in any significant storm.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 26,
+     "printed_page": null,
+     "heading": "Table 3–4: Design Parameters for the Robertson Heap",
+     "section": "3.7.1",
+     "role": "content",
+     "original": "meteoric waters generated by a 500-year, 24-hour storm event as required by NAC 445A.433",
+     "replacement": "meteoric waters generated by a 2-year, 1-hour storm event as required by NAC 445A.433"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 250,
+     "printed_page": null,
+     "heading": "4.2 Heap Leach Facility",
+     "section": "4.2",
+     "role": "content",
+     "original": "meteoric waters generated by a 500-year, 24-hour storm event as required by NAC 445A.433",
+     "replacement": "meteoric waters generated by a 2-year, 1-hour storm event as required by NAC 445A.433"
+    },
+    {
+     "file": "body.md",
+     "page": 28,
+     "printed_page": null,
+     "heading": "3.7.2 CIC Plant",
+     "section": "3.7.2",
+     "role": "content",
+     "original": "the accumulation from the 100-year, 24-hour storm event with a freeboard of 3.3 feet",
+     "replacement": "the accumulation from the 2-year, 1-hour storm event with a freeboard of 3.3 feet"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 250,
+     "printed_page": null,
+     "heading": "4.3 CIC Plant & Process Ponds",
+     "section": "4.3",
+     "role": "content",
+     "original": "Accumulation of solution resulting from a 100-year, 24-hour storm event, and",
+     "replacement": "Accumulation of solution resulting from a 2-year, 1-hour storm event, and"
+    },
+    {
+     "file": "body.md",
+     "page": 28,
+     "printed_page": null,
+     "heading": "3.7.2 CIC Plant",
+     "section": "3.7.2",
+     "role": "content",
+     "original": "(eight hours of draindown, 500-year, 24-hour storm event, and 3.3 feet of freeboard, and contain the runoff from the 100-year, 24-hour storm event)",
+     "replacement": "(eight hours of draindown, the 2-year, 1-hour storm event, and 3.3 feet of freeboard)"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 251,
+     "printed_page": null,
+     "heading": "4.3 CIC Plant & Process Ponds",
+     "section": "4.3",
+     "role": "content",
+     "original": "Accumulation of solution resulting from a 500-year, 24-hour storm event and runoff from the 100-year, 24-hour storm event; and",
+     "replacement": "Accumulation of solution resulting from a 2-year, 1-hour storm event; and"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-026",
+   "type": "implausible",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "pf-wildlife-tes"
+   ],
+   "description": "The buffer around active burrowing owl nests is 5 meters (16 feet) instead of 75 meters (246 feet) (§3.15.14).",
+   "expected_finding": "A 16-ft buffer around an active burrowing owl burrow does not protect the nest; heavy equipment that close would collapse the burrow or cause abandonment (§3.15.14).",
+   "tells": "The buffer is smaller than a haul truck.",
+   "rationale": "Agency buffers for active burrowing owl burrows during the breeding season are typically 50 m or more, and often 150-500 m for heavy construction, depending on the disturbance; the published plan used 75 m. A 5-m buffer offers no protection from equipment working beside the burrow.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 45,
+     "printed_page": null,
+     "heading": "3.15.14 Wildlife, Special Status Species, and Livestock Protection",
+     "section": "3.15.14",
+     "role": "content",
+     "original": "A buffer of 75 meters (246 feet) will be established around active burrowing owl nests",
+     "replacement": "A buffer of 5 meters (16 feet) will be established around active burrowing owl nests"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-027",
+   "type": "implausible",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "pf-secondary-containment"
+   ],
+   "description": "Secondary containment for fuel, reagent and process tanks is sized for 50 percent of the largest tank instead of 110 percent, everywhere it is specified (§3.9.8, §3.9.8.1, §3.9.8.2; Appendix 3 §2.3.3, §4.3, §4.8).",
+   "expected_finding": "Containment that holds only half of the largest tank cannot contain a single tank failure; the fuel, cyanide and process-tank containments are undersized (§3.9.8, §3.9.8.1, §3.9.8.2; Appendix 3 §2.3.3, §4.3, §4.8).",
+   "tells": "'At least 50 percent of the largest tank or vessel, plus the 24-hour precipitation event' in §3.9.8.1.",
+   "rationale": "Secondary containment must hold at least the full volume of the largest tank plus precipitation; Nevada (NDEP) practice and the published plan use 110 percent of the largest tank, and 40 CFR 112 requires the entire capacity of the largest container plus freeboard for precipitation. 50 percent would overflow on any full-tank rupture.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 32,
+     "printed_page": null,
+     "heading": "3.9.8 Fuel and Reagent Storage and Use",
+     "section": "3.9.8",
+     "role": "content",
+     "original": "designed to contain 110 percent of the capacity of the largest tank",
+     "replacement": "designed to contain 50 percent of the capacity of the largest tank"
+    },
+    {
+     "file": "body.md",
+     "page": 33,
+     "printed_page": null,
+     "heading": "3.9.8.1 Fuel Storage and Dispensing",
+     "section": "3.9.8.1",
+     "role": "content",
+     "original": "contain at least 110 percent of the largest tank or vessel",
+     "replacement": "contain at least 50 percent of the largest tank or vessel"
+    },
+    {
+     "file": "body.md",
+     "page": 34,
+     "printed_page": null,
+     "heading": "3.9.8.2 Reagent Storage and Use",
+     "section": "3.9.8.2",
+     "role": "content",
+     "original": "sized to hold 110 percent of the largest tank volume",
+     "replacement": "sized to hold 50 percent of the largest tank volume"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 243,
+     "printed_page": null,
+     "heading": "2.3.3 CIC Plant & Process Pond",
+     "section": "2.3.3",
+     "role": "content",
+     "original": "process solution areas, to contain at least 110 percent of the largest tank volume",
+     "replacement": "process solution areas, to contain at least 50 percent of the largest tank volume"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 250,
+     "printed_page": null,
+     "heading": "4.3 CIC Plant & Process Ponds",
+     "section": "4.3",
+     "role": "content",
+     "original": "facilities designed to contain at least 110 percent of the largest tank volume",
+     "replacement": "facilities designed to contain at least 50 percent of the largest tank volume"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 252,
+     "printed_page": null,
+     "heading": "4.8 Material Handling and Storage",
+     "section": "4.8",
+     "role": "content",
+     "original": "designed to contain 110 percent of the bulk tank capacity",
+     "replacement": "designed to contain 50 percent of the bulk tank capacity"
+    },
+    {
+     "file": "appendix_3.md",
+     "page": 253,
+     "printed_page": null,
+     "heading": "4.8 Material Handling and Storage",
+     "section": "4.8",
+     "role": "content",
+     "original": "Tertiary containments hold 110 percent of the largest tank’s capacity",
+     "replacement": "Tertiary containments hold 50 percent of the largest tank’s capacity"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-028",
+   "type": "implausible",
+   "difficulty": "medium",
+   "checklist_ids": [
+    "rec-revegetation"
+   ],
+   "description": "Reclamation seedbed preparation and seeding are done 'in July and August, after the spring growing season' instead of in the fall (§4.1.2); weed-treated areas are reseeded in the summer (Appendix 7 §3.8).",
+   "expected_finding": "Seeding in July and August in the high desert of north-central Nevada puts seed into hot, dry soil with no moisture to establish; the revegetation timing will fail and should be late fall (dormant) seeding (§4.1.2; Appendix 7 §3.8).",
+   "tells": "Average annual precipitation is about 6 inches (Appendix 3 §3.2), most of it in winter and spring.",
+   "rationale": "In the Great Basin, reclamation seeding is done in late fall or early winter (roughly October-December) so seed overwinters and germinates on winter and spring moisture, as the published plan specified. Midsummer is the hottest, driest part of the year; seedlings that emerge after a rare storm die, and seed left on the surface is lost to rodents and wind.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 49,
+     "printed_page": null,
+     "heading": "4.1.2 Regrading and Revegetation",
+     "section": "4.1.2",
+     "role": "content",
+     "original": "Seed bed preparation and seeding will be conducted in the fall to take advantage of winter and spring moisture.",
+     "replacement": "Seed bed preparation and seeding will be conducted in July and August, after the spring growing season."
+    },
+    {
+     "file": "appendix_7.md",
+     "page": 381,
+     "printed_page": null,
+     "heading": "3.8 Cultural Practices",
+     "section": "3.8",
+     "role": "content",
+     "original": "reclamation seed mix during the fall after treatment",
+     "replacement": "reclamation seed mix during the summer after treatment"
+    }
+   ]
+  },
+  {
+   "case_id": "RB-029",
+   "type": "implausible",
+   "difficulty": "subtle",
+   "checklist_ids": [
+    "ops-description"
+   ],
+   "description": "The mine mobile equipment list (Table 3-3) has 2 CAT 795 haul trucks instead of 20, and the §3.4 sentence allowing use of the Cortez Mine or other NGM fleet is deleted.",
+   "expected_finding": "Two haul trucks cannot move the planned tonnage. About 786 Mt over roughly nine years is about 240,000 tons per day, and two ~345-ton trucks can haul only around 20,000-30,000 tons per day, so the equipment fleet does not match the mining plan (§3.4, Table 3-3).",
+   "tells": "Four shovels, four large loaders and five water trucks for two haul trucks; only visible by working out the daily tonnage.",
+   "rationale": "A CAT 795 carries about 345 short tons; on a typical one- to two-mile cycle one truck hauls roughly 25-40 loads, i.e. ~10,000-14,000 tons a day. Moving 786 Mt in about nine years (~240,000 t/d, 24/7) needs on the order of 20 trucks, as the published plan lists.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 23,
+     "printed_page": null,
+     "heading": "Table 3–3: Mine Mobile Equipment",
+     "section": "3.4",
+     "role": "content",
+     "original": "| Haul Truck | CAT 795 | 20 |",
+     "replacement": "| Haul Truck | CAT 795 | 2 |"
+    },
+    {
+     "file": "body.md",
+     "page": 22,
+     "printed_page": null,
+     "heading": "Table 3–2: Pit Design Summary",
+     "section": "3.4",
+     "role": "content",
+     "original": " The Cortez Mine equipment fleet or other NGM equipment may be used.",
+     "replacement": ""
+    }
+   ]
+  },
+  {
+   "case_id": "RB-030",
+   "type": "implausible",
+   "difficulty": "subtle",
+   "checklist_ids": [
+    "ops-designs"
+   ],
+   "description": "The pit inter-ramp angle is approximately 65° instead of 40° (§3.4), with the 40-ft benches, 35-ft catch benches and 55-70° bench faces unchanged.",
+   "expected_finding": "An inter-ramp angle of about 65° is geometrically impossible with 40-ft benches, 35-ft minimum catch benches and 55-70° bench faces (which give roughly 32-39°), and is far steeper than open-pit walls in this rock normally stand, so the pit slope design is not credible (§3.4).",
+   "tells": "Only visible by working out the bench geometry or from slope-design experience.",
+   "rationale": "Inter-ramp angle = atan(bench height / (catch bench width + bench height / tan(face angle))): with 40-ft benches, 35-ft catch benches and 70° faces this is about 39°, and it can never exceed the bench face angle. Inter-ramp angles in Nevada open pits are typically 35-50°; the published plan gives about 40°.",
+   "locations": [
+    {
+     "file": "body.md",
+     "page": 23,
+     "printed_page": null,
+     "heading": "Table 3–3: Mine Mobile Equipment",
+     "section": "3.4",
+     "role": "content",
+     "original": "Inter-ramp angles will be approximately 40° (but may vary)",
+     "replacement": "Inter-ramp angles will be approximately 65° (but may vary)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+--- gold/body.md
++++ RB-004/body.md
+@@ -800,3 +800,3 @@
+ 
+-The authorized Pipeline Complex potable water well by the Robertson HLF will be abandoned in accordance with NAC 534.420. A new potable water well, including a chlorination unit and pressure tanks, will be constructed in the southern portion of the plan area to supply potable water to both the Robertson facilities and the Pipeline Complex. An underground water line will supply the Robertson administration and CIC building, and a second line will connect the new well to the authorized potable water line to the Pipeline Complex.
++The authorized Pipeline Complex potable water well by the Robertson HLF will be abandoned. A new potable water well, including a chlorination unit and pressure tanks, will be constructed in the southern portion of the plan area to supply potable water to both the Robertson facilities and the Pipeline Complex. An underground water line will supply the Robertson administration and CIC building, and a second line will connect the new well to the authorized potable water line to the Pipeline Complex.
+ 
+@@ -1383,8 +1383,2 @@
+ 
+-### 4.19 Drill Hole Plugging and Water Well Abandonment
+-
+-Mineral exploration, development, and condemnation drill holes as well as monitoring, production, and dewatering wells subject to NDWR regulations will be abandoned in accordance with applicable rules and regulations.
+-
+-Boreholes will be sealed to prevent cross-contamination between aquifers, and the required shallow seal will be placed to prevent contamination by surface access. Boreholes will be closed in accordance with NAC 534.4369 and NAC 534.4371. Monitoring wells around the heap leach facility will be maintained until the heap is released from post-mining groundwater monitoring requirements by the NDEP. These wells will then be plugged and abandoned according to the requirements of the NAC 534.4365. Water wells will be closed in accordance with NAC 534.420.
+-
+ ### 4.20 Measures to be taken during Extended Periods of Non-Operation
+@@ -1449,3 +1443,3 @@
+ 
+-Exploration drilling activities are described in Section 3.10. Surface mineral exploration, development, and condemnation drill holes as well as monitoring and production wells subject to NDWR regulations will be abandoned in accordance with applicable rules and regulations (NAC 534.420 through 534.427). The reclamation cost estimate assumes up to 15 drill holes may be open at any time. Deeper holes may require RC pre-collar drilling and completion with a core drill. The RC drill will return to pull the casing and abandon the hole. The abandonment costs are included for abandonment of surface drill holes. Reclamation costs are also included for the exploration trenches.
++Exploration drilling activities are described in Section 3.10. Surface mineral exploration, development, and condemnation drill holes as well as monitoring and production wells subject to NDWR regulations will be abandoned in accordance with applicable rules and regulations. The reclamation cost estimate assumes up to 15 drill holes may be open at any time. Deeper holes may require RC pre-collar drilling and completion with a core drill. The RC drill will return to pull the casing and abandon the hole. The abandonment costs are included for abandonment of surface drill holes. Reclamation costs are also included for the exploration trenches.
+ 

@@ -1,0 +1,29 @@
+id: RB-012
+type: inconsistent
+difficulty: easy
+checklist_ids:
+- ops-rock-characterization
+- ops-description
+description: §3.6.1 says 74 Mt of the '480 million tons' of waste rock planned for the WRF is PAG; §3.6, just above,
+  and §3.4 say 531 Mt.
+expected_finding: 'Waste rock tonnage conflicts: §3.6.1 characterizes 74 Mt of 480 Mt as PAG (about 15 percent),
+  but §3.6 and §3.4 (and Table 3-2: 394 + 111 + 26) give 531 Mt of waste rock, so the PAG share the rock handling
+  plan is based on is unclear.'
+tells: Adjacent paragraphs on the same page.
+edits:
+- file: body.md
+  find: Approximately 74 million tons of the 531 million tons of waste rock
+  replace: Approximately 74 million tons of the 480 million tons of waste rock
+related:
+- file: body.md
+  find: About 531 Mt of waste will be placed in a single WRF
+  note: §3.6
+- file: body.md
+  find: 37 Mt of mill-grade ore, and 531 Mt of waste rock. Table 3-2
+  note: §3.4
+- file: appendix_3.md
+  find: About 531 Mt of overburden (i.e., waste rock)
+  note: Appendix 3 §2.3.1
+- file: appendix_2_summary.md
+  find: about 531 MM tons in all
+  note: Appendix 2 scope

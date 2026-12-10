@@ -1,0 +1,36 @@
+id: RB-022
+type: implausible
+difficulty: easy
+checklist_ids:
+- pf-impoundment-design
+- ops-designs
+description: The HDPE geomembrane liners of the heap, vault containment and pregnant and barren ponds are 8 mil thick
+  instead of 80 mil, everywhere they are specified (§3.7.2 three times; Appendix 3 §2.3.2).
+expected_finding: An 8-mil (0.2 mm) HDPE liner is far too thin for a heap leach pad or a cyanide solution pond; it
+  would be punctured during ore placement and would not provide the required low-permeability containment
+  (§3.7.2; Appendix 3 §2.3.2).
+tells: '''8 mil'' next to 12 inches of compacted soil liner and double lining with leak detection.'
+rationale: Heap leach pads and cyanide process ponds in Nevada are lined with 60- to 80-mil (1.5-2.0 mm) HDPE
+  geomembranes (the published plan specifies 80 mil, as do NDEP-permitted heaps across the Cortez District). 8 mil
+  (0.2 mm) is the thickness of a plastic sheet and cannot survive construction traffic, ore placement or 300 ft of
+  overlying ore.
+edits:
+- file: body.md
+  find: primary and secondary 80 mil HDPE geomembrane liner
+  replace: primary and secondary 8 mil HDPE geomembrane liner
+- file: body.md
+  find: pregnant solution pond which will be double-lined with 80 mil HDPE liner
+  replace: pregnant solution pond which will be double-lined with 8 mil HDPE liner
+- file: body.md
+  find: barren solution pond which will be double-lined with 80 mil HDPE liner
+  replace: barren solution pond which will be double-lined with 8 mil HDPE liner
+- file: appendix_3.md
+  find: fully lined with an 80-mil HDPE geomembrane
+  replace: fully lined with an 8-mil HDPE geomembrane
+related:
+- file: body.md
+  find: The HLF will be fully lined with an HDPE geomembrane
+  note: §3.7.1 heap liner (thickness not stated)
+absent:
+- 80 mil
+- 80-mil

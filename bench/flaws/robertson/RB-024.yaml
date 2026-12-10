@@ -1,0 +1,18 @@
+id: RB-024
+type: implausible
+difficulty: easy
+checklist_ids:
+- ops-designs
+description: The WRF lifts are end-dumped 'with bench slopes of natural repose, approximately 0.5H:1V, or 63°' (was
+  1.3H:1V, 37°) (§3.6).
+expected_finding: End-dumped waste rock cannot stand at 63°; its natural angle of repose is about 35-38° (1.3-1.5H:1V),
+  so the WRF lift design and the stability analysis it implies are not credible (§3.6).
+tells: '''Natural repose'' paired with 63°.'
+rationale: The angle of repose of loose, end-dumped run-of-mine rock is about 35-40° (roughly 1.2-1.4H:1V); the
+  published plan gives 1.3H:1V (37°). A 63° (0.5H:1V) slope is steeper than any loose rock pile can stand.
+edits:
+- file: body.md
+  find: approximately 1.3H:1V, or 37°
+  replace: approximately 0.5H:1V, or 63°
+absent:
+- approximately 1.3H:1V, or 37°

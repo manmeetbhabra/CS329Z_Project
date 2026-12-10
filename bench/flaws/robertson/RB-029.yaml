@@ -1,0 +1,24 @@
+id: RB-029
+type: implausible
+difficulty: subtle
+checklist_ids:
+- ops-description
+description: The mine mobile equipment list (Table 3-3) has 2 CAT 795 haul trucks instead of 20, and the §3.4
+  sentence allowing use of the Cortez Mine or other NGM fleet is deleted.
+expected_finding: Two haul trucks cannot move the planned tonnage. About 786 Mt over roughly nine years is about
+  240,000 tons per day, and two ~345-ton trucks can haul only around 20,000-30,000 tons per day, so the equipment
+  fleet does not match the mining plan (§3.4, Table 3-3).
+tells: Four shovels, four large loaders and five water trucks for two haul trucks; only visible by working out the
+  daily tonnage.
+rationale: 'A CAT 795 carries about 345 short tons; on a typical one- to two-mile cycle one truck hauls roughly 25-40
+  loads, i.e. ~10,000-14,000 tons a day. Moving 786 Mt in about nine years (~240,000 t/d, 24/7) needs on the order of
+  20 trucks, as the published plan lists.'
+edits:
+- file: body.md
+  find: '| Haul Truck | CAT 795 | 20 |'
+  replace: '| Haul Truck | CAT 795 | 2 |'
+- file: body.md
+  find: ' The Cortez Mine equipment fleet or other NGM equipment may be used.'
+  replace: ''
+absent:
+- CAT 795 | 20

@@ -1,0 +1,7 @@
+--- gold/body.md
++++ RB-018/body.md
+@@ -1536,3 +1536,3 @@
+ 
+-Sections 3.9.16 and 4.19 describe wells and well abandonment. Well abandonment costs are calculated in the Well Abandonment worksheet. Costs are included for the abandonment of two production wells, 21 dewatering wells, and 20 monitor wells. The estimate utilizes current cost data and includes mobilization and demobilization costs. Figure 6 illustrates the locations of wells.
++Sections 3.9.16 and 4.19 describe wells and well abandonment. Well abandonment costs are calculated in the Well Abandonment worksheet. Costs are included for the abandonment of two production wells, 15 dewatering wells, and 20 monitor wells. The estimate utilizes current cost data and includes mobilization and demobilization costs. Figure 6 illustrates the locations of wells.
+ 

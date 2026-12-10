@@ -1,0 +1,16 @@
+--- gold/body.md
++++ RB-008/body.md
+@@ -1026,5 +1026,5 @@
+ 
+-- Pursuant to NAC 445.445(1)(a), NGM will notify the NDEP and the BLM within 30 days of the temporary closure of the pits, the WRF, and the process facilities. This notification will include a description of the procedures and controls that have been or will be initiated to maintain the process components during the temporary closure period;
+-
+-- NGM will supply the BLM and the NDEP with a list of supervisory personnel who will oversee the mine facility during the temporary closure period. This list also will include the number of support staff required in each department to maintain the facility during the closure period. Standard security procedures will remain in place for the duration of the temporary closure period. Access to the site will be allowed for appropriate regulatory agency personnel; and
++- Pursuant to NAC 445.445(1)(a), NGM will notify the NDEP within 30 days of the temporary closure of the pits, the WRF, and the process facilities. This notification will include a description of the procedures and controls that have been or will be initiated to maintain the process components during the temporary closure period;
++
++- NGM will supply the NDEP with a list of supervisory personnel who will oversee the mine facility during the temporary closure period. This list also will include the number of support staff required in each department to maintain the facility during the closure period. Standard security procedures will remain in place for the duration of the temporary closure period. Access to the site will be allowed for appropriate regulatory agency personnel; and
+ 
+@@ -1417,4 +1417,2 @@
+ 
+-Per 43 CFR §3809.401(b) (5); (ii) NGM will notify the BLM within 30 days and submit a modification to the interim closure plan if the plan does not address the circumstances of the closure.
+-
+ No actions will be taken that will preclude or inhibit resumption of operations. NGM personnel will staff the site as necessary and perform monitoring, security, maintain the fluid management system and necessary maintenance during extended periods of non-operations.

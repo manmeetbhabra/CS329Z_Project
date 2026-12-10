@@ -1,0 +1,60 @@
+id: RB-003
+type: missing
+difficulty: easy
+checklist_ids:
+- ops-spill-contingency
+description: Appendix 4 (Emergency Response Plan), which the plan uses as its spill contingency plan, is left out of
+  the submission, and the SWPPP's spill section (Appendix 3 §3.3.3) is cut back to routine leak cleanup (the
+  major-spill containment, notification and emergency phone list are removed).
+expected_finding: The spill contingency plan for fuels, cyanide and other reagents is missing. §3.9.8, §3.13.3,
+  §3.15.8 and §3.15.17 say spill prevention, response, containment and cleanup are described in the Emergency
+  Response Plan in Appendix 4, but Appendix 4 is not included; the SPCC plan is still to be prepared, and the SWPPP
+  (Appendix 3 §3.3.3) covers only routine cleanup of small oil, fuel and hydraulic fluid leaks.
+tells: Four body sections still cite the Emergency Response Plan in Appendix 4.
+edits:
+- file: appendix_4.md
+  delete_file: true
+- file: appendix_3.md
+  find: |2-
+     In the event of a major spill, the following actions should be taken in addition to any federal, state, and local health and safety regulations:
+
+    - Contain the spread or migration of the spill using on-hand supply of erosion control structures and/or by creating dirt berms, as feasible and necessary;
+
+    - Notify the site manager immediately; and
+
+    - Within 24 hours of an identified spill, the site manager or a designated representative will notify NDEP via the spill reporting online submissions form located at:
+
+    https://nevadaenvironmentalactivities.ndep.nv.gov/Spill/ReportForm.aspx or contacting NDEP at (775) 687-4670.
+
+    <!-- page 248 -->
+
+    In case of an emergency, relevant phone numbers are provided in Appendix E and include Stormwater Pollution Prevention Team members and phone numbers; contacts for the various departments which may need to be notified in the event of a spill or emergency. FOR EMERGENCIES DIAL Control #2 – Security
+
+    Phone #: (775) 468-4691
+
+    Mobile Radio: Channel #6
+
+    NON-EMERGENCY PHONE NUMBERS:
+
+    Control #1 – (775) 468-4500
+
+    Control #2 – (775) 468-4400
+
+    Control #3 – (775) 468-4001
+
+    When reporting an emergency, start at the top of the list of contacts (Appendix E) and work down until you reach one of the team members. Once contact is made, give the following information:
+
+    1. Your name and number
+
+    2. Type of emergency ( i.e ., fire, Haz Mat, etc.)
+
+    3. Number of injured persons
+  replace: |2-
+
+
+    <!-- page 248 -->
+absent:
+- BN-SH-PLAN-0001
+- Chemical Release and Response
+- Contain the spread or migration of the spill
+- Notify the site manager immediately

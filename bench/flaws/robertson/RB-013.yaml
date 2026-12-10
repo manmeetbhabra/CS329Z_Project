@@ -1,0 +1,20 @@
+id: RB-013
+type: inconsistent
+difficulty: easy
+checklist_ids:
+- ops-schedule
+description: §4.3 gives a 10-year mine life that 'includes nine years of mining and three additional years of ore
+  processing' (9 + 3 = 12); §3.2 also gives nine plus three years.
+expected_finding: 'Mine life conflicts: §4.3 says approximately 10 years, but its own parts (nine years of mining and
+  three years of ore processing) and §3.2 give 12 years, or 15 with the three-year
+  closure period.'
+tells: The total and its parts are in the same sentence.
+edits:
+- file: body.md
+  find: The planned mine life will be approximately 12 years which includes nine years of mining
+  replace: The planned mine life will be approximately 10 years which includes nine years of mining
+related:
+- file: body.md
+  find: The proposed mining activities are anticipated to occur over approximately nine years from the issuance of the
+    Record of Decision. An additional three years of leaching is anticipated after mining ceases
+  note: §3.2 schedule

@@ -1,0 +1,20 @@
+id: RB-020
+type: inconsistent
+difficulty: subtle
+checklist_ids:
+- cost-estimate
+description: 'Appendix 8 cost summary, section C: the Heaps detoxification line totals $16,482,050, but its labor,
+  equipment and materials ($5,192,640 + $10,365,679 + $5,807,967) sum to $21,366,286, and Subtotal "C" ($27,339,388)
+  still includes $21,366,286.'
+expected_finding: 'The SRCE summary does not add up: the Heaps line under C. Detoxification/Water Treatment is
+  $16,482,050, but its components sum to $21,366,286 and Subtotal C ($27,339,388) only adds up with $21,366,286
+  (Appendix 8, p403).'
+tells: Only visible by adding up the row or the section subtotal.
+edits:
+- file: appendix_8.md
+  find: '|  | Heaps | $5,192,640 | $10,365,679 | $5,807,967 | $21,366,286 |'
+  replace: '|  | Heaps | $5,192,640 | $10,365,679 | $5,807,967 | $16,482,050 |'
+related:
+- file: appendix_8.md
+  find: '|  | Subtotal "C" | $6,762,883 | $12,730,641 | $7,775,554 | $27,339,388 |'
+  note: Subtotal C

@@ -1,0 +1,43 @@
+id: RB-009
+type: missing
+difficulty: subtle
+checklist_ids:
+- imp-equipment
+description: The provisions for storing or removing equipment, supplies and structures during temporary closure are
+  removed (the §3.15.11 list on explosives, hazardous materials, equipment storage and maintenance; the §4.20
+  'Supplies' and 'Contractor equipment' bullets; 'equipment' in the §4.20 Buildings bullet).
+expected_finding: The interim management plan does not say how equipment, supplies (explosives, reagents, fuels)
+  and structures will be stored, secured or removed during a temporary closure (§3.15.11, §4.20).
+tells: §3.15.11 still covers inspection of equipment before restart; final-closure removal of reagents and explosives
+  is still in §4.13.
+edits:
+- file: body.md
+  find: |-
+    In the event of a temporary unplanned closure, the following activities will be undertaken for the storage or removal of equipment, supplies, and structures:
+
+    - Explosives will continue to be stored and handled according to federal and state regulations;
+
+    - Hazardous materials will continue to be stored, handled, and disposed of according to federal and state regulations;
+
+    - Equipment and machinery will be stored in a safe and clean condition;
+
+    - Mine equipment remaining in operation during the temporary closure, including haul trucks, loaders, drills, and personal vehicles will continue to be maintained according to standard company procedure; and
+
+    - Following the temporary closure period
+  replace: Following the temporary closure period
+- file: body.md
+  find: |+
+    - Supplies: Supplies such as explosives, reagents, fuels and lubricants will be secured on site or removed from the site;
+
+    - Contractor equipment may be removed;
+
+  replace: ''
+- file: body.md
+  find: 'Buildings: Building, equipment, and support facilities will be protected'
+  replace: 'Buildings: Buildings and support facilities will be protected'
+absent:
+- storage or removal of equipment
+- Explosives will continue to be stored
+- Equipment and machinery will be stored
+- secured on site or removed
+- Contractor equipment may be removed

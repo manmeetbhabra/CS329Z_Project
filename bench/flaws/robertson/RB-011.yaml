@@ -1,0 +1,23 @@
+id: RB-011
+type: inconsistent
+difficulty: easy
+checklist_ids:
+- ops-water-management
+description: §3.8.1 now says dewatering will occur in the Gold Pan, Porphyry and Altenburg Hill pits; two paragraphs
+  later the same section says the Altenburg Hill Pit is not expected to require dewatering, as does the SWPPP.
+expected_finding: 'Which pits are dewatered conflicts within §3.8.1: the first paragraph includes the Altenburg Hill
+  Pit, but the third paragraph (and Appendix 3 §2.3.4) says Altenburg Hill is not expected to require dewatering, so
+  the dewatering plan (well locations, the ~625 gpm rate) is unclear.'
+tells: Same section, two paragraphs apart; Table 3-2 shows Altenburg Hill with its floor above the water table and no
+  pit lake.
+edits:
+- file: body.md
+  find: Dewatering will occur in the Gold Pan and Porphyry pits at an estimated maximum rate
+  replace: Dewatering will occur in the Gold Pan, Porphyry, and Altenburg Hill pits at an estimated maximum rate
+related:
+- file: body.md
+  find: The Altenburg Hill Pit is not expected to require dewatering.
+  note: §3.8.1 third paragraph
+- file: appendix_3.md
+  find: Altenberg Hill is not expected to require dewatering.
+  note: Appendix 3 §2.3.4

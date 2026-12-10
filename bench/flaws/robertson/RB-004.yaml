@@ -1,0 +1,33 @@
+id: RB-004
+type: missing
+difficulty: easy
+checklist_ids:
+- rec-drill-holes
+description: Section 4.19 Drill Hole Plugging and Water Well Abandonment is deleted, and the two other places that
+  name the NAC 534 standard (§3.9.10 potable well, §6.2 exploration) lose it.
+expected_finding: There is no drill-hole and well plugging plan. Nothing says how exploration, condemnation and
+  monitoring holes and the production, dewatering and monitor wells will be sealed, to what standard (NAC 534), or
+  when; §3.9.16, §3.15.9 and §6.15 refer to a Section 4.19 that does not exist, and §4.1, §6.2 and §6.15 only say
+  holes and wells 'will be abandoned'.
+tells: §3.9.16, §3.15.9, §4.16 and §6.15 still refer to Section 4.19; numbering jumps from 4.18 to 4.20.
+edits:
+- file: body.md
+  find: |+
+    ### 4.19 Drill Hole Plugging and Water Well Abandonment
+
+    Mineral exploration, development, and condemnation drill holes as well as monitoring, production, and dewatering wells subject to NDWR regulations will be abandoned in accordance with applicable rules and regulations.
+
+    Boreholes will be sealed to prevent cross-contamination between aquifers, and the required shallow seal will be placed to prevent contamination by surface access. Boreholes will be closed in accordance with NAC 534.4369 and NAC 534.4371. Monitoring wells around the heap leach facility will be maintained until the heap is released from post-mining groundwater monitoring requirements by the NDEP. These wells will then be plugged and abandoned according to the requirements of the NAC 534.4365. Water wells will be closed in accordance with NAC 534.420.
+
+  replace: ''
+- file: body.md
+  find: The authorized Pipeline Complex potable water well by the Robertson HLF will be abandoned in accordance with
+    NAC 534.420.
+  replace: The authorized Pipeline Complex potable water well by the Robertson HLF will be abandoned.
+- file: body.md
+  find: ' will be abandoned in accordance with applicable rules and regulations (NAC 534.420 through 534.427).'
+  replace: ' will be abandoned in accordance with applicable rules and regulations.'
+absent:
+- NAC 534
+- shallow seal
+- Drill Hole Plugging

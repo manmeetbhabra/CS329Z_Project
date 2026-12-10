@@ -1,0 +1,498 @@
+{
+ "plan": "robertson_clean",
+ "cases": [
+  {
+   "case_id": "RB-000",
+   "dir": "bench/cases/robertson_clean/RB-000",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-001",
+   "dir": "bench/cases/robertson_clean/RB-001",
+   "files": [
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-002",
+   "dir": "bench/cases/robertson_clean/RB-002",
+   "files": [
+    "appendix_1.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-003",
+   "dir": "bench/cases/robertson_clean/RB-003",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-004",
+   "dir": "bench/cases/robertson_clean/RB-004",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-005",
+   "dir": "bench/cases/robertson_clean/RB-005",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-006",
+   "dir": "bench/cases/robertson_clean/RB-006",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-007",
+   "dir": "bench/cases/robertson_clean/RB-007",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-008",
+   "dir": "bench/cases/robertson_clean/RB-008",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-009",
+   "dir": "bench/cases/robertson_clean/RB-009",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-010",
+   "dir": "bench/cases/robertson_clean/RB-010",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-011",
+   "dir": "bench/cases/robertson_clean/RB-011",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-012",
+   "dir": "bench/cases/robertson_clean/RB-012",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-013",
+   "dir": "bench/cases/robertson_clean/RB-013",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-014",
+   "dir": "bench/cases/robertson_clean/RB-014",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-015",
+   "dir": "bench/cases/robertson_clean/RB-015",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-016",
+   "dir": "bench/cases/robertson_clean/RB-016",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-017",
+   "dir": "bench/cases/robertson_clean/RB-017",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-018",
+   "dir": "bench/cases/robertson_clean/RB-018",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-019",
+   "dir": "bench/cases/robertson_clean/RB-019",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-020",
+   "dir": "bench/cases/robertson_clean/RB-020",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-021",
+   "dir": "bench/cases/robertson_clean/RB-021",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-022",
+   "dir": "bench/cases/robertson_clean/RB-022",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-023",
+   "dir": "bench/cases/robertson_clean/RB-023",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-024",
+   "dir": "bench/cases/robertson_clean/RB-024",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-025",
+   "dir": "bench/cases/robertson_clean/RB-025",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-026",
+   "dir": "bench/cases/robertson_clean/RB-026",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-027",
+   "dir": "bench/cases/robertson_clean/RB-027",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-028",
+   "dir": "bench/cases/robertson_clean/RB-028",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-029",
+   "dir": "bench/cases/robertson_clean/RB-029",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  },
+  {
+   "case_id": "RB-030",
+   "dir": "bench/cases/robertson_clean/RB-030",
+   "files": [
+    "appendix_1.md",
+    "appendix_2_summary.md",
+    "appendix_3.md",
+    "appendix_4.md",
+    "appendix_5.md",
+    "appendix_6.md",
+    "appendix_7.md",
+    "appendix_8.md",
+    "body.md",
+    "figures.md"
+   ]
+  }
+ ]
+}

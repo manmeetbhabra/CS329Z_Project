@@ -1,0 +1,28 @@
+--- gold/body.md
++++ RB-007/body.md
+@@ -1110,3 +1110,3 @@
+ 
+-Impacts to visual resources will be minimized through careful location, minimal disturbance, and reclamation activities that provide for a more natural, post-mining landscape. Following the completion of mining operations, structures and buildings will be dismantled and removed from the site. With successful reclamation and revegetation of the exploration roads, drill sites, and mine facilities, long-term visual impacts will be minimized, and BLM-defined VRM class objectives will be met.
++Impacts to visual resources will be minimized through careful location, minimal disturbance, and reclamation activities that provide for a more natural, post-mining landscape. With successful reclamation and revegetation of the exploration roads, drill sites, and mine facilities, long-term visual impacts will be minimized, and BLM-defined VRM class objectives will be met.
+ 
+@@ -1339,9 +1339,3 @@
+ 
+-### 4.13 Disposition of Buildings and Support Facilities
+-
+-The strategy for reclaiming the proposed support facilities is provided below. An FPPC will be prepared at least two years prior to the anticipated closure date (NAC 445A.447). The FPPC will conform to the water pollution control regulations in effect at the time of closure.
+-
+-During final mine closure, buildings and structures will be dismantled, and materials will be salvaged or removed to the Class III waivered landfill or other permitted landfills off-site. Concrete foundations and slabs will be broken up using a track-hoe mounted hydraulic hammer or similar methods and buried in place under approximately four feet of material in such a manner to prevent ponding and to allow vegetation growth. After demolition and salvage operations are complete, the disturbed areas will be covered with <!-- page 56 --> growth media and revegetated. The conveyors will be dismantled and sold, scrapped, or placed in an approved landfill.
+-
+-Remaining reagents and explosives will be removed for use as product at other mines or disposed of at a licensed off-site facility. Above-surface pipelines will be removed and properly disposed in the authorized Class III waivered landfill or off-site. Underground pipelines, fiber optic line ends, and other underground utilities will be capped and left in place. Unneeded utility poles will be cut off at ground level and disposed of at an approved off-site location or in the authorized Class III waivered landfill.
++<!-- page 56 -->
+ 
+@@ -1485,3 +1479,3 @@
+ 
+-Per current NDEP guidance, the depth of cover material on broken concrete foundations is four feet. Cover haul distance is estimated at 500 to 9,000 feet assuming that cover material has been placed in berms or fill areas within the yard area in which the buildings and foundations are located. Costs for applying growth media and revegetation to foundation footprints is accounted for within the SRCE Yards, Etc. worksheet, which contains the yard areas where these foundations are located.
++Cover haul distance is estimated at 500 to 9,000 feet assuming that cover material has been placed in berms or fill areas within the yard area in which the buildings and foundations are located. Costs for applying growth media and revegetation to foundation footprints is accounted for within the SRCE Yards, Etc. worksheet, which contains the yard areas where these foundations are located.
+ 
+@@ -1491,3 +1485,3 @@
+ 
+-Section 4.13 provides a description of features contained in the Other Demolition and Equipment Removal worksheet. The Other Demolition and Equipment Removal worksheet calculates the removal costs for facilities and equipment not captured in the Foundations and Buildings worksheet. This includes demolition or removal of septic tanks, communication towers, conveyors, generators, and modular and portable facilities.
++The Other Demolition and Equipment Removal worksheet calculates the removal costs for facilities and equipment not captured in the Foundations and Buildings worksheet. This includes demolition or removal of septic tanks, communication towers, conveyors, generators, and modular and portable facilities.
+ 

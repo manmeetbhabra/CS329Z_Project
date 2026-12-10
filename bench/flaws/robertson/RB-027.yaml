@@ -1,0 +1,39 @@
+id: RB-027
+type: implausible
+difficulty: medium
+checklist_ids:
+- pf-secondary-containment
+description: Secondary containment for fuel, reagent and process tanks is sized for 50 percent of the largest tank
+  instead of 110 percent, everywhere it is specified (§3.9.8, §3.9.8.1, §3.9.8.2; Appendix 3 §2.3.3, §4.3, §4.8).
+expected_finding: Containment that holds only half of the largest tank cannot contain a single tank failure; the
+  fuel, cyanide and process-tank containments are undersized (§3.9.8, §3.9.8.1, §3.9.8.2; Appendix 3 §2.3.3, §4.3,
+  §4.8).
+tells: '''At least 50 percent of the largest tank or vessel, plus the 24-hour precipitation event'' in §3.9.8.1.'
+rationale: Secondary containment must hold at least the full volume of the largest tank plus precipitation; Nevada
+  (NDEP) practice and the published plan use 110 percent of the largest tank, and 40 CFR 112 requires the entire
+  capacity of the largest container plus freeboard for precipitation. 50 percent would overflow on any full-tank
+  rupture.
+edits:
+- file: body.md
+  find: designed to contain 110 percent of the capacity of the largest tank
+  replace: designed to contain 50 percent of the capacity of the largest tank
+- file: body.md
+  find: contain at least 110 percent of the largest tank or vessel
+  replace: contain at least 50 percent of the largest tank or vessel
+- file: body.md
+  find: sized to hold 110 percent of the largest tank volume
+  replace: sized to hold 50 percent of the largest tank volume
+- file: appendix_3.md
+  find: process solution areas, to contain at least 110 percent of the largest tank volume
+  replace: process solution areas, to contain at least 50 percent of the largest tank volume
+- file: appendix_3.md
+  find: facilities designed to contain at least 110 percent of the largest tank volume
+  replace: facilities designed to contain at least 50 percent of the largest tank volume
+- file: appendix_3.md
+  find: designed to contain 110 percent of the bulk tank capacity
+  replace: designed to contain 50 percent of the bulk tank capacity
+- file: appendix_3.md
+  find: Tertiary containments hold 110 percent of the largest tank’s capacity
+  replace: Tertiary containments hold 50 percent of the largest tank’s capacity
+absent:
+- 110 percent

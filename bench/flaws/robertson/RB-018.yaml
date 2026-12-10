@@ -1,0 +1,21 @@
+id: RB-018
+type: inconsistent
+difficulty: medium
+checklist_ids:
+- cost-estimate
+description: §6.15 says well abandonment costs cover 15 dewatering wells; §3.8.1 says up to 21 dewatering wells will
+  be installed.
+expected_finding: 'Dewatering well count conflicts: the Well Abandonment worksheet (§6.15) covers 15 dewatering wells,
+  but §3.8.1 plans up to 21, so the reclamation cost estimate under-counts well plugging.'
+tells: §3.8.1 says 21 twice.
+edits:
+- file: body.md
+  find: abandonment of two production wells, 21 dewatering wells, and 20 monitor wells
+  replace: abandonment of two production wells, 15 dewatering wells, and 20 monitor wells
+related:
+- file: body.md
+  find: Up to 21 dewatering wells will be installed around the pit perimeter
+  note: §3.8.1
+- file: body.md
+  find: include up to 21 wells constructed
+  note: §3.8.1

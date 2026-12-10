@@ -1,0 +1,18 @@
+id: RB-001
+type: missing
+difficulty: easy
+checklist_ids:
+- op-claims
+description: Appendix 1 (List of NEPA Actions, Disturbance Summary and Claims) is left out of the submission, so the
+  claim list with BLM serial numbers (Appendix 1.3) is gone.
+expected_finding: The BLM serial numbers of the unpatented mining claims are not provided. §2.2 says NGM controls
+  about nine patented and 456 lode claims and that Appendix 1.3 summarizes them, but Appendix 1 is not included, so
+  no claim names or NMC serial numbers appear anywhere in the plan.
+tells: §2.2 still says 'Appendix 1.3 summarizes the claims'; the Executive Summary, §2.1 and §4 still cite Appendix
+  1.1 and 1.2.
+edits:
+- file: appendix_1.md
+  delete_file: true
+absent:
+- NMC 108372
+- Claim Name BLM Serial

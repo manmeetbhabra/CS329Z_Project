@@ -1,0 +1,12 @@
+--- gold/body.md
++++ RB-029/body.md
+@@ -516,3 +516,3 @@
+ 
+-Overburden stripping and mining will be performed by electric and hydraulic mining shovels and front-end loaders to load haul trucks. The Cortez Mine equipment fleet or other NGM equipment may be used. Primary loaders will be supported by ancillary equipment including tractor dozers, water trucks, and motor graders. Table 3-3 provides a summary of the mine mobile equipment that will be used.
++Overburden stripping and mining will be performed by electric and hydraulic mining shovels and front-end loaders to load haul trucks. Primary loaders will be supported by ancillary equipment including tractor dozers, water trucks, and motor graders. Table 3-3 provides a summary of the mine mobile equipment that will be used.
+ 
+@@ -557,3 +557,3 @@
+ | Backhoe | Cat 427 | 1 |
+-| Haul Truck | CAT 795 | 20 |
++| Haul Truck | CAT 795 | 2 |
+ | Shovel | 2800 | 3 |

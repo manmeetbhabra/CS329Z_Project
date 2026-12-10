@@ -1,0 +1,20 @@
+id: RB-026
+type: implausible
+difficulty: medium
+checklist_ids:
+- pf-wildlife-tes
+description: The buffer around active burrowing owl nests is 5 meters (16 feet) instead of 75 meters (246 feet)
+  (§3.15.14).
+expected_finding: A 16-ft buffer around an active burrowing owl burrow does not protect the nest; heavy equipment that
+  close would collapse the burrow or cause abandonment (§3.15.14).
+tells: The buffer is smaller than a haul truck.
+rationale: Agency buffers for active burrowing owl burrows during the breeding season are typically 50 m or more,
+  and often 150-500 m for heavy construction, depending on the disturbance; the published plan used 75 m. A 5-m
+  buffer offers no protection from equipment working beside the burrow.
+edits:
+- file: body.md
+  find: A buffer of 75 meters (246 feet) will be established around active burrowing owl nests
+  replace: A buffer of 5 meters (16 feet) will be established around active burrowing owl nests
+absent:
+- 75 meters
+- 246 feet

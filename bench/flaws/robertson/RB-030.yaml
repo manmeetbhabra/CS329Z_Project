@@ -1,0 +1,20 @@
+id: RB-030
+type: implausible
+difficulty: subtle
+checklist_ids:
+- ops-designs
+description: The pit inter-ramp angle is approximately 65° instead of 40° (§3.4), with the 40-ft benches, 35-ft catch
+  benches and 55-70° bench faces unchanged.
+expected_finding: An inter-ramp angle of about 65° is geometrically impossible with 40-ft benches, 35-ft minimum catch
+  benches and 55-70° bench faces (which give roughly 32-39°), and is far steeper than open-pit walls in this rock
+  normally stand, so the pit slope design is not credible (§3.4).
+tells: Only visible by working out the bench geometry or from slope-design experience.
+rationale: 'Inter-ramp angle = atan(bench height / (catch bench width + bench height / tan(face angle))): with 40-ft
+  benches, 35-ft catch benches and 70° faces this is about 39°, and it can never exceed the bench face angle. Inter-ramp
+  angles in Nevada open pits are typically 35-50°; the published plan gives about 40°.'
+edits:
+- file: body.md
+  find: Inter-ramp angles will be approximately 40° (but may vary)
+  replace: Inter-ramp angles will be approximately 65° (but may vary)
+absent:
+- approximately 40°

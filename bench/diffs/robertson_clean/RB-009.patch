@@ -1,0 +1,29 @@
+--- gold/body.md
++++ RB-009/body.md
+@@ -1048,13 +1048,3 @@
+ 
+-In the event of a temporary unplanned closure, the following activities will be undertaken for the storage or removal of equipment, supplies, and structures:
+-
+-- Explosives will continue to be stored and handled according to federal and state regulations;
+-
+-- Hazardous materials will continue to be stored, handled, and disposed of according to federal and state regulations;
+-
+-- Equipment and machinery will be stored in a safe and clean condition;
+-
+-- Mine equipment remaining in operation during the temporary closure, including haul trucks, loaders, drills, and personal vehicles will continue to be maintained according to standard company procedure; and
+-
+-- Following the temporary closure period, mine equipment will be inspected for compliance with appropriate federal and state mining regulations before mining activities re-commence. A thorough inspection of pipelines, drainage channels, ponds, pumping equipment, and processing equipment will be made prior to start-up. Remaining solution in the solution ponds will be processed through the metals recovery circuit or applied to the heap, and the leaching circuit will be re-established. The mine dewatering system will be visually inspected and repaired as necessary.
++Following the temporary closure period, mine equipment will be inspected for compliance with appropriate federal and state mining regulations before mining activities re-commence. A thorough inspection of pipelines, drainage channels, ponds, pumping equipment, and processing equipment will be made prior to start-up. Remaining solution in the solution ponds will be processed through the metals recovery circuit or applied to the heap, and the leaching circuit will be re-established. The mine dewatering system will be visually inspected and repaired as necessary.
+ 
+@@ -1397,6 +1387,2 @@
+ 
+-- Supplies: Supplies such as explosives, reagents, fuels and lubricants will be secured on site or removed from the site;
+-
+-- Contractor equipment may be removed;
+-
+ <!-- page 58 -->
+@@ -1413,3 +1399,3 @@
+ 
+-- Buildings: Building, equipment, and support facilities will be protected from public access and maintained as necessary.
++- Buildings: Buildings and support facilities will be protected from public access and maintained as necessary.
+ 

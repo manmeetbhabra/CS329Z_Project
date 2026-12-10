@@ -1,0 +1,48 @@
+id: RB-007
+type: missing
+difficulty: medium
+checklist_ids:
+- rec-structures-removal
+description: Section 4.13 Disposition of Buildings and Support Facilities is deleted, together with the §6.11
+  pointer to it, the §3.15.16 sentence that buildings will be dismantled and removed, and the §6.10 statement that broken concrete foundations get four feet of cover.
+expected_finding: The reclamation plan does not say how buildings, foundations, conveyors, pipelines, utility poles
+  and other structures will be removed or stabilized at closure, or where the materials go. Only the cost estimate
+  (§6.10, §6.11) mentions demolition and removal costs.
+tells: Numbering in §4 jumps from 4.12 to 4.14; §6.10 and §6.11 still cost building demolition, concrete break and
+  bury, and conveyor and generator removal.
+edits:
+- file: body.md
+  find: |+
+    <!-- page 56 --> growth media and revegetated. The conveyors will be dismantled and sold, scrapped, or placed in an approved landfill.
+
+    Remaining reagents and explosives will be removed for use as product at other mines or disposed of at a licensed off-site facility. Above-surface pipelines will be removed and properly disposed in the authorized Class III waivered landfill or off-site. Underground pipelines, fiber optic line ends, and other underground utilities will be capped and left in place. Unneeded utility poles will be cut off at ground level and disposed of at an approved off-site location or in the authorized Class III waivered landfill.
+
+  replace: |+
+    <!-- page 56 -->
+
+- file: body.md
+  find: |-
+    ### 4.13 Disposition of Buildings and Support Facilities
+
+    The strategy for reclaiming the proposed support facilities is provided below. An FPPC will be prepared at least two years prior to the anticipated closure date (NAC 445A.447). The FPPC will conform to the water pollution control regulations in effect at the time of closure.
+
+    During final mine closure, buildings and structures will be dismantled, and materials will be salvaged or removed to the Class III waivered landfill or other permitted landfills off-site. Concrete foundations and slabs will be broken up using a track-hoe mounted hydraulic hammer or similar methods and buried in place under approximately four feet of material in such a manner to prevent ponding and to allow vegetation growth. After demolition and salvage operations are complete, the disturbed areas will be covered with 
+  replace: ''
+- file: body.md
+  find: ' Following the completion of mining operations, structures and buildings will be dismantled and removed from
+    the site.'
+  replace: ''
+- file: body.md
+  find: 'Per current NDEP guidance, the depth of cover material on broken concrete foundations is four feet. '
+  replace: ''
+- file: body.md
+  find: 'Section 4.13 provides a description of features contained in the Other Demolition and Equipment Removal
+    worksheet. '
+  replace: ''
+absent:
+- Disposition of Buildings
+- track-hoe mounted hydraulic hammer
+- utility poles
+- broken concrete foundations is four feet
+- Section 4.13
+- structures and buildings will be dismantled

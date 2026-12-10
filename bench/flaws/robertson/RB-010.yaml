@@ -1,0 +1,43 @@
+id: RB-010
+type: missing
+difficulty: subtle
+checklist_ids:
+- pf-exclusion
+description: Every measure that keeps wildlife and livestock out of the cyanide solution facilities is removed - the
+  HLF range-and-wildlife fence (§3.7.1), the eight-foot fence and the netting, covers or bird balls over the vault and
+  pond area (§3.7.2), the pond fence in §3.9.14.2, the fence and netting statement in §3.15.14, and 'Process ponds will
+  be fenced for wildlife exclusion' (§3.15.18).
+expected_finding: The heap, solution ditches, vaults and process ponds hold lethal cyanide solution, but no measure
+  excludes the public, wildlife, livestock or birds from them (no pond fencing, netting, covers or bird balls)
+  (§3.7.1, §3.7.2, §3.9.14.2, §3.15.14).
+tells: Only the four-strand range fence on the Project perimeter remains; 'wildlife and range fencing' is still in the
+  facility lists, §1.8 mentions fences that control wildlife access in general, §3.15.14 still has daily pooling
+  checks and mortality reporting, and Table 3-8 still lists an NDOW Industrial Artificial Pond Permit.
+edits:
+- file: body.md
+  find: 'The HLF area will be fenced with a combination of range and wildlife fencing as shown on Figure 6. '
+  replace: ''
+- file: body.md
+  find: ' The vault and pond area will be fenced with eight-foot high wildlife fencing to prevent access by larger
+    terrestrial wildlife and livestock. Netting, pond covers, or floating “bird balls”, as appropriate, will be installed
+    over ditches and ponds that will contain leach solutions, to minimize potential impacts to avian and <!-- page 29
+    --> terrestrial wildlife species.'
+  replace: ' <!-- page 29 -->'
+- file: body.md
+  find: ' The heap leach process ponds will be surrounded by eight-foot-high wildlife fencing in accordance with the
+    Nevada Department of Wildlife (NDOW) requirements.'
+  replace: ''
+- file: body.md
+  find: ' Eight-foot-high wildlife fencing will be installed around the heap leach ponds, and netting, pond covers, or
+    floating “bird balls”, as appropriate, will be installed over ditches and ponds that will contain leach solutions,
+    to minimize potential impacts to avian and terrestrial wildlife species.'
+  replace: ''
+- file: body.md
+  find: ' Process ponds will be fenced for wildlife exclusion.'
+  replace: ''
+absent:
+- eight-foot
+- Eight-foot
+- bird balls
+- wildlife exclusion
+- range and wildlife fencing

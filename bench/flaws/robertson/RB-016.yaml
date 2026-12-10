@@ -1,0 +1,18 @@
+id: RB-016
+type: inconsistent
+difficulty: medium
+checklist_ids:
+- rec-revegetation
+description: Table 3-6 (interim reclamation seed mix) gives crested wheatgrass at 5.00 lb PLS/acre; the same interim
+  mix in the Noxious Weed Management Plan (Appendix 7 Table 3) gives 1.5.
+expected_finding: 'Interim seed mix rate conflicts: crested wheatgrass 5.00 lb PLS/acre in Table 3-6 (§3.9.6) vs 1.5
+  lb PLS/acre in Appendix 7 Table 3.'
+tells: Only visible by comparing the body table with the appendix copy.
+edits:
+- file: body.md
+  find: '| Crested wheatgrass | Agropyron cristatum | 1.50 |'
+  replace: '| Crested wheatgrass | Agropyron cristatum | 5.00 |'
+related:
+- file: appendix_7.md
+  find: '| Crested wheatgrass | Agropyron cristatum | 1.5 |'
+  note: Appendix 7 Table 3

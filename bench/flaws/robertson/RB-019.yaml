@@ -1,0 +1,26 @@
+id: RB-019
+type: inconsistent
+difficulty: subtle
+checklist_ids:
+- ops-description
+description: 'Table 3-1: the Heap Leach Facility row is 552.6 acres (was 516.2) in the proposed and total columns, but
+  the Total Process subtotal is still 639.4, so the process rows now sum to about 676 acres. Appendix 1.2 still gives
+  516.2.'
+expected_finding: 'Table 3-1 does not add up: the heap leach facility (552.6 ac) makes the process facilities rows sum
+  to ~675.8 ac against the stated 639.4 Total Process; the Appendix 1.2 disturbance summary gives the heap as 516.2
+  ac.'
+tells: Only visible by summing the table or comparing it with Appendix 1.2.
+edits:
+- file: body.md
+  find: '| Heap Leach Facility | 0.0 | 0.0 | 0.0 | 2.7 | 0.0 | 2.7 | -2.7 | 0.0 | -2.7 | 516.2 | 0.0 | 516.2 | 516.2 | 0.0
+    | 516.2 | 0.0 |'
+  replace: '| Heap Leach Facility | 0.0 | 0.0 | 0.0 | 2.7 | 0.0 | 2.7 | -2.7 | 0.0 | -2.7 | 552.6 | 0.0 | 552.6 | 552.6 |
+    0.0 | 552.6 | 0.0 |'
+related:
+- file: body.md
+  find: '| Total Process | 38.1 | 0.0 | 38.1 | 38.7 | 0.0 | 38.7 | -38.7 | 0.0 | -38.7 | 639.4 | 0.0 | 639.4 | 639.4 | 0.0
+    | 639.4 | 0.0 |'
+  note: Table 3-1 Total Process
+- file: appendix_1.md
+  find: '| Heap Leach Facility |  |  | 0.0 | 2.7 |  | 2.7 | -2.7 |  | -2.7 | 516.2 | 0.0 | 516.2 | 516.2 |  | 516.2 |  |'
+  note: Appendix 1.2 copy

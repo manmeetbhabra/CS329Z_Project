@@ -1,0 +1,7 @@
+--- gold/body.md
++++ RB-023/body.md
+@@ -1237,3 +1237,3 @@
+ 
+-Heap leach facility reclamation activities will commence once chemical stabilization of the spent heap material is achieved, and the heap surface is no longer needed for fluid management. Stabilization of the heap is defined under NAC445A.430 and 431 and BLM surface management regulations and is generally summarized as not having the potential to degrade waters of the state. The time required to drain the heap is conservatively estimated at approximately two years based on NGM’s observations of draindown performance at Gold Acres, Toiyabe, Pipeline, and the Cortez heaps; however, draindown time may vary depending on operational conditions, and excessive precipitation could increase heap leach draindown times.
++Heap leach facility reclamation activities will commence once chemical stabilization of the spent heap material is achieved, and the heap surface is no longer needed for fluid management. Stabilization of the heap is defined under NAC445A.430 and 431 and BLM surface management regulations and is generally summarized as not having the potential to degrade waters of the state. The time required to drain the heap is conservatively estimated at approximately two weeks based on NGM’s observations of draindown performance at Gold Acres, Toiyabe, Pipeline, and the Cortez heaps; however, draindown time may vary depending on operational conditions, and excessive precipitation could increase heap leach draindown times.
+ 

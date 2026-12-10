@@ -1,0 +1,22 @@
+id: RB-023
+type: implausible
+difficulty: easy
+checklist_ids:
+- ops-schedule
+description: The time to drain the heap after leaching stops is 'conservatively estimated at approximately two weeks'
+  (was two years) (§4.3).
+expected_finding: A 300-ft, 218-Mt cyanide heap cannot drain down in two weeks; the closure schedule built on it
+  (heap reclamation starting once draindown is achieved, within an up-to-three-year closure period) is unrealistic,
+  and it conflicts with the plan's own fluid management (forced evaporation, recirculation, ET cells monitored for up
+  to ten years) (§4.3).
+tells: '''Conservatively'' and ''based on observations at Gold Acres, Toiyabe, Pipeline and Cortez'' next to two
+  weeks.'
+rationale: Large heaps take years to drain; Nevada heap closures and NDEP's Heap Leach Draindown Estimator typically
+  show draindown flows for several years to decades, which is why the plan budgets interim fluid management, process
+  fluid stabilization and ET cells. The published plan estimated about two years.
+edits:
+- file: body.md
+  find: conservatively estimated at approximately two years
+  replace: conservatively estimated at approximately two weeks
+absent:
+- conservatively estimated at approximately two years

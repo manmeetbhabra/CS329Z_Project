@@ -1,0 +1,7 @@
+--- gold/body.md
++++ RB-017/body.md
+@@ -1457,3 +1457,3 @@
+ 
+-Reclamation costs for WRF are calculated in the Waste Rock Dumps worksheet of the RCE. The WRF design at full build-out was used for input data (i.e., bench heights, mid-bench lengths, haul distance, and surface areas) using 50-foot bench heights and regrading the lift/bench to a final overall slope of 3.0H:1V. Growth media placement (24 inches), ripping and scarifying flat areas, and revegetation using Mix 2 is also included. Figure 8-1 in Appendix 8 illustrates the WRF design configurations and input parameters used in the RCE.
++Reclamation costs for WRF are calculated in the Waste Rock Dumps worksheet of the RCE. The WRF design at full build-out was used for input data (i.e., bench heights, mid-bench lengths, haul distance, and surface areas) using 50-foot bench heights and regrading the lift/bench to a final overall slope of 3.0H:1V. Growth media placement (12 inches), ripping and scarifying flat areas, and revegetation using Mix 2 is also included. Figure 8-1 in Appendix 8 illustrates the WRF design configurations and input parameters used in the RCE.
+ 

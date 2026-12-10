@@ -1,0 +1,24 @@
+id: RB-021
+type: implausible
+difficulty: easy
+checklist_ids:
+- pf-public-safety
+description: Post-mining pit safety berms are 'about one foot in height, with a base width of three feet' (was six
+  feet high, 16-ft base) in §4.15, and the Pits cost worksheet builds 'one-foot high' berms (§6.7).
+expected_finding: A one-foot berm cannot stop people, vehicles or livestock from reaching the pit crests, so the open
+  pits (including the Gold Pan pit lake) are effectively unprotected after closure (§4.15, §6.7).
+tells: A 'safety barrier' to 'control access by people, livestock, and most wildlife' that is one foot high.
+rationale: Pit-perimeter safety berms in Nevada are normally about 6 ft high (the published plan's value), with boulder
+  or fence barriers where needed; MSHA berms on roads must be at least mid-axle height of the largest vehicle. A berm
+  one foot high with a three-foot base is stepped over by people and livestock and driven over by vehicles.
+edits:
+- file: body.md
+  find: Berms will generally be about six feet in height, with a base width of 16 feet
+  replace: Berms will generally be about one foot in height, with a base width of three feet
+- file: body.md
+  find: constructing and revegetating six-foot high soil berms
+  replace: constructing and revegetating one-foot high soil berms
+absent:
+- six feet in height
+- six-foot high soil berms
+- base width of 16 feet

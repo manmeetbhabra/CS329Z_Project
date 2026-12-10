@@ -1,0 +1,29 @@
+id: RB-008
+type: missing
+difficulty: subtle
+checklist_ids:
+- imp-schedule-notify
+description: Every provision for notifying BLM of a temporary closure is removed. §3.15.11 now notifies only the
+  NDEP within 30 days and gives the supervisory personnel list only to the NDEP; the §4.20 paragraph committing
+  to notify BLM within 30 days under 43 CFR 3809.401(b)(5) is deleted.
+expected_finding: The interim management plan has no provision for notifying BLM of unplanned or extended
+  temporary closures (43 CFR 3809.401(b)(5)); §3.15.11 and §4.20 describe notification of the NDEP only.
+tells: NDEP notifications remain (30 days in §3.15.11, seasonal closure, 90 days under NAC 519A.320 in §4.20), which
+  can look sufficient; BLM still reviews permanent-closure procedures.
+edits:
+- file: body.md
+  find: NGM will notify the NDEP and the BLM within 30 days of the temporary closure
+  replace: NGM will notify the NDEP within 30 days of the temporary closure
+- file: body.md
+  find: NGM will supply the BLM and the NDEP with a list of supervisory personnel
+  replace: NGM will supply the NDEP with a list of supervisory personnel
+- file: body.md
+  find: |+
+    Per 43 CFR §3809.401(b) (5); (ii) NGM will notify the BLM within 30 days and submit a modification to the interim closure plan if the plan does not address the circumstances of the closure.
+
+  replace: ''
+absent:
+- NDEP and the BLM within 30 days
+- notify the BLM within 30 days
+- supply the BLM
+- 3809.401(b) (5)

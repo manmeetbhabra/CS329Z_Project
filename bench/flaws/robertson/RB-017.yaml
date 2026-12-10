@@ -1,0 +1,30 @@
+id: RB-017
+type: inconsistent
+difficulty: medium
+checklist_ids:
+- rec-topsoil
+- cost-estimate
+description: §6.4 says the WRF reclamation cost includes growth media placement of 12 inches; §3.9.6 and §4.1.1
+  commit to a 24-inch cover on the WRF, as do §4.7 and Appendix 2.
+expected_finding: 'WRF growth media cover conflicts: 12 inches in §6.4 (the Waste Rock Dumps cost worksheet) vs 24
+  inches in §3.9.6, §4.1.1 and §4.7, so the bond would cover only half the committed cover.'
+tells: §6.5, right below, still uses 24 inches for the heap.
+edits:
+- file: body.md
+  find: Growth media placement (24 inches), ripping and scarifying flat areas, and revegetation using Mix 2 is also
+    included. Figure 8-1 in Appendix 8 illustrates the WRF
+  replace: Growth media placement (12 inches), ripping and scarifying flat areas, and revegetation using Mix 2 is also
+    included. Figure 8-1 in Appendix 8 illustrates the WRF
+related:
+- file: body.md
+  find: A minimum of 24 inches of cover will be placed on the heap and WRF.
+  note: §3.9.6
+- file: body.md
+  find: a 24-inch cover will be placed on both the heap and WRF
+  note: §4.1.1
+- file: body.md
+  find: to a thickness of approximately 24 inches
+  note: §4.7
+- file: appendix_2_summary.md
+  find: covered with 24 inches of alluvium/growth medium
+  note: Appendix 2 closure
