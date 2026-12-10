@@ -139,13 +139,17 @@ class PlanSearch:
 
         A section reference counts as existing if that section number is a heading in the same
         file or in body.md (appendices often cite the plan body). An appendix reference exists if
-        the case has that appendix's file. "Section 3.0" is read as "3"; "Section 3809.401" (a CFR
+        the case has that appendix's file. A plan names its appendices one way, by letter or by
+        number; a reference in the other style is to a sub-document's own appendix (Robertson's
+        Appendix 3, a stormwater plan, has its own Appendices A-G), so it is skipped.
+        "Section 3.0" is read as "3"; "Section 3809.401" (a CFR
         paragraph) is skipped. A figure reference exists if the case has figures.md and its table
         lists that figure number (TP-004 deletes figures.md, so ~110 body references dangle).
         Computed once, then cached.
         refs() on TP-000 -> 218 Refs (101 of them "Figure N" in body.md), starting  Ref("section", "6", "Section 6", Location("body.md", None, (8,)), True)"""
         if self._refs is None:
             appendices = {_appendix_letter(f): f for f in self.index.files if _appendix_letter(f)}
+            styles = {_id_style(a) for a in appendices}
             figures = _figure_numbers(self.index.text(FIGURES_FILE)) if FIGURES_FILE in self.index.files else set()
             out = []
             for file in self.index.files:
@@ -164,6 +168,8 @@ class PlanSearch:
                     letter = m.group(1)
                     if _appendix_letter(file) == letter:
                         continue                                   # an appendix naming itself
+                    if styles and _id_style(letter) not in styles:
+                        continue                                   # a sub-document's own appendix
                     target = appendices.get(letter, f"appendix_{letter}.md")
                     out.append(Ref("appendix", target, m.group(0),
                                    self.index.locate(file, m.start(), m.end()), letter in appendices))
@@ -299,3 +305,8 @@ def _appendix_letter(file: str) -> str | None:
     """"appendix_E.md" -> "E";  "appendix_B_summary.md" -> "B";  "appendix_3.md" -> "3";  "body.md" -> None"""
     m = re.match(r"appendix_([A-Z]|\d{1,2})(?:_|\.)", file)
     return m.group(1) if m else None
+
+
+def _id_style(appendix_id: str) -> str:
+    """"E" -> "letter";  "3" -> "number" """
+    return "number" if appendix_id.isdigit() else "letter"

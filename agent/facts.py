@@ -145,7 +145,9 @@ def canonical_value(f: Fact) -> tuple[float, float] | None:
 
 _STOP = {"the", "and", "of", "for", "per", "approximately", "approx", "about", "each", "will", "be", "a", "an",
          "to", "in", "on", "at", "by", "is", "are", "with", "from", "proposed", "estimated", "project's"}
-GENERIC_SUBJECTS = {"project", "plan", "mine", "site", "operation", "operations", "lnc", "facility", "proposed action"}
+# Subjects that mean the whole project. The plan's operator ("LNC", "NGM") is one too; it is read
+# from the plan (operator_subjects), not listed here.
+GENERIC_SUBJECTS = frozenset({"project", "plan", "mine", "site", "operation", "operations", "facility", "proposed action"})
 ATTRIBUTE_JACCARD = 0.5
 SUBJECT_JACCARD = 0.5
 
@@ -164,19 +166,48 @@ def _jaccard(a: frozenset, b: frozenset) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
-def same_subject(a: str, b: str) -> bool:
+_COMPANY = re.compile(r"((?:[A-Z][A-Za-z&]*\.?\s+){1,6})(LLC|L\.L\.C\.|Inc\.?|Corp\.?|Corporation|Company|Co\.|Ltd\.?|Limited)"
+                      r",?\s*\(\s*[\"“]?([A-Z]{2,6})[\"”]?\s*\)")
+
+
+def operator_subjects(text: str) -> frozenset[str]:
+    """The operator's short name, as a generic subject: the first company the plan introduces with
+    an abbreviation made of its initials, which is the company submitting the plan.
+    "Lithium Nevada Corp. (LNC), a wholly owned subsidiary of …" -> {"lnc"}
+    "Nevada Gold Mines LLC (NGM) prepared this …" -> {"ngm"};   no such company -> set()"""
+    for m in _COMPANY.finditer(text):
+        words, suffix, abbr = m.group(1).split(), m.group(2), m.group(3)
+        for k in (len(abbr), len(abbr) - 1):                     # "NGM" = Nevada Gold Mines; "LNC" = Lithium Nevada Corp.
+            name = words[-k:] if 0 < k <= len(words) else []
+            initials = "".join(w[0] for w in name) + ("" if k == len(abbr) else suffix[0])
+            if name and initials.upper() == abbr:
+                return frozenset({abbr.lower()})
+    return frozenset()
+
+
+def plan_subjects(index: PlanIndex) -> frozenset[str]:
+    """GENERIC_SUBJECTS plus the operator named in this plan's body."""
+    body = index.text("body.md") if "body.md" in index.files else ""
+    return GENERIC_SUBJECTS | operator_subjects(body)
+
+
+def _generic(words: frozenset, generic: frozenset) -> bool:
+    return not words or " ".join(sorted(words)) in generic
+
+
+def same_subject(a: str, b: str, generic: frozenset = GENERIC_SUBJECTS) -> bool:
     """"West WRSF" ~ "the West WRSF facility"; "Project" ~ "the Project"; "Project" !~ "CTFS"."""
     wa, wb = _words(a), _words(b)
-    ga, gb = (" ".join(sorted(wa)) in GENERIC_SUBJECTS or not wa), (" ".join(sorted(wb)) in GENERIC_SUBJECTS or not wb)
+    ga, gb = _generic(wa, generic), _generic(wb, generic)
     if ga or gb:
         return ga and gb
     return wa <= wb or wb <= wa or _jaccard(wa, wb) >= SUBJECT_JACCARD
 
 
-def _generic_or_empty(a: str, b: str) -> bool:
+def _generic_or_empty(a: str, b: str, generic: frozenset = GENERIC_SUBJECTS) -> bool:
     """True if either subject is generic ("Project", "the mine"): with an identical attribute it may
     be the same fact as a specific subject ("Project mine life" vs "open pit mine life")."""
-    return any(" ".join(sorted(_words(s))) in GENERIC_SUBJECTS or not _words(s) for s in (a, b))
+    return any(_generic(_words(s), generic) for s in (a, b))
 
 
 def same_attribute(a: str, b: str) -> bool:
@@ -185,7 +216,7 @@ def same_attribute(a: str, b: str) -> bool:
     return wa == wb or _jaccard(wa, wb) >= ATTRIBUTE_JACCARD
 
 
-def group_facts(facts: list[PlacedFact]) -> list[list[PlacedFact]]:
+def group_facts(facts: list[PlacedFact], generic: frozenset = GENERIC_SUBJECTS) -> list[list[PlacedFact]]:
     """Copies of the same fact: same canonical unit, same attribute (Jaccard >= 0.5 on content words)
     and compatible subjects. Single-link groups (union-find) within each unit.
     [mine life 41 yr (Summary), mine life 41 yr (§3.3.2), mine life 45 yr (§3.4), phase 1 duration 4 yr]
@@ -208,8 +239,8 @@ def group_facts(facts: list[PlacedFact]) -> list[list[PlacedFact]]:
             for y in range(x + 1, len(idx)):
                 fb = facts[idx[y]].fact
                 if same_attribute(fa.attribute, fb.attribute) and (
-                        same_subject(fa.subject, fb.subject)
-                        or (_words(fa.attribute) == _words(fb.attribute) and _generic_or_empty(fa.subject, fb.subject))):
+                        same_subject(fa.subject, fb.subject, generic)
+                        or (_words(fa.attribute) == _words(fb.attribute) and _generic_or_empty(fa.subject, fb.subject, generic))):
                     parent[find(idx[x])] = find(idx[y])
     groups: dict[int, list[PlacedFact]] = {}
     for idx in by_unit.values():
@@ -232,7 +263,8 @@ def whole_unit(f: Fact) -> Fact:
     return f
 
 
-def subject_groups(facts: list[PlacedFact], sizes: tuple[int, int] = TOTAL_GROUP_SIZES) -> list[list[PlacedFact]]:
+def subject_groups(facts: list[PlacedFact], sizes: tuple[int, int] = TOTAL_GROUP_SIZES,
+                   generic: frozenset = GENERIC_SUBJECTS) -> list[list[PlacedFact]]:
     """Quantities about one subject in one unit, whatever their attribute: where a total and its
     parts can be (TP-027: "waste rock generated 210.2 M CY", "waste rock placed in the pit 144.3
     M CY", "waste rock from the pit to the WRSFs 45.9 M CY"). Single-link on same_subject within a
@@ -258,7 +290,7 @@ def subject_groups(facts: list[PlacedFact], sizes: tuple[int, int] = TOTAL_GROUP
     for idx in by_unit.values():
         for x in range(len(idx)):
             for y in range(x + 1, len(idx)):
-                if same_subject(facts[idx[x]].fact.subject, facts[idx[y]].fact.subject):
+                if same_subject(facts[idx[x]].fact.subject, facts[idx[y]].fact.subject, generic):
                     parent[find(idx[x])] = find(idx[y])
     groups: dict[int, list[PlacedFact]] = {}
     for idx in by_unit.values():
@@ -353,19 +385,54 @@ def _cell_number(cell: str) -> float | None:
 
 
 _TOTAL_ROW = re.compile(r"^\s*\**\s*(grand\s+)?total\b", re.I)
+_DASH = ("-", "–", "—", "--")
+
+
+def _total_cell(cell: str) -> float | None:
+    """A total row's cell as a number. A dash in a total row means the column is not totalled
+    (lengths, depths), not a total of 0: "| Total | - | - | 101,073,763 |" totals only the last column."""
+    return None if re.sub(r"\s*\[\d+\]", "", cell).strip() in _DASH else _cell_number(cell)
+
+
+def _column_sums(total_row: list[str], rows: list[list[str]], tol: float):
+    """For each column the total row can be checked on (its cell and every part are numbers):
+    (column, parts, sum of parts, total, whether they agree)."""
+    for col in range(1, len(total_row)):
+        total = _total_cell(total_row[col])
+        parts = [_cell_number(r[col]) if col < len(r) else None for r in rows]
+        if total is None or not parts or any(p is None for p in parts):
+            continue
+        s = sum(parts)
+        yield col, parts, s, total, abs(s - total) <= tol * max(abs(total), 1.0)
+
+
+def _fits(total_row: list[str], rows: list[list[str]], tol: float) -> bool:
+    return bool(rows) and all(ok for *_, ok in _column_sums(total_row, rows, tol))
 
 
 def table_total_checks(text: str, tol: float = 0.005) -> list[str]:
-    """Markdown tables whose 'Total' row disagrees with the sum of the rows above it (since the
-    header or the previous total), column by column. Plain arithmetic, as notes for the reader.
-    -> ['Table row "Total": column "Acres" rows sum to 5,995.0 but the total says 5,545.0']"""
+    """Markdown tables whose 'Total' row disagrees with the rows it adds up, column by column.
+    Plain arithmetic, as notes for the reader.
+    -> ['Table row "Total": column "Acres" rows sum to 5,995.0 but the total says 5,545.0']
+
+    A total row may add up any of three spans, and is flagged only if it fits none of them:
+      - the rows since the header or the previous total row;
+      - its group: the rows since the last label row (a row with only a name, "| Pits | | |"),
+        so "Total Process" adds up the rows under "Process Facilities", not a loose row before it;
+      - for a grand total, the subtotals plus the rows no subtotal covers (Table 3-1 of a plan
+        with "Total Pits", "Total Roads", … and a final "Total").
+    A row that fits none is taken to add up the span whose sum comes closest to it, and its note
+    gives that span's sum: RB-019 raises one heap leach row, and "Total Process" is reported
+    against the three rows under "Process Facilities"."""
     notes = []
-    rows: list[list[str]] = []
     header: list[str] = []
+    since: list[list[str]] = []      # rows since the header or the last total row
+    group: list[list[str]] = []      # rows since the last label row or total row (a suffix of since)
+    items: list[list[str]] = []      # what a grand total adds up: subtotal rows and rows no subtotal covers
     for line in text.splitlines() + [""]:
         s = line.strip()
         if not (s.startswith("|") and s.endswith("|")):
-            rows, header = [], []
+            header, since, group, items = [], [], [], []
             continue
         cells = [c.strip() for c in s.strip("|").split("|")]
         if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
@@ -374,21 +441,40 @@ def table_total_checks(text: str, tol: float = 0.005) -> list[str]:
             header = cells
             continue
         if cells and _TOTAL_ROW.match(cells[0]):
-            for col in range(1, len(cells)):
-                total = _cell_number(cells[col])
-                parts = [_cell_number(r[col]) if col < len(r) else None for r in rows]
-                if total is None or len(parts) < 2 or any(p is None for p in parts):
-                    continue                                            # only columns that are fully numeric
-                if sum(1 for p in parts if p) < 2:
-                    continue                                            # mostly dashes/zeros: nothing to add up
-                s_ = sum(parts)
-                if abs(s_ - total) > tol * max(abs(total), 1.0):
-                    name = header[col] if col < len(header) else f"column {col + 1}"
-                    notes.append(f'Table row "{cells[0]}": column "{name}" rows sum to {s_:,.1f} '
-                                 f"but the total says {total:,.1f}")
-            rows = []
-        elif any(c for c in cells[1:]):                                 # skip label rows ("Proposed Project | | |")
-            rows.append(cells)
+            spans = {"since": since}
+            if len(group) < len(since):
+                spans["group"] = group
+            if items:
+                spans["all"] = items + since
+            kind = next((k for k, rows in spans.items() if _fits(cells, rows, tol)), None)
+            if kind is None:
+                misses = {}                                             # span -> (how far off, notes)
+                for k, rows in spans.items():
+                    off, found = 0.0, []
+                    for col, parts, sum_, total, ok in _column_sums(cells, rows, tol):
+                        off += abs(sum_ - total) / max(abs(total), 1.0)
+                        if ok or len(parts) < 2 or sum(1 for p in parts if p) < 2:
+                            continue                                    # mostly dashes/zeros: nothing to add up
+                        name = header[col] if col < len(header) else f"column {col + 1}"
+                        found.append(f'Table row "{cells[0]}": column "{name}" rows sum to {sum_:,.1f} '
+                                     f"but the total says {total:,.1f}")
+                    if found:
+                        misses[k] = (off, found)
+                if misses:
+                    kind = min(misses, key=lambda k: misses[k][0])
+                    notes += misses[kind][1]
+            if kind == "group":
+                items += since[:len(since) - len(group)] + [cells]      # a subtotal of its group
+            elif kind == "all":
+                items = []                                              # a grand total ends the run of subtotals
+            else:
+                items += [cells]
+            since, group = [], []
+        elif any(c for c in cells[1:]):
+            since.append(cells)
+            group.append(cells)
+        else:
+            group = []                                                  # a label row ("Proposed Project | | |") starts a group
     return notes
 
 

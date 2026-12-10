@@ -339,6 +339,17 @@ def test_agent_code_never_touches_the_hidden_side():
     assert not offenders, f"agent/ must not reference the answer key, flaws, labels, diffs or bench code: {offenders}"
 
 
+def test_appendix_refs_in_the_other_style_belong_to_a_sub_document():
+    """Robertson numbers its appendices; its stormwater plan (appendix_3.md) cites its own Appendices A-G."""
+    from agent.plan import PlanIndex
+    from agent.search import PlanSearch
+    root = Path(__file__).resolve().parents[1] / "bench" / "cases" / "robertson_clean"
+    missing = PlanSearch(PlanIndex.load(root / "RB-000")).missing_refs()
+    assert not [r for r in missing if r.kind == "appendix"]
+    deleted = PlanSearch(PlanIndex.load(root / "RB-001")).missing_refs()      # Appendix 1 deleted
+    assert {r.target for r in deleted if r.kind == "appendix"} == {"appendix_1.md"}
+
+
 def test_appendix_refs_and_files_may_be_numbered():
     """Robertson numbers its appendices ("Appendix 3", appendix_3.md); Thacker Pass letters them."""
     from agent.search import APPENDIX_REF, _appendix_letter

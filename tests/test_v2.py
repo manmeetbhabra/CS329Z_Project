@@ -236,3 +236,32 @@ def test_a_unit_word_left_in_the_value_is_moved_back_to_the_unit():
     split = [PlacedFact(whole_unit(pf.fact).model_copy(update={"value": pf.fact.value + " M", "unit": "CY"}),
                         pf.file, pf.section, pf.pages) for pf in WASTE[:2]] + WASTE[2:]
     assert len(subject_groups(split)) == 1
+
+
+def test_table_totals_read_subtotals_and_dash_totals():
+    """Label rows start groups; "Total X" adds up its group; the grand total adds up the subtotals
+    and the rows no subtotal covers. A dash in a total row means "not totalled"."""
+    table = ("| Type | Acres |\n|---|---|\n| Pits | |\n| Pit A | 10.0 |\n| Pit B | 5.0 |\n| Total Pits | 15.0 |\n"
+             "| Waste Rock | |\n| WRF | 7.0 |\n| Process | |\n| Heap | 20.0 |\n| Pond | 2.0 |\n"
+             "| Total Process | 22.0 |\n| Total | 44.0 |")
+    assert table_total_checks(table) == []
+    bad = table.replace("| Heap | 20.0 |", "| Heap | 24.0 |")
+    assert table_total_checks(bad) == ['Table row "Total Process": column "Acres" rows sum to 26.0 but the total says 22.0']
+    assert table_total_checks(table.replace("| Total | 44.0 |", "| Total | 40.0 |")) == \
+        ['Table row "Total": column "Acres" rows sum to 44.0 but the total says 40.0']
+    ponds = "| Pond | Depth (ft) | Gallons |\n|---|---|---|\n| A | 32 | 100 |\n| B | 32 | 50 |\n| Total | - | 150 |"
+    assert table_total_checks(ponds) == []
+
+
+def test_robertson_control_tables_add_up():
+    ix = PlanIndex.load(ROOT / "bench" / "cases" / "robertson_clean" / "RB-000")
+    assert [n for c in ix.chunks for n in table_total_checks(PAGE_MARKER.sub(" ", ix.chunk_text(c)))] == []
+
+
+def test_operator_is_a_generic_subject():
+    from agent.facts import operator_subjects, same_subject, plan_subjects
+    assert operator_subjects("Lithium Nevada Corp. (LNC), a wholly owned subsidiary of Lithium Americas Corp. (LAC)") == {"lnc"}
+    assert operator_subjects("the Bureau of Land Management (BLM). Nevada Gold Mines LLC (NGM) prepared") == {"ngm"}
+    assert operator_subjects("no company here (ABC)") == frozenset()
+    generic = plan_subjects(PlanIndex.load(ROOT / "bench" / "cases" / "robertson_clean" / "RB-000"))
+    assert same_subject("NGM", "the Project", generic) and not same_subject("NGM", "the Project")

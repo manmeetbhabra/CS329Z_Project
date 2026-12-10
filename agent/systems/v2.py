@@ -27,7 +27,7 @@ from pydantic import BaseModel
 from agent.anchor import anchor
 from agent.checklist import render_catalog
 from agent.facts import (Fact, Group, PlacedFact, code_notes, disagreements, group_facts, numeric_chunks,
-                         fmt_number, subject_groups, sum_mismatch)
+                         fmt_number, plan_subjects, subject_groups, sum_mismatch, GENERIC_SUBJECTS)
 from agent.plan import PAGE_MARKER, Chunk, PlanIndex
 from agent.report import FlagDraft, to_report
 from agent.systems.v1 import PlanReviewer
@@ -214,7 +214,8 @@ class ValueReviewer(dspy.Module):
                 local.append({**d, "confidence": _conf(d.get("confidence")), "file": c.file, "section": c.section,
                               "chunk_id": c.id, "path": "value-local"})
 
-        groups = sorted(disagreements(group_facts(facts)), key=lambda g: -len({pf.place for pf in g.facts}))[:MAX_GROUPS]
+        generic = plan_subjects(index)
+        groups = sorted(disagreements(group_facts(facts, generic)), key=lambda g: -len({pf.place for pf in g.facts}))[:MAX_GROUPS]
         judged = self.check_conflict.batch(
             [dspy.Example(statements=render_group(g), catalog=catalog).with_inputs("statements", "catalog")
              for g in groups], num_threads=self.threads, disable_progress_bar=True, max_errors=len(groups) + 1) if groups else []
@@ -273,7 +274,7 @@ class ValueReviewer(dspy.Module):
         whole sentence from the plan (sentence_around), so the model sees where an amount goes.
         -> (findings, log rows)
         TP-027: 210.2 M CY (§3.4) vs 144.3 + 45.9 = 190.2 -> an inconsistent finding at §3.4."""
-        groups = subject_groups(facts)
+        groups = subject_groups(facts, generic=plan_subjects(index) if index is not None else GENERIC_SUBJECTS)
         if not groups:
             return [], []
         judged = self.check_total.batch(
