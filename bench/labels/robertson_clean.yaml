@@ -1,0 +1,32 @@
+# Labels for the DEVELOPMENT-ONLY repaired variant of the Robertson Mine plan (corpus/robertson/gold_clean/,
+# built by prep.build_clean from gold/ + corpus/robertson/repairs.yaml).
+#
+# Every known gap of the published plan is repaired, so this variant has no known gaps: on the
+# clean control every flag is a false alarm, and each flawed case contains exactly one
+# deficiency. Only the gaps we know of are repaired, so treat a confident false alarm here as a
+# possible new gap and check it against the unrepaired plan.
+#
+# Robertson is the HELD-OUT test plan: like robertson.yaml, read this only to build and score
+# test cases, never to tune or develop systems.
+#
+# Everything not listed here is inherited from robertson.yaml (`extends`). Official scores use
+# the unrepaired bench (plan id robertson), never this one.
+
+plan: robertson_clean
+extends: robertson
+gold: corpus/robertson/gold_clean
+flaws: robertson
+
+items:
+  ops-water-management:  {status: present, evidence: "body.md §3.8 p29 (repair R-04a): ~1,500 gpm average demand, uses, supply from dewatering/raw water well/Cortez water; §3.13.5 p37 (R-04b): Basin 54 water rights, NDWR permits; §3.9.1 p30; appendix_3.md (SWPPP)"}
+  ops-quality-assurance: {status: present, evidence: "body.md §3.13.2 p36 (repair R-01a): CQA plan, independent Nevada PE, subgrade/GCL/HDPE seam/leak detection/concrete testing, certified CQA report before solution; §4.8.2 p54 (R-01b): interim reclamation checks"}
+  rec-pit-backfill:      {status: present, evidence: "body.md §4.15 p56 (repair R-05): Gold Pan backfill evaluated, economic (rehandling, resource access), environmental (pit lake study, terminal sink) and safety factors; Porphyry partial backfill §4.15, §3.4 p22"}
+  rec-riparian:          {status: present, evidence: "body.md §4.17 p57 (repair R-06): Indian Creek outside disturbance, SWPPP BMPs, drawdown contingency mitigation methods; §3.15.9 p41"}
+  rec-revegetation:      {status: present, evidence: "body.md §4.16 p57 (repair R-02): Nevada revegetation guidelines, reference areas, perennial cover at least 70 percent of reference; §4.1.2 p49; Tables 4-1, 4-2 p50-51"}
+  mon-details:           {status: present, evidence: "body.md §3.15.9 p41 (repair R-09a): Robertson wells up/downgradient of HLF, ponds, ore stockpiles, WRF; quarterly Profile I; response to confirmed exceedances; §3.15.10 p42 (R-09b); appendix_2_summary.md (waste rock quarterly ABA/MWMP); appendix_7.md §4.1"}
+  mon-water:             {status: present, evidence: "body.md §3.15.9 p41 (repair R-09a): Robertson groundwater wells, quarterly Profile I and water levels, comparison with standards and background; §4.16 p57 (R-35a): post-closure quarterly for at least three years"}
+  imp-stabilize:         {status: present, evidence: "body.md §3.15.11 p43 (repair R-07a): scaling, crest/ramp berms, continued slope monitoring, monthly pit-wall inspections, dewatering, barricading; §4.20 p58 (R-07b)"}
+  imp-monitoring:        {status: present, evidence: "body.md §3.15.11 p43 (repairs R-08a, R-08b): daily/weekly facility inspections, weekly leak detection, quarterly groundwater and BMPs; §4.20 p58 (R-08c-e)"}
+  baseline-environment:  {status: present, evidence: "body.md §2.7 p18 (repair R-03): baseline studies 2018-2023 submitted to BLM (biology, cultural, geochemistry, water, climate, soils/weeds); §3.1 p19; §3.15.14 p44-46"}
+
+known_gaps: []

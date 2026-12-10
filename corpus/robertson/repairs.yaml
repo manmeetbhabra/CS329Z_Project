@@ -1,0 +1,716 @@
+# Repairs that turn the gold set into gold_clean/: a DEVELOPMENT-ONLY variant of the Robertson Mine
+# Plan of Operations in which the published plan's known gaps (bench/labels/robertson.yaml, known_gaps
+# KG-01..KG-37; KG-22 retired) are fixed with plausible plan text written for this project. It is not
+# NGM's or SRK's text. Official scores use the unrepaired gold set.
+# Each repair: id (R-NN keyed to the gap number, a/b/c for several edits), gap (KG id), note, file,
+# find (exact, must match once in the gold file), replace.
+# Rules: edit gold files only (never the hand-written figures.md, appendix_2_summary.md, appendix_5.md);
+# reuse values already in the plan; where copies conflict, make the minority copy agree with the
+# primary copy (usually the body text or its tables); new numbers only for missing elements, few and
+# typical; absent documents get the smallest honest text fix; page markers are never deleted.
+# Apply with: uv run python -m prep.build_clean corpus/robertson
+
+# --- KG-01 construction QA (missing)
+- id: R-01a
+  gap: KG-01
+  note: Construction quality assurance for the heap liner, ponds and vaults added to §3.13.2.
+  file: body.md
+  find: |-
+    NGM will also use an internal disturbance permitting system to protect cultural, water, and biological resources.
+  replace: |-
+    NGM will also use an internal disturbance permitting system to protect cultural, water, and biological resources.
+
+    Construction of the heap leach pad liner system, process ponds, solution vaults, and other process components regulated under the WPCP will be performed under a construction quality assurance (CQA) plan, which will be submitted to the NDEP with the final designs. An independent CQA engineer, registered as a professional engineer in Nevada, will observe and document construction and perform or oversee the testing, including compaction and moisture testing of the prepared subgrade and low-permeability soil liner, conformance testing of the geosynthetic clay liner and HDPE geomembrane, non-destructive testing of all geomembrane seams and destructive testing of seam samples at the frequency specified in the CQA plan, verification of the leak detection and collection systems, and slump and compressive strength testing of the vault concrete. Deficiencies will be repaired and retested before the work is accepted. On completion of each component, a CQA report certified by the CQA engineer, with the test results and as-built drawings, will be submitted to the NDEP and the BLM, and process solution will not be introduced to that component until the NDEP has accepted the report.
+- id: R-01b
+  gap: KG-01
+  note: Interim QA of concurrent reclamation until the FPPC reclamation QA plan exists (§4.8.2).
+  file: body.md
+  find: |-
+    A quality assurance plan for reclamation activities will be developed as part of the FPPC and submitted to the BLM and the NDEP.
+  replace: |-
+    A quality assurance plan for reclamation activities will be developed as part of the FPPC and submitted to the BLM and the NDEP. Until then, NGM will check concurrent reclamation by surveying regraded slopes to confirm the design slopes and verifying cover and growth media thickness by survey or test pits, and will document the results in the annual reclamation report submitted to the BLM and the NDEP.
+
+# --- KG-02 revegetation success criteria (missing)
+- id: R-02
+  gap: KG-02
+  note: Revegetation success standard (Nevada revegetation guidelines, reference areas, 70 percent of reference cover) in §4.16.
+  file: body.md
+  find: |-
+    conducted annually for a minimum of three years or until the revegetation standards have been met, as determined by BLM and NDEP.
+  replace: |-
+    conducted annually for a minimum of three years or until the revegetation standards have been met, as determined by BLM and NDEP. Revegetation success will be evaluated according to the Guidelines for Successful Revegetation for the Nevada Division of Environmental Protection, the Bureau of Land Management, and the USDA Forest Service. Reference areas of undisturbed vegetation with similar elevation, aspect, and soils will be selected near the Project in consultation with the BLM. A reclaimed area will be considered successfully revegetated when its perennial plant cover is at least 70 percent of the perennial cover of the reference area, the plant community consists predominantly of seeded or desirable native species with shrubs, forbs, and grasses represented, noxious weeds are controlled, and the surface shows no active rill or gully erosion. Areas that do not meet the standard after three growing seasons will be reseeded or otherwise treated, and monitoring will continue until the standard is met.
+
+# --- KG-03 baseline (vague)
+- id: R-03
+  gap: KG-03
+  note: New §2.7 summarizing the completed baseline studies and their submission to the BLM.
+  file: body.md
+  find: |-
+    <!-- page 19 -->
+
+    ## 3 Proposed Operations
+  replace: |-
+    ### 2.7 Baseline Environmental Studies
+
+    Baseline studies of the Plan area were completed between 2018 and 2023 to support the NEPA analysis for the Project, and the reports have been submitted to the BLM. They include:
+
+    - Biological resources: vegetation, wildlife, and special status species surveys in 2018 and 2020 and surveys of the historic mine workings in 2019 and 2020 (Stantec 2020, 2021), which documented greasewood, sagebrush, and saltbush communities, golden eagle nests in and near the Project Area, the Indian Creek greater sage-grouse lek, pygmy rabbit and burrowing owl habitat, and bat use of the historic workings;
+    - Cultural resources: cultural resource inventories of the proposed disturbance under the Programmatic Agreement (Appendix 5), which identified one cultural site within the Project area that will be avoided (Section 3.15.1);
+    - Geology and geochemistry: geologic mapping and static and kinetic testing of the waste rock and ore (Section 3.1; Waste Rock Management Plan, Appendix 2);
+    - Water resources: groundwater levels and quality from monitoring and exploration wells, the ephemeral drainages of the site, and Indian Creek (Section 2.5.8), together with modeling of the groundwater drawdown from the Project dewatering (Section 3.15.9);
+    - Climate: precipitation and evaporation records from the NGM Pipeline meteorological station, about three miles north of the mine (Appendix 3); and
+    - Soils and noxious weeds: growth media availability (Section 4.1.1) and noxious weed inventories (Appendix 7).
+
+    The baseline data were used to site the facilities, to design the environmental protection measures in Section 3.15, and to select the reclamation seed mixes in Section 4.1.2.
+
+    <!-- page 19 -->
+
+    ## 3 Proposed Operations
+
+# --- KG-04 water use, balance, water rights (vague)
+- id: R-04a
+  gap: KG-04
+  note: Operational water demand and a simple water balance added at the end of §3.8.
+  file: body.md
+  find: |-
+    #### 3.8.1 Dewatering
+  replace: |-
+    Average water demand for the Project during operations is estimated at approximately 1,500 gpm (about 2,400 acre-feet per year). Most of this is heap leach make-up water, which replaces the moisture retained in the ore as it is stacked and wetted and the solution lost to evaporation from the heap and process ponds; the remainder is used for dust suppression on haul roads and in the crushing plant, for agglomeration, and for ancillary uses. Barren solution is recycled to the heap, so make-up water is needed only to replace these losses. Pit dewatering will supply up to about 625 gpm (Section 3.8.1), and the balance will come from the raw water well and from Cortez dewatering water. Any dewatering water not needed on site will be sent to the Pipeline Area 28 tailings storage facility (Section 3.13.5); no water will be discharged to surface drainages. Demand will be highest in summer, when evaporation and dust suppression needs peak.
+
+    #### 3.8.1 Dewatering
+- id: R-04b
+  gap: KG-04
+  note: Water rights identified (Basin 54, existing NGM permits, NDWR applications before pumping) in §3.13.5.
+  file: body.md
+  find: |-
+    As needed, dewatering water will be used for mining and processing or will be sent to the Pipeline Area 28 tailings storage facility.
+  replace: |-
+    As needed, dewatering water will be used for mining and processing or will be sent to the Pipeline Area 28 tailings storage facility. Water for the Project will be used under water rights held by NGM in the Crescent Valley Hydrographic Basin (Basin 54). Cortez dewatering water is used under NGM's existing NDWR permits for mining and milling purposes. Before pumping begins, NGM will apply to the NDWR (Table 3-8) for permits to appropriate water at, or to change the point of diversion of existing NGM rights to, the Robertson dewatering wells and raw water well, in an amount sufficient for the demand described in Section 3.8.
+
+# --- KG-05 pit backfill feasibility (vague)
+- id: R-05
+  gap: KG-05
+  note: Economic, environmental and safety factors of backfilling the Gold Pan Pit (§4.15).
+  file: body.md
+  find: |-
+    A post-mining pit lake at an elevation of 4,700 feet amsl and approximately 280 feet in depth is expected to form.
+  replace: |-
+    A post-mining pit lake at an elevation of 4,700 feet amsl and approximately 280 feet in depth is expected to form. Backfilling of the Gold Pan Pit was evaluated and is not proposed. The pit is mined until the end of the mine life, so backfill could not be placed concurrently; it would require rehandling waste rock from the WRF after mining, at a substantial cost and with added haulage, emissions, and disturbance that are not justified by an environmental benefit, and it would preclude future access to the remaining mineral resources below the pit. Pit lake water quality has been evaluated in a separate pit lake study using inputs from the Waste Rock Management Plan (Appendix 2). The pit lake is expected to act as a terminal sink, with evaporation drawing groundwater toward the pit, so pit lake water will not flow into the surrounding groundwater; the pit lake will be included in the post-closure monitoring required by the WPCP. A partial backfill would place waste rock below the recovered water table and was not favored for that reason. For safety, the pit will be enclosed by the perimeter berms and barricaded ramps described above, and the highwalls above the pit lake will be left at the stable final pit slopes (BGC 2021).
+
+# --- KG-06 riparian and wildlife habitat said not applicable (inconsistent)
+- id: R-06
+  gap: KG-06
+  note: §4.17 now addresses Indian Creek, the drawdown contingency mitigation and wildlife habitat rehabilitation.
+  file: body.md
+  find: |-
+    Riparian mitigation and wildlife habitat rehabilitation is not applicable to this reclamation plan (43 CFR §3809.401 (b)(3)).
+  replace: |-
+    No riparian areas or surface water bodies will be disturbed by the Project. Indian Creek, the only surface water body within one-half mile of the Plan boundary (Section 2.5.8), is outside the proposed disturbance and will be protected from sediment by the stormwater controls and BMPs described in the SWPPP (Appendix 3). If monitoring shows that flow in Indian Creek or another identified surface water is reduced by mine-induced groundwater drawdown, NGM will implement the site-specific contingency mitigation measures described in Section 3.15.9 (NGM and Nexus 2023). Depending on the water source, these include supplementing flow from a well or pipeline, improving or redeveloping the spring or stream source, fencing to protect riparian vegetation, and providing an alternative water source for livestock and wildlife, selected in coordination with the BLM and NDOW. Wildlife habitat will be rehabilitated as part of reclamation (43 CFR §3809.401(b)(3)): regraded facilities will be seeded with the shrub, forb, and grass mixes in Tables 4-1 and 4-2 to provide forage and cover for the post-mining land use of wildlife habitat (Section 4.4).
+
+# --- KG-07 pit-wall stabilization during temporary closure (vague)
+- id: R-07a
+  gap: KG-07
+  note: Pit-wall stabilization and inspection measures during an unplanned temporary closure (§3.15.11).
+  file: body.md
+  find: |-
+    No additional measures will be necessary to stabilize excavations and workings during an unplanned temporary closure.
+  replace: |-
+    During an unplanned temporary closure, NGM will maintain the stability of the open pits. Before mining stops, loose material will be scaled from active faces, and safety berms will be maintained at the pit crests and along the ramps. Slope movement monitoring of the pit highwalls (Section 3.15.5) will continue, and the pit walls, benches, and ramps will be inspected at least monthly and after any significant seismic event or heavy precipitation for tension cracks, raveling, or other signs of instability. Pit dewatering will continue as needed so that rising water does not reduce the stability of the lower pit walls. Any unstable area will be barricaded and stabilized by scaling, buttressing, or unloading before work resumes below it.
+- id: R-07b
+  gap: KG-07
+  note: §4.20 open-pit bullet points to the stabilization measures.
+  file: body.md
+  find: |-
+    - Open Pit: Berms or fences will be placed to help restrict access to bench face areas;
+  replace: |-
+    - Open Pit: Berms or fences will be placed to help restrict access to bench face areas, and the pit walls will be monitored, inspected, and stabilized as described in Section 3.15.11;
+
+# --- KG-08 closure-period monitoring frequency (missing)
+- id: R-08a
+  gap: KG-08
+  note: Inspection frequency of process facilities during temporary closure (§3.15.11).
+  file: body.md
+  find: |-
+    Maintenance and inspection of processing facilities will take place regularly to ensure
+  replace: |-
+    Processing facilities will be inspected daily while process solution is being circulated or held in the ponds, and at least weekly otherwise, to ensure
+- id: R-08b
+  gap: KG-08
+  note: Monitoring frequencies during temporary closure (leak detection weekly, groundwater quarterly, BMPs quarterly and after storms).
+  file: body.md
+  find: |-
+    groundwater, and other permitted solution monitoring will continue as outlined in the water pollution control permits and the IMP during the duration of the temporary closure.
+  replace: |-
+    groundwater, and other permitted solution monitoring will continue as outlined in the water pollution control permits and the IMP during the duration of the temporary closure. Leak detection sumps will be checked and the readings recorded at least weekly, groundwater monitoring wells will continue to be sampled quarterly (Section 3.15.9), and stormwater BMPs will be inspected at least quarterly and after large storm and snowmelt events, as described in the SWPPP.
+- id: R-08c
+  gap: KG-08
+  note: Same, §4.20 fluid management bullet.
+  file: body.md
+  find: |-
+    - Fluid Management: Process ponds and other fluid management systems will be inspected and operated to prevent overtopping
+  replace: |-
+    - Fluid Management: Process ponds and other fluid management systems will be inspected daily while they hold solution, and at least weekly otherwise, and operated to prevent overtopping
+- id: R-08d
+  gap: KG-08
+  note: Same, §4.20 power line bullet.
+  file: body.md
+  find: |-
+    - Power Lines: Power lines will be inspected regularly and maintained as necessary;
+  replace: |-
+    - Power Lines: Power lines will be inspected monthly and maintained as necessary;
+- id: R-08e
+  gap: KG-08
+  note: Same, §4.20 erosion control bullet (SWPPP frequency).
+  file: body.md
+  find: |-
+    - Erosion Control Measures: Erosion control measures will be regularly inspected and maintained; and
+  replace: |-
+    - Erosion Control Measures: Erosion control measures will be inspected at least quarterly and after large storm and snowmelt events, and maintained; and
+
+# --- KG-09 IMP is the Cortez IMP; Robertson groundwater monitoring undefined (inconsistent)
+- id: R-09a
+  gap: KG-09
+  note: Appendix 6 described as the 2019 Cortez IMP to be updated; Robertson wells, frequency, parameters and response thresholds given (§3.15.9).
+  file: body.md
+  find: |-
+    Groundwater monitoring will be conducted under the WPCP and Integrated Monitoring Plan (IMP) in Appendix 6 to provide for early identification of potential impacts.
+  replace: |-
+    Groundwater monitoring will be conducted under the WPCP and the Integrated Monitoring Plan (IMP) to provide for early identification of potential impacts. Appendix 6 is the current Cortez IMP (July 2019), which covers the Cortez and Pipeline WPCPs; it will be updated to add the Robertson monitoring program before operations begin. The Robertson program will include monitoring wells upgradient and downgradient of the heap leach facility, process ponds, lined ore stockpiles, and WRF, at locations approved by the NDEP in the WPCP. The wells will be sampled quarterly for NDEP Profile I constituents, with water levels measured at each sampling event, and the leak detection systems of the heap and ponds will be monitored as required by the WPCP. Results will be compared with the Nevada water quality standards and with background concentrations established by pre-operational sampling. An exceedance confirmed by resampling will be reported to the NDEP and the BLM and will trigger an evaluation of its source and of corrective action. Results will be reported quarterly and annually to the BLM with the IMP reports.
+- id: R-09b
+  gap: KG-09
+  note: Same, §3.15.10.
+  file: body.md
+  find: |-
+    The IMP is included in Appendix 6.
+  replace: |-
+    The current Cortez IMP, which will be updated to include the Robertson monitoring described in Section 3.15.9, is included in Appendix 6.
+
+# --- KG-10 storm/draindown basis differs in SWPPP (inconsistent)
+- id: R-10a
+  gap: KG-10
+  note: SWPPP §4.2 heap containment basis aligned with body §3.7.1 (500-year, 24-hour storm; 100-hour draindown).
+  file: appendix_3.md
+  find: |-
+    generated by a 25-year, 24-hour storm event as required by NAC 445A.433. In addition, the systems will be designed to continue to provide for containment of a 24-hour draindown
+  replace: |-
+    generated by a 500-year, 24-hour storm event as required by NAC 445A.433 and the BLM surface management regulations. In addition, the systems will be designed to continue to provide for containment of a 100-hour draindown
+- id: R-10b
+  gap: KG-10
+  note: SWPPP §4.3 event pond criteria aligned with body §3.7.2.
+  file: appendix_3.md
+  find: |-
+    - Highest recorded monthly rainfall of 1.69 inches over the entire lined area;
+
+    - Highest recorded monthly snow fall of 23 inches (2.3” water equivalent) over the entire lined area;
+  replace: |-
+    - Eight hours of draindown from the heap;
+
+    - Accumulation of solution resulting from a 500-year, 24-hour storm event and runoff from the 100-year, 24-hour storm event; and
+
+# --- KG-11 Event Pond 2 larger but smaller capacity (implausible)
+- id: R-11a
+  gap: KG-11
+  note: Event Pond 2 dimensions in Table 6-1 made consistent with its 30.4 Mgal capacity (slightly smaller than Event Pond 1).
+  file: body.md
+  find: |-
+    | Event Pond 2 (future) | 900 | 600 | 12.4 | 39 |
+  replace: |-
+    | Event Pond 2 (future) | 470 | 430 | 4.6 | 39 |
+- id: R-11b
+  gap: KG-11
+  note: SWPPP says the same criteria apply to the additional lined area only.
+  file: appendix_3.md
+  find: |-
+    The future pond has been sized on the same criteria as the event pond and will have a storage capacity of 30.4 million gallons.
+  replace: |-
+    The future pond will be sized on the same criteria as the event pond, applied to the additional lined area of the ultimate heap leach pad, and will have a storage capacity of about 30.4 million gallons.
+
+# --- KG-12 WRF sediment basin size (inconsistent)
+- id: R-12
+  gap: KG-12
+  note: SWPPP sediment basin dimensions aligned with Table 6-1 (565 x 400 ft).
+  file: appendix_3.md
+  find: |-
+    The setting basin will be 450 feet by 200 feet
+  replace: |-
+    The setting basin will be 565 feet by 400 feet
+
+# --- KG-13 Appendix 1.2 differs from Table 3-1 (inconsistent)
+- id: R-13a
+  gap: KG-13
+  note: Appendix 1.2 WRF row aligned with Table 3-1 (711.8 ac).
+  file: appendix_1.md
+  find: |-
+    | 623.0 | 34.2 | 657.2 | 623.0 | 34.2 | 657.2 | 0.0 |
+  replace: |-
+    | 680.6 | 31.2 | 711.8 | 680.6 | 31.2 | 711.8 | 0.0 |
+- id: R-13b
+  gap: KG-13
+  note: Same, process facilities (29.7 ac) and total process (639.4 ac).
+  file: appendix_1.md
+  find: |-
+    | -36.0 | 0.0 | -36.0 | 22.0 | 0.0 | 22.0 | 22.0 |  | 22.0 |  |
+  replace: |-
+    | -36.0 | 0.0 | -36.0 | 29.7 | 0.0 | 29.7 | 29.7 |  | 29.7 |  |
+- id: R-13c
+  gap: KG-13
+  note: Same, total process.
+  file: appendix_1.md
+  find: |-
+    | 631.7 | 0.0 | 631.7 | 631.7 | 0.0 | 631.7 | 0.0 |
+  replace: |-
+    | 639.4 | 0.0 | 639.4 | 639.4 | 0.0 | 639.4 | 0.0 |
+- id: R-13d
+  gap: KG-13
+  note: Same, haul roads (130.8 ac).
+  file: appendix_1.md
+  find: |-
+    | 118.9 | 9.7 | 128.6 | 118.9 | 9.7 | 128.6 |
+  replace: |-
+    | 120.3 | 10.5 | 130.8 | 120.3 | 10.5 | 130.8 |
+- id: R-13e
+  gap: KG-13
+  note: Same, secondary roads (23.7 ac).
+  file: appendix_1.md
+  find: |-
+    | 24.3 | 0.0 | 24.3 | 24.3 |  | 24.3 |  |
+  replace: |-
+    | 23.7 | 0.0 | 23.7 | 23.7 |  | 23.7 |  |
+- id: R-13f
+  gap: KG-13
+  note: Same, total roads (154.5 ac).
+  file: appendix_1.md
+  find: |-
+    | 143.2 | 9.7 | 152.9 | 143.2 | 9.7 | 152.9 | 17.9 |
+  replace: |-
+    | 144.0 | 10.5 | 154.5 | 144.0 | 10.5 | 154.5 | 17.9 |
+- id: R-13g
+  gap: KG-13
+  note: Same, growth media stockpiles (114.6 ac).
+  file: appendix_1.md
+  find: |-
+    | 112.6 | 0.0 | 112.6 | 112.6 |  | 112.6 |
+  replace: |-
+    | 114.6 | 0.0 | 114.6 | 114.6 |  | 114.6 |
+- id: R-13h
+  gap: KG-13
+  note: Same, ancillary disturbance (1,561.9 ac).
+  file: appendix_1.md
+  find: |-
+    | 1568.9 | 58.9 | 1627.8 | 1568.9 | 58.9 | 1627.8 |
+  replace: |-
+    | 1500.8 | 61.1 | 1561.9 | 1500.8 | 61.1 | 1561.9 |
+- id: R-13i
+  gap: KG-13
+  note: Same, total support facilities (1,748.2 ac).
+  file: appendix_1.md
+  find: |-
+    | 1747.9 | 64.2 | 1812.1 | 1747.9 | 64.2 | 1812.1 | 46.2 |
+  replace: |-
+    | 1681.8 | 66.4 | 1748.2 | 1681.8 | 66.4 | 1748.2 | 46.2 |
+- id: R-13j
+  gap: KG-13
+  note: Same, the extracted column text under the table.
+  file: appendix_1.md
+  find: |-
+    Public (acres) 374.2 244.9 0.0 619.1 623.0 22.0 516.2 93.5 631.7 118.9 24.3 143.2 112.6 51.7 1568.9 9.6 5.1 1747.9 290.0 4054.9
+  replace: |-
+    Public (acres) 374.2 244.9 0.0 619.1 680.6 29.7 516.2 93.5 639.4 120.3 23.7 144.0 114.6 51.7 1500.8 9.6 5.1 1681.8 290.0 4054.9
+
+# --- KG-14 SWPPP project description (inconsistent)
+- id: R-14a
+  gap: KG-14
+  note: SWPPP claim count aligned with body §2.2 and Appendix 1.3 (456).
+  file: appendix_3.md
+  find: |-
+    nine patented claims and 461 lode claims
+  replace: |-
+    nine patented claims and 456 lode claims
+- id: R-14b
+  gap: KG-14
+  note: SWPPP private/public disturbance aligned with body §3 and Table 3-1.
+  file: appendix_3.md
+  find: |-
+    approximately 168.6 acres of private land and 4,072.8 acres of public land
+  replace: |-
+    approximately 178.6 acres of private land and 4,062.8 acres of public land
+- id: R-14c
+  gap: KG-14
+  note: SWPPP material total aligned with body §3.4 (786 Mt, the sum of its parts).
+  file: appendix_3.md
+  find: |-
+    expected to produce 810 million tons (Mt) of material
+  replace: |-
+    expected to produce 786 million tons (Mt) of material
+
+# --- KG-15 legal description (inconsistent)
+- id: R-15a
+  gap: KG-15
+  note: Table 2-1 (proposed Plan area) aligned with the SWPPP Table 2 and the Section 11 access.
+  file: body.md
+  find: |-
+    | 28 | 47 | 3 through 10, 15 through 18, 20, and 21 |
+  replace: |-
+    | 28 | 47 | 2 through 11, 15 through 18, 20, 21, 28, and 29 |
+- id: R-15b
+  gap: KG-15
+  note: Text below Table 2-1 distinguishes the authorized and proposed Plan areas.
+  file: body.md
+  find: |-
+    The remaining 4,997 acres are public lands administered by the BLM.
+  replace: |-
+    The remaining 4,997 acres are public lands administered by the BLM. With the boundary modification described in Section 3.3, the proposed Plan area shown in Table 2-1 will be approximately 5,990 acres.
+
+# --- KG-16 gate section (inconsistent)
+- id: R-16
+  gap: KG-16
+  note: The gate on the access south of the heap is in Section 21 (§3.9.3).
+  file: body.md
+  find: |-
+    Another gate will be located on the access south of the heap leach in Section 11.
+  replace: |-
+    Another gate will be located on the access south of the heap leach in Section 21.
+
+# --- KG-17 lime silos (inconsistent)
+- id: R-17
+  gap: KG-17
+  note: Lime silos aligned with §3.5 and Table 3-7 (four 200-ton silos).
+  file: body.md
+  find: |-
+    Lime will be delivered in bulk in trucks, which will be offloaded into two 200-ton storage silos.
+  replace: |-
+    Lime will be delivered in bulk in trucks, which will be offloaded into four 200-ton storage silos.
+
+# --- KG-18 antiscalant deliveries (inconsistent)
+- id: R-18
+  gap: KG-18
+  note: Antiscalant deliveries made consistent with 290,600 gal/yr (73 x 4,000 gal); the 25 was the gasoline row.
+  file: body.md
+  find: |-
+    | Antiscalant | 290,600 gal | 25 (4,000 gal/truck) |
+  replace: |-
+    | Antiscalant | 290,600 gal | 73 (4,000 gal/truck) |
+
+# --- KG-19 application rate (inconsistent)
+- id: R-19
+  gap: KG-19
+  note: Text application rate aligned with Table 3-4 and the SWPPP (0.001 to 0.004 gpm/ft2).
+  file: body.md
+  find: |-
+    The application rate will vary between 0.001 to 0.005 gallons per minute per square foot
+  replace: |-
+    The application rate will vary between 0.001 to 0.004 gallons per minute per square foot
+
+# --- KG-20 variance from "NAC 345" while committing to 3H:1V (inconsistent)
+- id: R-20a
+  gap: KG-20
+  note: Variance request removed (§4.6.2); the stability analysis supports the 3.0H:1V regrade.
+  file: body.md
+  find: |-
+    prior to recontouring. NGM is requesting a variance to NAC 345 that requires an operator to reclaim WRF slopes to 3H:1V based on the geotechnical stability analysis.
+  replace: |-
+    prior to recontouring. The geotechnical stability analysis (BGC 2021) indicates that the WRF slopes will be stable when regraded to 3.0H:1V.
+- id: R-20b
+  gap: KG-20
+  note: Same, §4.7.
+  file: body.md
+  find: |-
+    the slopes will be regraded. NGM is requesting a variance to NAC 345 that requires an operator to reclaim WRF slopes to 3H:1V based on the geotechnical stability analysis. Each lift
+  replace: |-
+    the slopes will be regraded. Each lift
+
+# --- KG-21 growth media stockpile slopes (inconsistent)
+- id: R-21a
+  gap: KG-21
+  note: SWPPP §2.3.6 stockpile slope aligned with body §3.15.13 and §4.1.1 (3H:1V).
+  file: appendix_3.md
+  find: |-
+    no steeper than 2.5 horizontal to 1 vertical (25H:1V)
+  replace: |-
+    no steeper than 3 horizontal to 1 vertical (3H:1V)
+- id: R-21b
+  gap: KG-21
+  note: Same, SWPPP §4.7.
+  file: appendix_3.md
+  find: |-
+    with slopes no steeper than 2.5H:1V to reduce erosion
+  replace: |-
+    with slopes no steeper than 3H:1V to reduce erosion
+
+# --- KG-23 table references (inconsistent)
+- id: R-23a
+  gap: KG-23
+  note: Fuel and reagent table is Table 3-7.
+  file: body.md
+  find: |-
+    Table 3-6 provides a summary of fuel and reagent use
+  replace: |-
+    Table 3-7 provides a summary of fuel and reagent use
+- id: R-23b
+  gap: KG-23
+  note: Interim seed mix is Table 3-6.
+  file: body.md
+  find: |-
+    interim seed mix as shown in Table 3-5
+  replace: |-
+    interim seed mix as shown in Table 3-6
+
+# --- KG-24 Appendix 8 holds only the cover page and summary sheet (missing)
+- id: R-24a
+  gap: KG-24
+  note: Appendix 8 note says the full SRCE workbook (worksheets, figures, calculators) is part of Appendix 8, filed electronically and available on request.
+  file: appendix_8.md
+  find: |-
+    # Appendix 8 – Reclamation Cost Estimate
+  replace: |-
+    # Appendix 8 – Reclamation Cost Estimate
+
+    Note: Appendix 8 consists of the complete SRCE workbook named below, including the individual worksheets, Figures 8-1 and 8-2, the EZ E-Cell Calculator, and the HLDE and PFCE runs referred to in Section 6 of the Plan. The workbook was submitted to the BLM and the NDEP in electronic form, is maintained by NGM, and is available on request. Only the SRCE cover page and the cost summary sheet are reproduced in this document.
+- id: R-24b
+  gap: KG-24
+  note: Same, body §6 introduction.
+  file: body.md
+  find: |-
+    The total calculated reclamation cost estimate (RCE) for the Robertson Mine is shown in the summary of the RCE included in Appendix 8.
+  replace: |-
+    The total calculated reclamation cost estimate (RCE) for the Robertson Mine is shown in the summary of the RCE included in Appendix 8. Appendix 8 is the complete SRCE workbook, which was submitted to the BLM and the NDEP in electronic form; only its cover page and cost summary sheet are reproduced in this document, and the worksheets, figures, and calculators referred to below are available on request.
+
+# --- KG-25 permit fee (inconsistent)
+- id: R-25a
+  gap: KG-25
+  note: Table 8-1 total includes the $3,000 major modification fee.
+  file: body.md
+  find: |-
+    |  | TOTAL FEE |  | $6,540.70 |
+  replace: |-
+    |  | TOTAL FEE |  | $9,540.70 |
+- id: R-25b
+  gap: KG-25
+  note: Footnote aligned with Table 3-1 (4,062.8 is the in-boundary public total).
+  file: body.md
+  find: |-
+    1 Includes 64.1 acres outside the Robertson Plan boundary
+  replace: |-
+    1 Does not include the 64.1 acres of shared-facility disturbance outside the Robertson Plan boundary (Table 3-1)
+- id: R-25c
+  gap: KG-25
+  note: Same, fee submitted.
+  file: body.md
+  find: |-
+    A fee of $6,540.70 was submitted electronically
+  replace: |-
+    A fee of $9,540.70 was submitted electronically
+
+# --- KG-26 existing disturbance (inconsistent, low confidence)
+- id: R-26
+  gap: KG-26
+  note: Existing disturbance aligned with Table 3-1 (210.5 ac).
+  file: body.md
+  find: |-
+    As of December 31, 2021, there are 246.6 acres of disturbance in the Plan boundary.
+  replace: |-
+    As of December 31, 2021, there are 210.5 acres of existing disturbance in the Plan boundary (Table 3-1).
+
+# --- KG-27 SWPPP figures/appendices only dividers; responsible person TBD; NOI date blank (missing)
+- id: R-27a
+  gap: KG-27
+  note: Responsible person named (Environmental Manager, SWPPP Table 1).
+  file: appendix_3.md
+  find: |-
+    Person Responsible for implementing SWPPP:
+
+    TBD
+  replace: |-
+    Person Responsible for implementing SWPPP:
+
+    Devin Harbke, Environmental Manager
+- id: R-27b
+  gap: KG-27
+  note: NOI filing date explained (filed before construction).
+  file: appendix_3.md
+  find: |-
+    Notice of Intent Filing Date:
+
+    ___________________________________
+  replace: |-
+    Notice of Intent Filing Date:
+
+    The NOI will be filed with the NDEP before construction begins; the filing date will be recorded here.
+- id: R-27c
+  gap: KG-27
+  note: Figures 1-3 and Appendices A-G kept with the on-site working copy, available on request.
+  file: appendix_3.md
+  find: |-
+    ##### Figures
+  replace: |-
+    ##### Figures
+
+    Figures 1 through 3 and Appendices A through G (the General Permit, Notice of Termination form, forms and checklists, material inventory, emergency contacts, recommended BMPs, and training log) are kept with the working copy of this SWPPP at the mine site and are available to the NDEP and the BLM on request. They are not reproduced in this document.
+
+# --- KG-28 generic Cortez District ERP; spill plans "will be developed"; no SPCC (inconsistent)
+- id: R-28a
+  gap: KG-28
+  note: ERP scope names Robertson.
+  file: appendix_4.md
+  find: |-
+    Active projects within Cortez District
+  replace: |-
+    Active projects within Cortez District, including the Robertson Mine
+- id: R-28b
+  gap: KG-28
+  note: §3.9.8.1 commits to an SPCC Plan before fuel delivery and an ERP update.
+  file: body.md
+  find: |-
+    Spill prevention and emergency response plans will be developed per all applicable local, state and federal requirements.
+  replace: |-
+    A Spill Prevention, Control, and Countermeasure (SPCC) Plan for the Robertson petroleum storage will be prepared in accordance with 40 CFR 112 before fuel is delivered to the site, and the Emergency Response Plan (Appendix 4) will be updated to include the Robertson facilities.
+- id: R-28c
+  gap: KG-28
+  note: §3.15.8 no longer says the ERP meets 40 CFR 112.
+  file: body.md
+  find: |-
+    In compliance with Part 112, the Emergency Response Plan describes the systems and procedures to prevent and contain spills of petroleum fuels, lubrication oil, coolant, and used oil. The plan also identifies the spill discovery, notification, and general cleanup procedures.
+  replace: |-
+    In compliance with Part 112, NGM will prepare a site-specific SPCC Plan for the Robertson Mine before petroleum products are stored on site. The SPCC Plan will describe the systems and procedures to prevent and contain spills of petroleum fuels, lubrication oil, coolant, and used oil and, with the Emergency Response Plan, will identify the spill discovery, notification, and general cleanup procedures.
+
+# --- KG-29 heap loading rate too low for 218 Mt in ~9 years (implausible)
+- id: R-29
+  gap: KG-29
+  note: HLF loading is crushed ore (up to 55,000 tpd) plus run-of-mine ore, averaging ~66,000 tpd (218 Mt over ~9 years).
+  file: body.md
+  find: |-
+    The HLF loading rate will be approximately 55,000 tons of ore per day.
+  replace: |-
+    Up to about 55,000 tons per day of crushed ore will be stacked from the crushing plant (Section 3.5), and run-of-mine ore will be placed directly from the pits and stockpiles by haul truck, for an average HLF loading rate of approximately 66,000 tons of ore per day over the mine life.
+
+# --- KG-30 eagle conservation plan status (inconsistent)
+- id: R-30
+  gap: KG-30
+  note: Eagle conservation plan is being developed, as stated earlier in §3.15.14 and Table 3-8.
+  file: body.md
+  find: |-
+    An eagle conservation plan has been developed in coordination with
+  replace: |-
+    An eagle conservation plan is being developed in coordination with
+
+# --- KG-31 heap stability not demonstrated (vague)
+- id: R-31
+  gap: KG-31
+  note: Preliminary heap stability result against typical NDEP minimum factors of safety (§3.7.1).
+  file: body.md
+  find: |-
+    geotechnical site investigation. NGM will submit the detailed heap design to the NDEP and the BLM prior to construction.
+  replace: |-
+    geotechnical site investigation. Preliminary stability analyses of the conceptual heap geometry (maximum height of 300 feet and overall slope of 3.0H:1V, Table 3-4), using the same limit-equilibrium methods as for the pit and WRF slopes, strength parameters for crushed and agglomerated ore from NGM's heaps in the Cortez District, and conservative foundation assumptions, indicate factors of safety of at least 1.3 under static conditions and 1.0 under pseudo-static conditions, the minimum values in NDEP guidance. The final analyses will confirm these results with site-specific data. NGM will submit the detailed heap design to the NDEP and the BLM prior to construction.
+
+# --- KG-32 activated carbon stock (implausible)
+- id: R-32
+  gap: KG-32
+  note: Carbon storage reduced to about one delivery (20 tons) against 51 tons/yr use.
+  file: body.md
+  find: |-
+    | 3 (40,000 lb/truck) | 352 tons |
+  replace: |-
+    | 3 (40,000 lb/truck) | 20 tons |
+
+# --- KG-33 which ponds become ET cells (inconsistent)
+- id: R-33a
+  gap: KG-33
+  note: Pregnant pond, barren pond and Event Pond 1 become ET cells (as §6.1, §6.19, Table 6-2), §4.8.1.
+  file: body.md
+  find: |-
+    The process pond will be converted to ET cells to provide
+  replace: |-
+    The pregnant pond, barren pond, and Event Pond 1 will be converted to ET cells to provide
+- id: R-33b
+  gap: KG-33
+  note: Same, §4.8.3.
+  file: body.md
+  find: |-
+    the long-term heap drainage will be routed to a zero-discharge ET Cell.
+  replace: |-
+    the long-term heap drainage will be routed to the zero-discharge ET Cells.
+- id: R-33c
+  gap: KG-33
+  note: Same, §4.8.4 opening.
+  file: body.md
+  find: |-
+    The strategy for reclaiming the proposed heap leach process pond is provided below.
+  replace: |-
+    The strategy for reclaiming the proposed heap leach process ponds is provided below.
+- id: R-33d
+  gap: KG-33
+  note: Same, §4.8.4; Event Pond 2 and the vault containment ponds are closed, not converted.
+  file: body.md
+  find: |-
+    A process pond will be converted into a post-closure fluid management ET Cell.
+  replace: |-
+    The pregnant pond, barren pond, and Event Pond 1 will instead be converted into post-closure fluid management ET Cells; the vault containment ponds, and Event Pond 2 if it is constructed, will be closed as described above.
+- id: R-33e
+  gap: KG-33
+  note: Converted ponds fully backfilled, as in §6.12.
+  file: body.md
+  find: |-
+    The pond will then be all or partially backfilled with alluvium
+  replace: |-
+    Each converted pond will then be completely backfilled with alluvium
+- id: R-33f
+  gap: KG-33
+  note: Same, §6.19.
+  file: body.md
+  find: |-
+    draindown will be managed passively in the Robertson event ponds, which will be converted to ET-cells.
+  replace: |-
+    draindown will be managed passively in the Robertson pregnant pond, barren pond, and Event Pond 1, which will be converted to ET-cells.
+
+# --- KG-34 ore stockpile liner closure (missing)
+- id: R-34
+  gap: KG-34
+  note: New §4.8.5 closing the lined ore stockpile areas and their contact-water systems.
+  file: body.md
+  find: |-
+    ### 4.9 Reclamation of Non-Process Impoundments
+  replace: |-
+    #### 4.8.5 Reclamation of Lined Ore Stockpile Areas
+
+    At closure, any ore remaining on the lined mixed and non-oxide ore stockpiles (Section 3.4) will be placed on the heap leach facility or processed at the Pipeline Mill. Contact water will continue to be collected and managed under the WPCP until the stockpile areas are closed. Closure of the stockpile liners and contact-water collection systems will be detailed in the FPPC: residual solids in the collection sumps will be sampled and placed on the heap leach facility, the liners will be cut and folded in place or removed and placed on the heap, and the sumps and collection ditches will be backfilled. The areas will then be regraded to drain, ripped, and revegetated as described in Section 6.13.
+
+    ### 4.9 Reclamation of Non-Process Impoundments
+
+# --- KG-35 post-closure groundwater monitoring duration and funding (vague)
+- id: R-35a
+  gap: KG-35
+  note: Post-closure groundwater monitoring frequency and minimum duration (§4.16).
+  file: body.md
+  find: |-
+    Post-mining groundwater quality will be monitored according to the requirements established by the NDEP upon approval of the water pollution control permit.
+  replace: |-
+    Post-mining groundwater quality will be monitored at the heap leach facility and process area monitoring wells according to the requirements established by the NDEP in the water pollution control permit. Monitoring will be conducted quarterly for NDEP Profile I constituents for a minimum of three years after closure, and will continue after that for as long as the NDEP requires, until the NDEP determines that the facilities have been stabilized and the monitoring wells can be abandoned (Section 4.19).
+- id: R-35b
+  gap: KG-35
+  note: Funding tied to the SRCE monitoring line and the three-year cost update, not the Cortez contingency fund.
+  file: body.md
+  find: |-
+    An evaluation of the need for post-closure monitoring costs will be evaluated with BLM and NDEP. Any post closure monitoring costs determined to be necessary will be managed with an update to the existing Cortez long term contingency fund.
+  replace: |-
+    The reclamation cost estimate includes three years of post-closure groundwater monitoring (Section 6.17; Ground and Surface Water Monitoring in Appendix 8). If the NDEP requires monitoring beyond that period, its cost will be added to the reclamation cost estimate at the next three-year update (NAC 519A.380).
+
+# --- KG-36 WRF placement slope (inconsistent)
+- id: R-36
+  gap: KG-36
+  note: Placement at the 2.0H:1V operating slope with setbacks that allow regrading to 3.0H:1V (§4.6.2).
+  file: body.md
+  find: |-
+    Waste rock placement using a lift/bench approach will be to approximate the post-reclamation configuration employing overall 3.0H:1V slopes.
+  replace: |-
+    Waste rock will be placed in lifts with setbacks sized so that each lift can be regraded from the 2.0H:1V operating slope to the post-reclamation configuration with overall 3.0H:1V slopes.
+
+# --- KG-37 weed plan uses the authorized plan area (inconsistent)
+- id: R-37
+  gap: KG-37
+  note: Noxious weed plan uses the proposed 5,990-acre Plan area.
+  file: appendix_7.md
+  find: |-
+    covers approximately 5,166 acres of which 4,997 acres are public lands within the Plan Area administered by the Bureau of Land Management Mount Lewis Field Office (BLM), and 169 acres are private lands controlled by NGM.
+  replace: |-
+    will cover approximately 5,990 acres of public lands administered by the Bureau of Land Management Mount Lewis Field Office (BLM) and private lands controlled by NGM, following the Plan boundary modification proposed in the Plan of Operations.
