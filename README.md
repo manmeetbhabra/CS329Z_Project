@@ -92,12 +92,9 @@ The cases, the answer keys and the extracted plan text are all in the repo, so t
 ## Reproducing the paper's results
 
 **Frozen code:**
-- **Git tag `v-final-test`** is the code that produced every number in the paper.
+- **Git tag `v-final-test`** marks the system code that produced every number in the paper.
+- **Later commits on `main`** change only the README, the results-table command (`harness/results.py`) and its tests; `agent/`, `bench/` and `knowledge/` are unchanged. So run everything below from `main`.
 - **Git tag `v-final-dev`** is the earlier dev freeze. It gives the same Thacker Pass outputs.
-
-```bash
-git checkout v-final-test
-```
 
 **1. Run the five systems on each plan.** Each command runs all 31 cases and scores them.
 
